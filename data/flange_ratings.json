@@ -1,0 +1,49 @@
+{
+  "_README": [
+    "Rating tekanan-suhu flange ASME B16.5 (Tabel 2).",
+    "",
+    "PENTING - baca sebelum dipakai untuk desain:",
+    "  Seluruh angka di bawah berstatus 'indicative'. Nilainya disediakan",
+    "  agar alat ini langsung bisa dipakai, TETAPI belum diverifikasi",
+    "  terhadap teks ASME B16.5 edisi mana pun. Standarnya berbayar.",
+    "",
+    "CARA MEMAKAI DENGAN BENAR:",
+    "  Cocokkan angka di bawah dengan salinan B16.5 edisi proyek Anda,",
+    "  lalu ubah 'status' grup material menjadi 'verified'. Aplikasi akan",
+    "  berhenti memberi peringatan untuk grup yang sudah Anda tandai.",
+    "",
+    "MENAMBAH GRUP MATERIAL:",
+    "  B16.5 mengelompokkan material jadi banyak grup (1.1, 1.2, 1.4, 2.1,",
+    "  2.2, 2.3, ...). Yang tersedia di bawah hanya sebagian. Tambahkan",
+    "  grup lain dari salinan standar Anda dengan bentuk yang sama.",
+    "",
+    "SATUAN:",
+    "  temperatures_c  : suhu dalam derajat Celsius, urut menaik",
+    "  ratings_barg    : tekanan kerja maksimum dalam bar gauge, satu nilai",
+    "                    per suhu, urutannya sama dengan temperatures_c",
+    "",
+    "Nilai antar-suhu diinterpolasi linear oleh aplikasi (sesuai praktik",
+    "B16.5 yang mengizinkan interpolasi linear di antara titik tabel).",
+    "Ekstrapolasi di luar rentang tabel TIDAK dilakukan - aplikasi menolak.",
+    "",
+    "Perubahan file ini langsung terbaca tanpa perlu restart server."
+  ],
+  "default_group": "1.1",
+  "groups": {
+    "1.1": {
+      "label": "Grup 1.1 - carbon steel (A105, A216 WCB, A515/A516 Gr 70)",
+      "standard": "ASME B16.5 Tabel 2-1.1",
+      "status": "indicative",
+      "temperatures_c": [-29, 38, 50, 100, 150, 200, 250, 300, 325, 350, 375, 400, 425, 450, 475, 500, 538],
+      "classes": {
+        "150": [19.6, 19.6, 19.2, 17.7, 15.8, 13.8, 12.1, 10.2, 9.3, 8.4, 7.4, 6.5, 5.5, 4.6, 3.7, 2.8, 1.4],
+        "300": [51.1, 51.1, 50.1, 46.6, 45.1, 43.8, 41.9, 39.8, 38.7, 37.6, 36.4, 34.7, 28.8, 23.0, 17.4, 11.8, 5.9],
+        "400": [68.1, 68.1, 66.8, 62.1, 60.1, 58.4, 55.9, 53.1, 51.6, 50.1, 48.5, 46.3, 38.4, 30.7, 23.2, 15.7, 7.9],
+        "600": [102.1, 102.1, 100.2, 93.2, 90.2, 87.6, 83.9, 79.6, 77.4, 75.1, 72.7, 69.4, 57.5, 46.0, 34.9, 23.5, 11.8],
+        "900": [153.2, 153.2, 150.4, 139.8, 135.2, 131.4, 125.8, 119.5, 116.1, 112.7, 109.1, 104.2, 86.3, 69.0, 52.3, 35.3, 17.7],
+        "1500": [255.3, 255.3, 250.6, 233.0, 225.4, 219.0, 209.7, 199.1, 193.6, 187.8, 181.8, 173.6, 143.8, 115.0, 87.2, 58.8, 29.5],
+        "2500": [425.5, 425.5, 417.7, 388.3, 375.6, 365.0, 349.5, 331.8, 322.6, 313.0, 303.0, 289.3, 239.7, 191.7, 145.3, 98.0, 49.2]
+      }
+    }
+  }
+}

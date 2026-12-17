@@ -1,0 +1,56 @@
+{
+  "_README": [
+    "Dimensi tube higienis untuk modul Sanitary (ASME BPE).",
+    "",
+    "PENTING - baca sebelum dipakai untuk fabrikasi:",
+    "  Seluruh dimensi di bawah berstatus 'indicative'. Nilainya disediakan",
+    "  agar alat ini langsung bisa dipakai, TETAPI belum diverifikasi",
+    "  terhadap teks standar mana pun. Semua standar yang mengatur dimensi",
+    "  ini berbayar dan tidak dapat diakses saat file ini disusun:",
+    "    ASME BPE Tabel DT-3, ASTM A270  (seri inci)",
+    "    ISO 2037, DIN 11850, BS 4825    (seri metrik)",
+    "",
+    "CARA MEMAKAI DENGAN BENAR:",
+    "  Cocokkan angka di bawah dengan salinan standar yang berlaku di",
+    "  proyek Anda, lalu ubah 'status' seri tersebut menjadi 'verified'.",
+    "  Aplikasi akan berhenti memberi peringatan untuk seri yang sudah",
+    "  Anda tandai verified.",
+    "",
+    "MENAMBAH SERI METRIK:",
+    "  Seri metrik (DIN 11850 / ISO 2037) sengaja TIDAK diisi dengan angka",
+    "  tebakan - dimensinya berbeda dari seri inci dan salah pakai akan",
+    "  menghasilkan ID yang keliru. Tambahkan sendiri dari standar Anda:",
+    "  salin blok seri di bawah, beri key baru, isi 'tubes' dengan",
+    "  {label, od_mm, wall_mm}. Satuan di file ini SELALU milimeter.",
+    "",
+    "  Contoh bentuknya:",
+    "    \"din_11850_r2\": {",
+    "      \"label\": \"DIN 11850 Reihe 2 (metrik)\",",
+    "      \"standard\": \"DIN 11850 Reihe 2\",",
+    "      \"status\": \"verified\",",
+    "      \"tubes\": [ {\"label\": \"DN25\", \"od_mm\": 28.0, \"wall_mm\": 1.5} ]",
+    "    }",
+    "",
+    "Perubahan file ini langsung terbaca tanpa perlu restart server."
+  ],
+  "default_series": "bpe_inch",
+  "series": {
+    "bpe_inch": {
+      "label": "ASME BPE / ASTM A270 (seri inci)",
+      "standard": "ASME BPE Tabel DT-3 / ASTM A270",
+      "status": "indicative",
+      "tubes": [
+        {"label": "1/2\"",   "od_mm": 12.700,  "wall_mm": 1.651},
+        {"label": "3/4\"",   "od_mm": 19.050,  "wall_mm": 1.651},
+        {"label": "1\"",     "od_mm": 25.400,  "wall_mm": 1.651},
+        {"label": "1-1/2\"", "od_mm": 38.100,  "wall_mm": 1.651},
+        {"label": "2\"",     "od_mm": 50.800,  "wall_mm": 1.651},
+        {"label": "2-1/2\"", "od_mm": 63.500,  "wall_mm": 1.651},
+        {"label": "3\"",     "od_mm": 76.200,  "wall_mm": 1.651},
+        {"label": "4\"",     "od_mm": 101.600, "wall_mm": 2.108},
+        {"label": "6\"",     "od_mm": 152.400, "wall_mm": 2.769},
+        {"label": "8\"",     "od_mm": 203.200, "wall_mm": 2.769}
+      ]
+    }
+  }
+}
