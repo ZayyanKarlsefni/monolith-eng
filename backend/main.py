@@ -34,7 +34,7 @@ class NoCacheStaticFiles(StaticFiles):
         return response
 
 app = FastAPI(
-    title="Pipe Engineering Toolkit",
+    title="Monolith Eng",
     description=(
         "Automasi perhitungan piping engineering. Modul aktif: Pipe Sizing "
         "(liquid, gas, steam, two-phase) berbasis ASME B36.10M/B36.19M, "

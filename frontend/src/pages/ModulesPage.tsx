@@ -16,7 +16,7 @@ export function ModulesPage() {
         <div className="nm-header-inner">
           <Link to="/" className="nm-brand">
             <span className="nm-brand-square" aria-hidden="true" />
-            <span>Pipe Engineering Toolkit</span>
+            <span>Monolith Eng</span>
           </Link>
 
           <nav className="nm-nav" aria-label="Navigasi halaman modul">
@@ -101,7 +101,7 @@ export function ModulesPage() {
       <footer className="lp-footer">
         <div className="lp-footer-inner">
           <span>
-            Pipe Engineering Toolkit. Hasil perhitungan adalah bantuan engineering, bukan pengganti
+            Monolith Eng. Hasil perhitungan adalah bantuan engineering, bukan pengganti
             verifikasi engineer kompeten dan piping specification proyek.
           </span>
           <span>Backend API: /docs</span>

@@ -50,7 +50,7 @@ function WorkspaceInner() {
         <div className="ws-side-head">
           <Link to="/" className="ws-side-brand" title="Kembali ke Landing Page">
             <span className="nm-brand-square" aria-hidden="true" />
-            {!collapsed ? <span>Pipe Toolkit</span> : null}
+            {!collapsed ? <span>Monolith Eng</span> : null}
           </Link>
           <button
             type="button"
@@ -111,7 +111,7 @@ function WorkspaceInner() {
         <header className="ws-mobile-bar no-print">
           <Link to="/" className="nm-brand">
             <span className="nm-brand-square" aria-hidden="true" />
-            <span>Pipe Toolkit</span>
+            <span>Monolith Eng</span>
           </Link>
           <button
             ref={mobileMenuBtnRef}

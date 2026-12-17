@@ -8,7 +8,7 @@ export function LandingPage() {
         <div className="nm-header-inner">
           <Link to="/" className="nm-brand">
             <span className="nm-brand-square" aria-hidden="true" />
-            <span>Pipe Engineering Toolkit</span>
+            <span>Monolith Eng</span>
           </Link>
 
           <nav className="nm-nav" aria-label="Navigasi halaman utama">
