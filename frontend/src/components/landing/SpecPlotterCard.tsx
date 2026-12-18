@@ -1,193 +1,149 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { fetchFluidPreview } from '../../api/client';
+import type { FluidPreview } from '../../types/api';
 
-interface SpecItem {
-  code: string;
-  category: string;
-  title: string;
-  detail: string;
+interface FluidPreset {
+  id: string;
+  label: string;
+  fluidName: string;
+  eosLabel: string;
+  pressureBar: number;
+  tempC: number;
 }
 
-const SPECS: SpecItem[] = [
-  {
-    code: '01',
-    category: 'Properti Fluida',
-    title: '33 Fluida CoolProp + Manual',
-    detail:
-      'Air dan steam memakai formulasi IAPWS-95. Tersedia override manual untuk crude oil, slurry, atau larutan proses khusus.',
-  },
-  {
-    code: '02',
-    category: 'Sistem Satuan',
-    title: 'SI & US Customary',
-    detail:
-      'Konversi dua arah pada tiap field input dan output. Seluruh kernel fisika internal menghitung dalam satuan SI murni.',
-  },
-  {
-    code: '03',
-    category: 'Verifikasi Backend',
-    title: '785 Uji Regresi (10 Suite)',
-    detail:
-      'Mencakup hidraulik satu-fasa, dua-fasa, control valve, PSV, sanitary BPE, wall thickness B31.3, support, dan insulasi.',
-  },
+const PRESETS: FluidPreset[] = [
+  { id: 'water', label: 'Water', fluidName: 'Water', eosLabel: 'CoolProp IAPWS-95', pressureBar: 10, tempC: 25 },
+  { id: 'steam', label: 'Steam', fluidName: 'Water', eosLabel: 'CoolProp IAPWS-95', pressureBar: 10, tempC: 200 },
+  { id: 'methane', label: 'Methane', fluidName: 'Methane', eosLabel: 'CoolProp EOS', pressureBar: 30, tempC: 25 },
 ];
 
-function MicroSchematic({ index }: { index: number }) {
-  if (index === 0) {
-    return (
-      <svg
-        className="plotter-svg"
-        viewBox="0 0 88 52"
-        width="88"
-        height="52"
-        aria-hidden="true"
-      >
-        <path
-          d="M 8 44 L 8 8 M 8 44 L 80 44"
-          fill="none"
-          stroke="#111415"
-          strokeWidth="1.25"
-        />
-        <path
-          className="plotter-draw"
-          d="M 12 40 C 20 38, 26 20, 44 16 C 58 13, 66 24, 74 38"
-          fill="none"
-          stroke="#111415"
-          strokeWidth="1.25"
-        />
-        <path
-          className="plotter-draw-delayed"
-          d="M 44 16 L 44 44"
-          fill="none"
-          stroke="#586163"
-          strokeWidth="1"
-          strokeDasharray="3 2"
-        />
-        <circle cx="44" cy="16" r="3" fill="#A84A44" stroke="#111415" strokeWidth="1" />
-      </svg>
-    );
-  }
-
-  if (index === 1) {
-    return (
-      <svg
-        className="plotter-svg"
-        viewBox="0 0 88 52"
-        width="88"
-        height="52"
-        aria-hidden="true"
-      >
-        <line x1="8" y1="20" x2="80" y2="20" stroke="#111415" strokeWidth="1.25" />
-        <line x1="8" y1="34" x2="80" y2="34" stroke="#111415" strokeWidth="1.25" />
-        <path
-          className="plotter-draw"
-          d="M 14 14 V 20 M 28 16 V 20 M 42 14 V 20 M 56 16 V 20 M 70 14 V 20 M 14 34 V 40 M 32 34 V 38 M 50 34 V 40 M 68 34 V 38"
-          fill="none"
-          stroke="#111415"
-          strokeWidth="1.25"
-        />
-        <g className="plotter-caliper">
-          <rect
-            x="40"
-            y="12"
-            width="10"
-            height="30"
-            fill="none"
-            stroke="#A84A44"
-            strokeWidth="1.5"
-          />
-          <line x1="45" y1="12" x2="45" y2="42" stroke="#A84A44" strokeWidth="1" />
-        </g>
-      </svg>
-    );
-  }
-
-  return (
-    <svg
-      className="plotter-svg"
-      viewBox="0 0 88 52"
-      width="88"
-      height="52"
-      aria-hidden="true"
-    >
-      {Array.from({ length: 10 }, (_, idx) => {
-        const col = idx % 5;
-        const row = Math.floor(idx / 5);
-        const x = 9 + col * 15;
-        const y = 10 + row * 17;
-        const isAnchor = idx === 9;
-        return (
-          <rect
-            key={idx}
-            x={x}
-            y={y}
-            width="11"
-            height="12"
-            fill={isAnchor ? '#A84A44' : '#D8DCD9'}
-            stroke="#111415"
-            strokeWidth="1.25"
-            className="plotter-suite-cell"
-            style={{ animationDelay: `${idx * 35}ms` }}
-          />
-        );
-      })}
-    </svg>
-  );
+function formatPhase(phase: string): string {
+  if (!phase) return '-';
+  return phase.charAt(0).toUpperCase() + phase.slice(1);
 }
 
 export function SpecPlotterCard() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const current = SPECS[activeIndex];
+  const [presetIdx, setPresetIdx] = useState(0);
+  const [tempOffset, setTempOffset] = useState(0);
+  const [data, setData] = useState<FluidPreview | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const preset = PRESETS[presetIdx];
+  const currentTemp = preset.tempC + tempOffset;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setLoading(true);
+    setError(null);
+
+    fetchFluidPreview(
+      {
+        name: preset.fluidName,
+        pressure: preset.pressureBar,
+        pressure_unit: 'bar',
+        temperature: currentTemp,
+        temperature_unit: 'C',
+      },
+      controller.signal
+    )
+      .then((res) => {
+        setData(res);
+        setLoading(false);
+      })
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        setError(err instanceof Error ? err.message : 'Backend tidak terjangkau');
+        setLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [preset.fluidName, preset.pressureBar, currentTemp]);
+
+  const handleSelectPreset = (idx: number) => {
+    setPresetIdx(idx);
+    setTempOffset(0);
+  };
 
   return (
-    <aside
-      className="plotter-card"
-      aria-label="Ringkasan spesifikasi mesin perhitungan"
-    >
-      <div className="plotter-head">
-        <div className="plotter-index-wrap">
-          <span className="nm-status-dot nm-status-dot-rust" aria-hidden="true" />
-          <div className="plotter-odometer" aria-hidden="true">
-            <div
-              className="plotter-odometer-track"
-              style={{ transform: `translateY(-${activeIndex * 20}px)` }}
+    <aside className="live-wrap" aria-label="Pembacaan properti fluida CoolProp">
+      <div className="live-head">
+        <span className="live-head-left">
+          <span className={`live-dot ${error ? 'is-err' : ''}`} aria-hidden="true" />
+          [01] // {preset.eosLabel}
+        </span>
+        <span className="live-status">
+          {loading ? 'Menghitung...' : error ? 'API Offline' : 'FastAPI'}
+        </span>
+      </div>
+
+      <div className="live-controls">
+        <div className="live-presets" role="group" aria-label="Pilih fluida contoh">
+          {PRESETS.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`live-preset-btn ${idx === presetIdx ? 'is-active' : ''}`}
+              aria-pressed={idx === presetIdx}
+              onClick={() => handleSelectPreset(idx)}
             >
-              {SPECS.map((s) => (
-                <div key={s.code} className="plotter-odometer-digit">
-                  [{s.code}]
-                </div>
-              ))}
-            </div>
-          </div>
-          <span className="plotter-category">// {current.category}</span>
+              {item.label}
+            </button>
+          ))}
         </div>
 
-        <span className="plotter-counter-meta">{current.code} / 03</span>
-      </div>
-
-      <div key={current.code} className="plotter-stage" aria-live="polite">
-        <div className="plotter-wipe-cursor" aria-hidden="true" />
-        <div className="plotter-stage-inner">
-          <div className="plotter-top-row">
-            <h2 className="plotter-title">{current.title}</h2>
-            <MicroSchematic index={activeIndex} />
-          </div>
-          <p className="plotter-detail">{current.detail}</p>
-        </div>
-      </div>
-
-      <div className="plotter-controls" role="group" aria-label="Pilih spesifikasi">
-        {SPECS.map((spec, idx) => (
+        <div className="live-temp-ctrl" aria-label="Atur temperatur">
           <button
-            key={spec.code}
             type="button"
-            className={`plotter-step-btn ${idx === activeIndex ? 'is-active' : ''}`}
-            aria-pressed={idx === activeIndex}
-            onClick={() => setActiveIndex(idx)}
+            className="live-step-btn"
+            aria-label="Turunkan suhu 10 derajat Celsius"
+            onClick={() => setTempOffset((v) => v - 10)}
           >
-            {spec.code}
+            -10°
           </button>
-        ))}
-        <span className="plotter-step-caption">Mesin FastAPI</span>
+          <span className="live-cond">
+            {preset.pressureBar} bar · {currentTemp} °C
+          </span>
+          <button
+            type="button"
+            className="live-step-btn"
+            aria-label="Naikkan suhu 10 derajat Celsius"
+            onClick={() => setTempOffset((v) => v + 10)}
+          >
+            +10°
+          </button>
+        </div>
+      </div>
+
+      {error ? (
+        <div className="live-error">{error}</div>
+      ) : (
+        <div className={`live-metrics ${loading ? 'is-loading' : ''}`}>
+          <div className="live-cell">
+            <span className="live-label">Densitas</span>
+            <span className="live-val">
+              {data ? `${data.density.toFixed(2)} kg/m³` : '...'}
+            </span>
+          </div>
+          <div className="live-cell">
+            <span className="live-label">Viskositas</span>
+            <span className="live-val">
+              {data ? `${data.viscosity_cP.toFixed(4)} cP` : '...'}
+            </span>
+          </div>
+          <div className="live-cell">
+            <span className="live-label">Fasa</span>
+            <span className="live-val">{data ? formatPhase(data.phase) : '...'}</span>
+          </div>
+        </div>
+      )}
+
+      <div className="live-foot">
+        <span>33 Fluida CoolProp · SI & US</span>
+        <Link to="/app/sizing" className="live-link">
+          Buka Sizing →
+        </Link>
       </div>
     </aside>
   );

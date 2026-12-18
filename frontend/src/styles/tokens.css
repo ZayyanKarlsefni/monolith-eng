@@ -31,15 +31,16 @@
   --weight-regular: 400;
   --weight-medium: 500;
 
-  --text-hero: clamp(2rem, 4vw, 3.25rem);
-  --text-h2: clamp(1.5rem, 2.5vw, 2rem);
-  --text-h3: 1.125rem;
-  --text-body: 0.9375rem;
-  --text-ui: 0.8125rem;
-  --text-meta: 0.75rem;
+  --text-hero: clamp(1.25rem, 1.65vw, 1.625rem);
+  --text-h2: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-h3: 1rem;
+  --text-body: 0.8125rem;
+  --text-ui: 0.75rem;
+  --text-meta: 0.6875rem;
 
-  /* Sharp architectural corners & solid planar shadows */
+  /* Sharp architectural corners (0px) + micro-radius for clickable buttons (3px) */
   --radius-none: 0px;
+  --radius-btn: 3px;
   --shadow-solid: 3px 3px 0px var(--nm-void-ink);
   --shadow-solid-hover: 4px 4px 0px var(--nm-void-ink);
   --shadow-solid-active: 1px 1px 0px var(--nm-void-ink);
@@ -146,15 +147,15 @@ textarea::placeholder {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 8px 18px;
+  min-height: 36px;
+  padding: 7px 15px;
   border: 1.5px solid var(--border-strong);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-btn);
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-size: var(--text-ui);
   font-weight: var(--weight-medium);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-decoration: none;
   transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
 }
@@ -198,8 +199,8 @@ textarea::placeholder {
 }
 
 .btn-sm {
-  min-height: 34px;
-  padding: 5px 12px;
+  min-height: 30px;
+  padding: 4px 10px;
   font-size: var(--text-meta);
 }
 

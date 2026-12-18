@@ -101,12 +101,12 @@ Ilustrasi gudang memiliki **≥ 35% ruang putih langit bersih (`#F7F8F6`) di bag
   * *Secondary Grid Line:* `1px solid #9AA2A4` (terinspirasi garis sambungan beton pada pelataran gudang)
   * *Accent Rule:* `2px solid #A84A44` (hanya untuk *active tab* atau garis penanda kiri)
 * **Spacing Scale (Basis `8px`):** `4px`, `8px`, `16px`, `24px`, `32px`, `48px`, `64px`, `96px`.
-* **Corner Radius:** `0px` (tajam, tanpa sudut bulat).
+* **Corner Radius:** `0px` pada kartu, panel, input, dan tabel; mikro-radius `3px` khusus pada tombol (`.btn`).
 
 ## 6. Component Specifications
 
 ### A. Primary Button (Hard-Edge Tactile)
-* **Default:** Background `#A84A44`, Teks `#F7F8F6`, Font `Open Mono Medium (500)`, Border `1.5px solid #111415`, Shadow `3px 3px 0px #111415`, Radius `0px`.
+* **Default:** Background `#A84A44`, Teks `#F7F8F6`, Font `Open Mono Medium (500)`, Border `1.5px solid #111415`, Shadow `3px 3px 0px #111415`, Radius `3px`.
 * **Hover:** Transform `translate(-1px, -1px)`, Shadow `4px 4px 0px #111415`.
 * **Active:** Transform `translate(2px, 2px)`, Shadow `1px 1px 0px #111415`.
 
