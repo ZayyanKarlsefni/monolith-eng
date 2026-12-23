@@ -67,24 +67,24 @@ export function SpecPlotterCard() {
   };
 
   return (
-    <aside className="live-wrap" aria-label="Pembacaan properti fluida CoolProp">
-      <div className="live-head">
-        <span className="live-head-left">
-          <span className={`live-dot ${error ? 'is-err' : ''}`} aria-hidden="true" />
-          [01] // {preset.eosLabel}
+    <aside className="ed-coolprop-card" aria-label="Pembacaan properti fluida CoolProp">
+      <div className="ed-coolprop-head">
+        <span className="ed-coolprop-kicker">
+          <span className={`ed-coolprop-dot ${error ? 'is-err' : ''}`} aria-hidden="true" />
+          [ 01 / {preset.eosLabel.toUpperCase()} ]
         </span>
-        <span className="live-status">
-          {loading ? 'Menghitung...' : error ? 'API Offline' : 'FastAPI'}
+        <span className="ed-coolprop-status">
+          {loading ? 'MENGHITUNG...' : error ? 'API OFFLINE' : 'FASTAPI'}
         </span>
       </div>
 
-      <div className="live-controls">
-        <div className="live-presets" role="group" aria-label="Pilih fluida contoh">
+      <div className="ed-coolprop-controls">
+        <div className="ed-coolprop-presets" role="group" aria-label="Pilih fluida contoh">
           {PRESETS.map((item, idx) => (
             <button
               key={item.id}
               type="button"
-              className={`live-preset-btn ${idx === presetIdx ? 'is-active' : ''}`}
+              className={`ed-coolprop-pill ${idx === presetIdx ? 'is-active' : ''}`}
               aria-pressed={idx === presetIdx}
               onClick={() => handleSelectPreset(idx)}
             >
@@ -93,21 +93,21 @@ export function SpecPlotterCard() {
           ))}
         </div>
 
-        <div className="live-temp-ctrl" aria-label="Atur temperatur">
+        <div className="ed-coolprop-temp" aria-label="Atur temperatur">
           <button
             type="button"
-            className="live-step-btn"
+            className="ed-coolprop-step"
             aria-label="Turunkan suhu 10 derajat Celsius"
             onClick={() => setTempOffset((v) => v - 10)}
           >
             -10°
           </button>
-          <span className="live-cond">
+          <span className="ed-coolprop-cond">
             {preset.pressureBar} bar · {currentTemp} °C
           </span>
           <button
             type="button"
-            className="live-step-btn"
+            className="ed-coolprop-step"
             aria-label="Naikkan suhu 10 derajat Celsius"
             onClick={() => setTempOffset((v) => v + 10)}
           >
@@ -117,31 +117,31 @@ export function SpecPlotterCard() {
       </div>
 
       {error ? (
-        <div className="live-error">{error}</div>
+        <div className="ed-coolprop-error">{error}</div>
       ) : (
-        <div className={`live-metrics ${loading ? 'is-loading' : ''}`}>
-          <div className="live-cell">
-            <span className="live-label">Densitas</span>
-            <span className="live-val">
+        <div className={`ed-coolprop-metrics ${loading ? 'is-loading' : ''}`}>
+          <div className="ed-coolprop-cell">
+            <span className="ed-coolprop-label">Densitas</span>
+            <span className="ed-coolprop-val">
               {data ? `${data.density.toFixed(2)} kg/m³` : '...'}
             </span>
           </div>
-          <div className="live-cell">
-            <span className="live-label">Viskositas</span>
-            <span className="live-val">
+          <div className="ed-coolprop-cell">
+            <span className="ed-coolprop-label">Viskositas</span>
+            <span className="ed-coolprop-val">
               {data ? `${data.viscosity_cP.toFixed(4)} cP` : '...'}
             </span>
           </div>
-          <div className="live-cell">
-            <span className="live-label">Fasa</span>
-            <span className="live-val">{data ? formatPhase(data.phase) : '...'}</span>
+          <div className="ed-coolprop-cell">
+            <span className="ed-coolprop-label">Fasa</span>
+            <span className="ed-coolprop-val">{data ? formatPhase(data.phase) : '...'}</span>
           </div>
         </div>
       )}
 
-      <div className="live-foot">
-        <span>33 Fluida CoolProp · SI & US</span>
-        <Link to="/app/sizing" className="live-link">
+      <div className="ed-coolprop-foot">
+        <span>33 Fluida CoolProp · SI &amp; US</span>
+        <Link to="/app/sizing" className="ed-coolprop-link">
           Buka Sizing →
         </Link>
       </div>

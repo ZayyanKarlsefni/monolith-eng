@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { VerdictBadge } from '../components/ui/VerdictBadge';
+import { EditorialCursor } from '../components/editorial/EditorialCursor';
+import { EditorialHeader } from '../components/editorial/EditorialHeader';
 import { TOOLKIT_MODULES } from '../data/modules';
 
 const GROUPS = [
@@ -11,83 +12,65 @@ const GROUPS = [
 
 export function ModulesPage() {
   return (
-    <div className="lp-page">
-      <header className="nm-header">
-        <div className="nm-header-inner">
-          <Link to="/" className="nm-brand">
-            <span className="nm-brand-square" aria-hidden="true" />
-            <span>Monolith Eng</span>
-          </Link>
+    <div className="ed-page">
+      <EditorialCursor />
+      <EditorialHeader />
 
-          <nav className="nm-nav" aria-label="Navigasi halaman modul">
-            <Link to="/" className="nm-nav-link">
-              Beranda
-            </Link>
-            <Link to="/modul" className="nm-nav-link is-active" aria-current="page">
-              Modul
-            </Link>
-            <Link to="/app/sizing" className="btn btn-primary btn-sm">
-              Buka Workspace
-            </Link>
-          </nav>
-        </div>
-      </header>
-
-      <main className="lp-main">
-        <section className="lp-section" aria-labelledby="modul-page-title">
-          <div className="page-head">
+      <main className="ed-modules-main">
+        <section className="ed-container" aria-labelledby="modul-page-title">
+          <div className="ed-modules-head">
             <div>
-              <h1 id="modul-page-title">Indeks 9 Modul Engineering</h1>
-              <p className="page-head-sub">
-                Seluruh 9 modul perhitungan engineering telah aktif dan terhubung ke backend
-                FastAPI + CoolProp.
+              <span className="ed-kicker">[ INDEKS LENGKAP / 01 - 09 ]</span>
+              <h1 id="modul-page-title" className="ed-h2">
+                Sembilan Modul Engineering
+              </h1>
+              <p className="ed-modules-sub">
+                Seluruh modul terhubung langsung ke backend FastAPI + CoolProp dengan dukungan
+                satuan SI dan US Customary.
               </p>
             </div>
-            <Link to="/app/sizing" className="btn btn-primary btn-sm">
+            <Link to="/app/sizing" className="btn btn-primary">
               Buka Pipe Sizing
             </Link>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
+          <div className="ed-modules-groups">
             {GROUPS.map((groupName, gIdx) => {
               const items = TOOLKIT_MODULES.filter((m) => m.group === groupName);
               return (
-                <section key={groupName} aria-label={groupName}>
-                  <div className="lp-section-head">
-                    <h2>
-                      0{gIdx + 1} // {groupName}
+                <section key={groupName} className="ed-group-block" aria-label={groupName}>
+                  <div className="ed-group-head">
+                    <h2 className="ed-group-title">
+                      0{gIdx + 1} / {groupName}
                     </h2>
-                    <p className="lp-section-sub">{items.length} modul</p>
+                    <span className="ed-tag">{items.length} Modul</span>
                   </div>
 
-                  <div className="lp-module-grid">
+                  <div className="ed-modules-grid">
                     {items.map((mod) => (
                       <Link
                         key={mod.id}
                         to={mod.path}
-                        className={`lp-module-card ${mod.activeInPhase1 ? 'is-active-module' : ''}`}
+                        data-cursor="view"
+                        className="ed-module-card"
                       >
-                        <div>
-                          <div className="nm-card-index">
-                            <span className="nm-card-index-left">
-                              <span
-                                className={`nm-status-dot ${
-                                  mod.activeInPhase1 ? 'nm-status-dot-rust' : 'nm-status-dot-sage'
-                                }`}
-                                aria-hidden="true"
-                              />
-                              <span>[{mod.code}] // {mod.group}</span>
-                            </span>
-                            {mod.activeInPhase1 ? (
-                              <VerdictBadge status="SELECTED" label="Aktif" />
-                            ) : (
-                              <VerdictBadge status="INFO" label="Fase 2" />
-                            )}
-                          </div>
-                          <h3 className="nm-card-title">{mod.title}</h3>
-                          <p className="nm-card-body">{mod.summary}</p>
+                        <div className="ed-module-card-top">
+                          <span className="ed-tag">
+                            [ {mod.code} / {mod.group.toUpperCase()} ]
+                          </span>
+                          <span className="ed-module-arrow" aria-hidden="true">
+                            ↗
+                          </span>
                         </div>
-                        <div className="lp-module-std">{mod.standards}</div>
+
+                        <div className="ed-module-card-body">
+                          <h3 className="ed-h3">{mod.title}</h3>
+                          <p className="ed-card-desc">{mod.summary}</p>
+                        </div>
+
+                        <div className="ed-module-card-foot">
+                          <span className="ed-module-std">{mod.standards}</span>
+                        </div>
                       </Link>
                     ))}
                   </div>
@@ -98,13 +81,22 @@ export function ModulesPage() {
         </section>
       </main>
 
-      <footer className="lp-footer">
-        <div className="lp-footer-inner">
-          <span>
-            Monolith Eng. Hasil perhitungan adalah bantuan engineering, bukan pengganti
-            verifikasi engineer kompeten dan piping specification proyek.
-          </span>
-          <span>Backend API: /docs</span>
+      <footer className="ed-footer">
+        <div className="ed-container ed-footer-inner">
+          <div>
+            <Link to="/" className="ed-logo ed-logo-inverse">
+              MONOLITH ENG
+            </Link>
+            <p className="ed-footer-note">
+              Hasil perhitungan adalah alat bantu engineering, bukan pengganti verifikasi engineer
+              kompeten dan piping specification proyek.
+            </p>
+          </div>
+          <div className="ed-footer-links">
+            <Link to="/">Beranda</Link>
+            <Link to="/app/sizing">Pipe Sizing</Link>
+            <Link to="/app/reference">Referensi Standar</Link>
+          </div>
         </div>
       </footer>
     </div>

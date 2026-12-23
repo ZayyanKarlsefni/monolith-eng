@@ -1,49 +1,70 @@
 :root {
-  /* Nordic Monolith Ligne Claire Palette */
-  --nm-canvas-white: #F7F8F6;
-  --nm-surface-light: #D8DCD9;
-  --nm-surface-putty: #CFD4D2;
-  --nm-midtone-slate: #9AA2A4;
-  --nm-shadow-slate: #586163;
-  --nm-void-ink: #111415;
+  /* Editorial Monochrome High-Contrast Palette (DESIGN.md) */
+  --bg-light: #F2F2F2;
+  --bg-surface: #E6E5E1;
+  --bg-dark: #1A1A1A;
+  --bg-wave-mid: #363636;
+  --text-primary: #121212;
+  --text-inverse: #F2F2F2;
+  --text-muted: #6E6E6E;
+  --accent-pop: #FF4D2D;
 
-  --nm-river-sage: #7C9694;
-  --nm-river-light: #8DA6A3;
+  /* Compatibility & Semantic Aliases */
+  --nm-canvas-white: var(--bg-light);
+  --nm-surface-light: var(--bg-surface);
+  --nm-surface-putty: #DCDAD4;
+  --nm-midtone-slate: #B8B7B1;
+  --nm-shadow-slate: var(--text-muted);
+  --nm-void-ink: var(--text-primary);
+  --nm-river-sage: #5A5A5A;
+  --nm-river-light: #8A8A8A;
+  --nm-accent-rust: var(--accent-pop);
+  --nm-accent-umber: #CC361B;
+  --nm-accent-teal: var(--accent-pop);
 
-  --nm-accent-rust: #A84A44;
-  --nm-accent-umber: #6E4E43;
-  --nm-accent-teal: #528B9E;
+  --bg-canvas: var(--bg-light);
+  --bg-surface-elevated: #DCDAD4;
+  --border-subtle: #C9C8C2;
+  --border-strong: var(--text-primary);
+  --text-secondary: var(--text-muted);
+  --text-on-accent: var(--text-inverse);
+  --accent-primary: var(--text-primary);
+  --accent-hover: var(--accent-pop);
 
-  /* Semantic aliases */
-  --bg-canvas: var(--nm-canvas-white);
-  --bg-surface: var(--nm-surface-light);
-  --bg-surface-elevated: var(--nm-surface-putty);
-  --border-subtle: var(--nm-midtone-slate);
-  --border-strong: var(--nm-void-ink);
-  --text-primary: var(--nm-void-ink);
-  --text-secondary: var(--nm-shadow-slate);
-  --text-on-accent: var(--nm-canvas-white);
-  --accent-primary: var(--nm-accent-rust);
-  --accent-hover: var(--nm-accent-umber);
+  /* Typography */
+  --font-display: 'Zilla Slab', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-signature: 'Caveat Brush', cursive;
 
-  /* Typography: OpenMono strictly 400 & 500 */
-  --font-mono: "OpenMono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --weight-regular: 400;
   --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
 
-  --text-hero: clamp(1.25rem, 1.65vw, 1.625rem);
-  --text-h2: clamp(1.25rem, 1.8vw, 1.5rem);
-  --text-h3: 1rem;
-  --text-body: 0.8125rem;
-  --text-ui: 0.75rem;
-  --text-meta: 0.6875rem;
+  --text-hero: clamp(2.5rem, 6vw, 5.5rem);
+  --text-h2: clamp(1.75rem, 3.6vw, 3.25rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.75rem);
+  --text-body: 0.9375rem;
+  --text-ui: 0.8125rem;
+  --text-meta: 0.75rem;
 
-  /* Sharp architectural corners (0px) + micro-radius for clickable buttons (3px) */
-  --radius-none: 0px;
-  --radius-btn: 3px;
-  --shadow-solid: 3px 3px 0px var(--nm-void-ink);
-  --shadow-solid-hover: 4px 4px 0px var(--nm-void-ink);
-  --shadow-solid-active: 1px 1px 0px var(--nm-void-ink);
+  /* Layout, Radius & Motion */
+  --container-max: 1440px;
+  --gutter: clamp(1.25rem, 3vw, 2.5rem);
+  --radius-none: 6px;
+  --radius-card: 12px;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 200ms var(--ease-editorial);
+  --transition-slow: 600ms var(--ease-editorial);
+
+  --shadow-solid: none;
+  --shadow-solid-hover: none;
+  --shadow-solid-active: none;
 
   --sidebar-width: 264px;
   --sidebar-collapsed: 64px;
@@ -62,12 +83,13 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-weight: var(--weight-regular);
   font-size: var(--text-body);
   line-height: 1.6;
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-light);
   color: var(--text-primary);
+  overflow-x: hidden;
 }
 
 /* Base interaction affordances (R-39) */
@@ -141,67 +163,66 @@ textarea::placeholder {
   color: var(--text-secondary);
 }
 
-/* Hard-Edge Tactile Buttons (Section 6A & 6B) */
+/* Editorial Pill & Ghost Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 36px;
-  padding: 7px 15px;
-  border: 1.5px solid var(--border-strong);
-  border-radius: var(--radius-btn);
-  background-color: var(--bg-canvas);
+  min-height: 38px;
+  padding: 8px 18px;
+  border: 1px solid var(--text-primary);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
   color: var(--text-primary);
-  font-size: var(--text-ui);
-  font-weight: var(--weight-medium);
-  letter-spacing: 0.03em;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: var(--weight-regular);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-decoration: none;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .btn:hover:not(:disabled) {
-  background-color: var(--nm-surface-light);
-  box-shadow: var(--shadow-solid);
+  background-color: var(--bg-surface);
+  border-color: var(--text-primary);
 }
 
 .btn:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: var(--shadow-solid-active);
+  transform: scale(0.98);
 }
 
 .btn-primary {
-  background-color: var(--accent-primary);
-  color: var(--text-on-accent);
-  border: 1.5px solid var(--border-strong);
-  box-shadow: var(--shadow-solid);
+  background-color: var(--text-primary);
+  color: var(--text-inverse);
+  border: 1px solid var(--text-primary);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--accent-primary);
-  color: var(--text-on-accent);
-  transform: translate(-1px, -1px);
-  box-shadow: var(--shadow-solid-hover);
+  background-color: var(--accent-pop);
+  border-color: var(--accent-pop);
+  color: var(--text-inverse);
 }
 
 .btn-primary:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: var(--shadow-solid-active);
+  transform: scale(0.98);
 }
 
 .btn-surface {
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-surface);
+  border-color: transparent;
 }
 
 .btn-surface:hover:not(:disabled) {
-  background-color: var(--nm-surface-light);
-  box-shadow: var(--shadow-solid);
+  background-color: var(--bg-surface-elevated);
+  border-color: var(--text-primary);
 }
 
 .btn-sm {
-  min-height: 30px;
-  padding: 4px 10px;
-  font-size: var(--text-meta);
+  min-height: 32px;
+  padding: 6px 14px;
+  font-size: 0.6875rem;
 }
 
 /* Panels & Fieldsets */

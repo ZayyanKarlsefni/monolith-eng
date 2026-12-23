@@ -1,130 +1,77 @@
-# DESIGN.md — Nordic Monolith Ligne Claire Web System
+# Web Identity Design System (`DESIGN.md`)
 
-> **Core Philosophy:** Estetika komik Eropa (*Ligne Claire*) bertemu disiplin antarmuka editorial-teknis. Tidak ada ilusi kedalaman palsu, tidak ada gradasi lembut, tidak ada efek neon. Seluruh antarmuka web dibangun dengan bidang datar (*flat planar*), garis batas tinta arang tegas (`1px`–`1.5px`), ruang putih yang lapang (≥ 35% di area *hero*), serta tipografi **Open Mono** (`400 Regular` dan `500 Medium`) yang presisi.
+Dokumentasi panduan identitas visual dan sistem desain antarmuka web **Monolith Eng** bergaya **Editorial Monokrom Berkontras Tinggi** dengan sentuhan elemen organik (*organic wave & hand-drawn ink accents*).
 
-## 1. Visual Foundation & Anti-AI Slop Rules
+---
 
-Untuk menjaga kesatuan visual antara ilustrasi *warehouse* dan elemen UI website, **semua aturan ini wajib dipatuhi tanpa pengecualian**:
+## 1. Design Principles
 
-| Dilarang Keras (AI Slop / Generic UI) | Wajib Digunakan (Nordic Monolith Ligne Claire) | 
-| :--- | :--- | 
-| `box-shadow` buram (soft blur / elevation) | `box-shadow` solid offset tajam (mis. `3px 3px 0px #111415`) atau tanpa bayangan sama sekali (`none`). | 
-| `linear-gradient` / `radial-gradient` / *glow* | Warna blok datar (*solid hex*) murni. | 
-| `backdrop-filter: blur()` (*glassmorphism*) | Latar belakang solid opak (`#F7F8F6` atau `#CFD4D2`). | 
-| Sudut membulat berlebihan (`border-radius: 12px`–`999px`) | Sudut siku tajam (`border-radius: 0px`) atau mikro (`2px`) untuk kesan arsitektural. | 
-| Warna neon, ungu/biru AI generik, atau saturasi tinggi | Palet monokrom batu tulis dingin (90%–95%) + aksen hangat mikro ber-saturasi rendah (maks. 5%). | 
-| Ikon 3D, ilustrasi campur aduk, atau emoji | Ikon vektor garis tipis (*stroke-only* `1.25px`–`1.5px`, warna `#111415`). | 
+1. **Editorial Clarity:** Tata letak berbasis *grid* lapang dengan ruang kosong (*whitespace*) yang disengaja agar konten bernapas dan mudah dipindai.
+2. **High-Contrast Monochrome:** Menggunakan variasi *off-white* dan *soft charcoal* (menghindari `#000000` dan `#FFFFFF` murni) untuk kenyamanan visual, ditambah satu warna aksen mikro untuk interaksi.
+3. **Organic Meets Structured:** Memadukan tipografi geometris dan *grid* asimetris yang rapi dengan aksen ilustrasi gelombang serta coretan tangan (*hand-drawn*).
+4. **Intentional Motion:** Animasi bersifat halus, fungsional, dan responsif terhadap interaksi pengguna (*scroll* & *hover*).
 
-## 2. Color Tokens (Exact Palette Mapping)
+---
 
-Seluruh kode warna UI diambil langsung dari spektrum warna ilustrasi agar elemen web menyatu sempurna dengan gambar *hero*.
+## 2. Color System (Tokens)
 
-```css
-:root {
-  /* === BASE & CANVAS (90% - 95% Visual Weight) === */
-  --nm-canvas-white:   #F7F8F6; /* Latar langit putih & background halaman utama */
-  --nm-surface-light:  #D8DCD9; /* Bidang pelataran beton terang / card surface */
-  --nm-surface-putty:  #CFD4D2; /* Bidang alternatif, hover state ringan, tabel header */
-  --nm-midtone-slate:  #9AA2A4; /* Garis pemisah sekunder, teks non-aktif, border halus */
-  --nm-shadow-slate:   #586163; /* Teks sekunder, label metadata, footer surface gelap */
-  --nm-void-ink:       #111415; /* Warna utama garis kontur (outline), teks utama, solid shadow */
+### Primary & Surface Palette
 
-  /* === SECONDARY COOL (Elemen Air / Status Teknis) === */
-  --nm-river-sage:     #7C9694; /* Indikator pasif, link sekunder, badge status netral */
-  --nm-river-light:    #8DA6A3; /* Hover state untuk elemen sage-teal */
+| Role | Token Name | HEX | RGB | Usage |
+| :--- | :--- | :--- | :--- | :--- |
+| **Primary Canvas** | `--bg-light` | `#F2F2F2` | `242, 242, 242` | Latar belakang utama pada *light section*. |
+| **Surface Secondary** | `--bg-surface` | `#E6E5E1` | `230, 229, 225` | *Card* modul/portofolio, *tag*, dan pemisah blok halus. |
+| **Dark Canvas** | `--bg-dark` | `#1A1A1A` | `26, 26, 26` | *Dark showcase*, *footer*, dan transisi *dark section*. |
+| **Mid-Layer Accent** | `--bg-wave-mid` | `#363636` | `54, 54, 54` | Lapisan ilustrasi organik/gelombang, *border* sekunder. |
 
-  /* === MICRO FOCAL ACCENTS (Maksimal 3% - 5% Luas Layar) === */
-  --nm-accent-rust:    #A84A44; /* Primary CTA, indikator kritis, penekanan aktif */
-  --nm-accent-umber:   #6E4E43; /* Aksen sekunder, border aktif hangat */
-  --nm-accent-teal:    #528B9E; /* Aksen fokus interaktif (focus ring / link aktif) */
-}
-```
+### Typography & Accent Palette
 
-### Aturan Distribusi Warna:
-* **Canvas & Typography:** Gunakan `--nm-canvas-white` (`#F7F8F6`) sebagai latar belakang halaman agar menyatu tanpa batas (*seamless*) dengan 35%+ ruang putih langit pada ilustrasi.
-* **Primary Ink:** Gunakan `--nm-void-ink` (`#111415`) untuk seluruh teks utama, garis batas kartu, dan batas tombol. Rasio kontras `#111415` di atas `#F7F8F6` adalah **~17:1 (AAA)**.
-* **Strict Accent Budget:** Warna `--nm-accent-rust` (`#A84A44`) **hanya** boleh muncul pada 1 tombol utama per *viewport*, titik status (*status dot*), atau penanda nomor indeks. Jangan pernah menggunakannya sebagai latar belakang seluruh *section*.
+| Role | Token Name | HEX | RGB | Usage |
+| :--- | :--- | :--- | :--- | :--- |
+| **Primary Text** | `--text-primary` | `#121212` | `18, 18, 18` | Judul (*headline*) dan teks bodi di atas *canvas* terang. |
+| **Inverse Text** | `--text-inverse` | `#F2F2F2` | `242, 242, 242` | Teks utama di atas *canvas* gelap. |
+| **Muted Text** | `--text-muted` | `#6E6E6E` | `110, 110, 110` | *Caption*, metadata tahun, kategori proyek, dan label kecil. |
+| **Interactive Accent** | `--accent-pop` | `#FF4D2D` | `255, 77, 45` | *Hover state* tombol, titik indikator aktif, atau *cursor follower*. |
 
-## 3. Typography System — Open Mono (Regular & Medium Only)
+---
 
-Seluruh sistem teks menggunakan **`Open Mono`** yang dibatasi secara disiplin hanya pada dua bobot: **`400` (Regular)** dan **`500` (Medium)**. Hierarki dibangun melalui **skala ukuran, warna, dan spasi huruf (*letter-spacing*)**, bukan ketebalan *bold* yang berat.
+## 3. Typography Hierarchy
 
-```css
-:root {
-  --font-mono: 'Open Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --weight-regular: 400;
-  --weight-medium: 500;
-}
-```
+| Category | Font Family | Weight | Desktop Size | Line Height | Letter Spacing | Usage |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Signature / Logo** | `Caveat Brush` | 400 | Variable | `1.0` | `0.02em` | Logotype, anotasi coretan tangan (*all-caps*, `rotate(-2deg)`). |
+| **Hero Display (H1)** | `Zilla Slab` | 700 | `64px – 84px` | `1.04` | `-0.02em` | Judul utama pada *hero section*. |
+| **Section Heading (H2)** | `Zilla Slab` / `Plus Jakarta Sans` | 600–700 | `40px – 56px` | `1.05` | `-0.02em` | Judul tiap bagian halaman. |
+| **Subheading (H3)** | `Plus Jakarta Sans` | 600 | `24px – 32px` | `1.2` | `-0.01em` | Judul *card* modul atau fitur. |
+| **Body Copy** | `Plus Jakarta Sans` | 400–500 | `16px – 18px` | `1.6` | `0` | Paragraf utama dan deskripsi modul. |
+| **Metadata / Label** | `Space Mono` | 400 | `12px – 13px` | `1.4` | `0.08em` | Navigasi, kode modul, kategori (*uppercase*, misal: `[ 01 / SIZING ]`). |
 
-### Hierarki & Skala Tipografi
+---
 
-| Token | Ukuran (`Desktop` / `Mobile`) | Weight | Line Height | Letter Spacing | Penggunaan | 
-| :--- | :--- | :--- | :--- | :--- | :--- | 
-| `--text-hero` | `clamp(2rem, 4vw, 3.25rem)` | `500` (Medium) | `1.1` | `-0.03em` | Judul utama di dalam *white space* langit hero | 
-| `--text-h2` | `clamp(1.5rem, 2.5vw, 2rem)` | `500` (Medium) | `1.2` | `-0.02em` | Judul section (`01 // INFRASTRUCTURE`) | 
-| `--text-h3` | `1.125rem` (`18px`) | `500` (Medium) | `1.3` | `-0.01em` | Judul kartu, sub-header modul | 
-| `--text-body` | `0.9375rem` (`15px`) | `400` (Regular) | `1.65` | `0em` | Paragraf utama (maks. lebar `65ch`) | 
-| `--text-ui` | `0.8125rem` (`13px`) | `500` (Medium) | `1.2` | `0.04em` | Tombol, tautan navigasi (UPPERCASE opsional) | 
-| `--text-meta` | `0.75rem` (`12px`) | `400` (Regular) | `1.4` | `0.06em` | Koordinat, indeks tabel, footer, caption | 
+## 4. Layout & Grid System
 
-## 4. Hero Section Composition (Mapping ke Gambar Warehouse)
+- **Max Container Width:** `1440px`
+- **Grid Structure:** 12-kolom (Desktop), 8-kolom (Tablet), 4-kolom (Mobile)
+- **Gutter:** `clamp(1.25rem, 3vw, 2.5rem)` (`20px – 40px`)
+- **Asymmetrical Pattern:** Untuk galeri modul unggulan, gunakan pasangan asimetris (kartu pertama 7 kolom, kartu kedua 5 kolom dengan *vertical offset* ke bawah sebesar `64px – 96px`).
+- **Border Radius:**
+  - Card / Media: `12px` (`--radius-card`)
+  - Button / Tag / Pill: `999px` (`--radius-pill`)
+- **Workspace Density:** Form dan tabel kalkulasi engineering di `/app/*` mempertahankan kepadatan tinggi agar nyaman dipakai bekerja.
 
-Ilustrasi gudang memiliki **≥ 35% ruang putih langit bersih (`#F7F8F6`) di bagian atas**. Ruang ini dirancang khusus sebagai *container* teks utama tanpa perlu menumpuk *overlay* gelap di atas bangunan.
+---
 
-```text
-┌──────────────────────────────────────────────────────────────────┐
-│ [NAVBAR: Minimalis, 1px solid #111415 bottom border, transparan] │
-├──────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│   [H1: OPEN MONO MEDIUM, #111415]        (Area White Space 35%+) │
-│   [Subcopy singkat maks 2 baris]         (Tidak menyentuh gunung)│
-│   [CTA Primary: #A84A44]  [CTA Secondary: Outline #111415]       │
-│                                                                  │
-│      /\        /\              /\      /\                        │
-│   __/  \______/  \____/\______/  \____/  \___   (Pegunungan)     │
-│        [      ILLUSTRATION: WAREHOUSE      ]                     │
-│                                                                  │
-└──────────────────────────────────────────────────────────────────┘
-```
+## 5. Signature Visual Elements
 
-### Aturan Penempatan Hero:
-* **Posisi Teks:** Rata kiri (*left-aligned*) dengan `padding-left` mengikuti *container* utama (`max-width: 1280px`), atau rata tengah (*center-aligned*) tepat di zona 0%–32% dari tepi atas *container* gambar.
-* **Zero Overlay:** Jangan menambahkan `rgba(0,0,0,0.4)` atau gradasi putih di atas gambar. Pastikan `background-color` halaman sama persis dengan warna langit gambar (`#F7F8F6`).
-* **Mobile Breakpoint (`< 768px`):** Pisahkan teks dan gambar secara vertikal (*stack*). Teks berada di blok atas dengan latar `#F7F8F6`, diikuti gambar ilustrasi dengan rasio aspek utuh `16:9` tepat di bawahnya agar detail gudang tetap terbaca jelas.
+- **Organic Wave / Ink Horizon Divider:** Pemisah antar-bagian menggunakan siluet gelombang organik berlapis (`#1A1A1A` dan `#363636` bertemu dengan `#F2F2F2`) dalam format SVG responsif (`preserveAspectRatio="none"`).
+- **Hand-Drawn Micro Annotations:** Elemen vektor tipis (`stroke-width: 1.5px`) seperti panah melengkung dan garis bawah bergelombang di sekitar tombol CTA utama.
+- **Buttons & Tags:** Primary button `#121212` / teks `#F2F2F2` berbentuk *pill* (`999px`) berubah menjadi `#FF4D2D` saat hover; Ghost button berborder `1px solid currentColor` dengan `Space Mono`; Tag metadata `#E6E5E1` / teks `#121212`.
 
-## 5. Layout Grid, Borders & Spacing
+---
 
-* **Container Maksimal:** `1280px` dengan *padding* horizontal `1.5rem` (mobile) / `3rem` (desktop).
-* **Border System:**
-  * *Primary Divider & Card Frame:* `1px solid #111415`
-  * *Secondary Grid Line:* `1px solid #9AA2A4` (terinspirasi garis sambungan beton pada pelataran gudang)
-  * *Accent Rule:* `2px solid #A84A44` (hanya untuk *active tab* atau garis penanda kiri)
-* **Spacing Scale (Basis `8px`):** `4px`, `8px`, `16px`, `24px`, `32px`, `48px`, `64px`, `96px`.
-* **Corner Radius:** `0px` pada kartu, panel, input, dan tabel; mikro-radius `3px` khusus pada tombol (`.btn`).
+## 6. Motion & Interaction Guidelines
 
-## 6. Component Specifications
-
-### A. Primary Button (Hard-Edge Tactile)
-* **Default:** Background `#A84A44`, Teks `#F7F8F6`, Font `Open Mono Medium (500)`, Border `1.5px solid #111415`, Shadow `3px 3px 0px #111415`, Radius `3px`.
-* **Hover:** Transform `translate(-1px, -1px)`, Shadow `4px 4px 0px #111415`.
-* **Active:** Transform `translate(2px, 2px)`, Shadow `1px 1px 0px #111415`.
-
-### B. Secondary Button (Outline)
-* **Default:** Background `#F7F8F6`, Teks `#111415`, Font `Open Mono Medium (500)`, Border `1.5px solid #111415`, Shadow `none`.
-* **Hover:** Background `#D8DCD9`, Shadow `3px 3px 0px #111415`.
-
-### C. Editorial Card / Data Block
-* **Structure:** Background `#F7F8F6` (atau `#D8DCD9` untuk variasi planar), Border `1px solid #111415`, Padding `24px`.
-* **Header Indeks:** Gunakan pola `[01] // JUDUL` dengan font `--text-meta` (`400`) warna `#586163` dan titik indikator `6px x 6px` warna `#A84A44` atau `#7C9694`.
-
-### D. Navigation Bar
-* **Height:** `64px` fixed atau sticky.
-* **Style:** Background `#F7F8F6`, Border bawah `1px solid #111415`.
-* **Content:** Logo teks `Open Mono Medium (500)` di kiri + maks. 4 tautan menu datar + 1 tombol aksi kecil di kanan.
-
-## 7. Pre-Release Checklist (Wajib Lulus)
-1. **Tipografi:** Apakah seluruh teks hanya menggunakan `Open Mono` dengan bobot `400` (Regular) atau `500` (Medium)?
-2. **Zero Blur Shadow:** Apakah semua `box-shadow` memiliki *blur radius* `0px` (hanya *offset* solid seperti `3px 3px 0px #111415` atau `none`)?
-3. **Seamless Hero Sky:** Apakah warna latar halaman menyatu mulus dengan `--nm-canvas-white` (`#F7F8F6`)?
-4. **Strict Accent Budget:** Apakah penggunaan warna `#A84A44` tetap di bawah 5% dari total luas layar?
+- **Easing Curve:** `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease-editorial`)
+- **Custom Cursor (Desktop):** Titik indikator `12px` yang membesar menjadi `64px` bertuliskan `"VIEW"` saat diarahkan ke *card* modul.
+- **Parallax Wave:** Lapisan gelombang `#363636` bergerak dengan kecepatan `0.15x` lebih lambat dibanding lapisan `#1A1A1A` saat scroll.
+- **Reveal Animation:** Elemen masuk dengan `clip-path: inset(100% 0 0 0)` menuju `inset(0 0 0 0)` saat memasuki viewport (menghormati `prefers-reduced-motion: reduce`).

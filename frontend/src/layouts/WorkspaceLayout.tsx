@@ -48,9 +48,8 @@ function WorkspaceInner() {
         aria-label="Navigasi modul engineering"
       >
         <div className="ws-side-head">
-          <Link to="/" className="ws-side-brand" title="Kembali ke Landing Page">
-            <span className="nm-brand-square" aria-hidden="true" />
-            {!collapsed ? <span>Monolith Eng</span> : null}
+          <Link to="/" className="ed-ws-brand" title="Kembali ke Landing Page">
+            {collapsed ? 'ME' : 'MONOLITH ENG'}
           </Link>
           <button
             type="button"
@@ -109,9 +108,8 @@ function WorkspaceInner() {
 
       <div className="ws-content-wrap">
         <header className="ws-mobile-bar no-print">
-          <Link to="/" className="nm-brand">
-            <span className="nm-brand-square" aria-hidden="true" />
-            <span>Monolith Eng</span>
+          <Link to="/" className="ed-ws-brand">
+            MONOLITH ENG
           </Link>
           <button
             ref={mobileMenuBtnRef}
