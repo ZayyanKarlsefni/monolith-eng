@@ -58,7 +58,7 @@ export function WaveDivider({ direction = 'light-to-dark' }: WaveDividerProps) {
         }
 
         ctx.beginPath();
-        ctx.moveTo(0, height);
+        ctx.moveTo(0, height + 2);
         ctx.lineTo(pts[0].x, pts[0].y);
 
         for (let i = 0; i < pts.length - 1; i++) {
@@ -71,7 +71,7 @@ export function WaveDivider({ direction = 'light-to-dark' }: WaveDividerProps) {
 
         const last = pts[pts.length - 1];
         ctx.lineTo(last.x, last.y);
-        ctx.lineTo(width, height);
+        ctx.lineTo(width, height + 2);
         ctx.closePath();
 
         ctx.fillStyle = layer.color;

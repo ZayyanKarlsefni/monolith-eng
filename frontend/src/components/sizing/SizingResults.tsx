@@ -17,10 +17,10 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
   if (loading) {
     return (
       <section className="lc-panel" aria-live="polite" aria-busy="true">
-        <h2 className="panel-title">Hasil Perhitungan</h2>
+        <h2 className="panel-title">Calculation Results</h2>
         <div className="empty-state">
-          <h3>Menghitung ukuran pipa...</h3>
-          <p>Memproses properti fluida CoolProp dan kriteria hidraulik di backend FastAPI.</p>
+          <h3>Calculating pipe size...</h3>
+          <p>Evaluating CoolProp fluid properties and hydraulic criteria in the FastAPI backend.</p>
         </div>
       </section>
     );
@@ -29,8 +29,8 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
   if (error) {
     return (
       <section className="lc-panel" aria-live="assertive">
-        <h2 className="panel-title">Hasil Perhitungan</h2>
-        <NoticeBox variant="err" title="Perhitungan gagal">
+        <h2 className="panel-title">Calculation Results</h2>
+        <NoticeBox variant="err" title="Calculation failed">
           {error}
         </NoticeBox>
       </section>
@@ -40,12 +40,12 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
   if (!data) {
     return (
       <section className="lc-panel">
-        <h2 className="panel-title">Hasil Perhitungan</h2>
+        <h2 className="panel-title">Calculation Results</h2>
         <div className="empty-state">
-          <h3>Belum ada hasil sizing</h3>
+          <h3>No sizing results yet</h3>
           <p>
-            Lengkapi kondisi operasi, laju aliran, dan panjang line di panel kiri, lalu tekan{' '}
-            <strong>Hitung Ukuran Pipa</strong>.
+            Configure operating conditions, flow rate, and line geometry on the left panel, then
+            click <strong>Calculate Pipe Size</strong>.
           </p>
         </div>
       </section>
@@ -59,17 +59,17 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
   const u = disp.units;
 
   const dpRows = [
-    ['Gesekan pipa lurus', disp.dp_friction],
-    ['Fitting & valve (minor loss)', disp.dp_fittings],
-    ['Elevasi (statik)', disp.dp_static],
-    ['Peralatan inline', disp.dp_equipment],
+    ['Straight pipe friction', disp.dp_friction],
+    ['Fittings & valves (minor loss)', disp.dp_fittings],
+    ['Elevation (static)', disp.dp_static],
+    ['Inline equipment', disp.dp_equipment],
   ] as const;
   const dpTotalNonZero = Math.abs(disp.dp_total) > 1e-12 ? disp.dp_total : null;
   const allWarnings = [...(data.warnings ?? []), ...(h.warnings ?? [])];
 
   return (
     <section className="lc-panel" aria-live="polite">
-      <h2 className="panel-title">Hasil Perhitungan</h2>
+      <h2 className="panel-title">Calculation Results</h2>
 
       <div className="result-headline">
         <div>
@@ -80,21 +80,21 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
           </div>
         </div>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-          <VerdictBadge status="SELECTED" label="Terpilih" />
+          <VerdictBadge status="SELECTED" label="Selected" />
           <VerdictBadge status={s.verdict.overall} />
         </div>
       </div>
 
       <div className="kpi-grid">
         <div className="kpi-card">
-          <div className="kpi-label">Kecepatan</div>
+          <div className="kpi-label">Velocity</div>
           <div className="kpi-value">
             {fmt(disp.velocity, 2)} <span className="kpi-unit">{u.velocity}</span>
           </div>
         </div>
         {disp.velocity_outlet !== null && disp.velocity_outlet !== undefined ? (
           <div className="kpi-card">
-            <div className="kpi-label">Kecepatan outlet</div>
+            <div className="kpi-label">Outlet velocity</div>
             <div className="kpi-value">
               {fmt(disp.velocity_outlet, 2)} <span className="kpi-unit">{u.velocity}</span>
             </div>
@@ -107,26 +107,26 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
           </div>
         </div>
         <div className="kpi-card">
-          <div className="kpi-label">dP total</div>
+          <div className="kpi-label">Total dP</div>
           <div className="kpi-value">
             {fmt(disp.dp_total, 4)} <span className="kpi-unit">{u.dp}</span>
           </div>
         </div>
         <div className="kpi-card">
-          <div className="kpi-label">Gradien</div>
+          <div className="kpi-label">Gradient</div>
           <div className="kpi-value">
             {fmt(disp.dp_per_100, 4)} <span className="kpi-unit">{u.dp_per_length}</span>
           </div>
         </div>
         <div className="kpi-card">
-          <div className="kpi-label">P outlet</div>
+          <div className="kpi-label">Outlet P</div>
           <div className="kpi-value">
             {fmt(disp.p_outlet, 3)} <span className="kpi-unit">{u.pressure}</span>
           </div>
         </div>
         {h.mach_outlet !== null && h.mach_outlet !== undefined ? (
           <div className="kpi-card">
-            <div className="kpi-label">Mach outlet</div>
+            <div className="kpi-label">Outlet Mach</div>
             <div className="kpi-value">{fmt(h.mach_outlet, 4)}</div>
           </div>
         ) : null}
@@ -138,16 +138,16 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
         ) : null}
       </div>
 
-      <h3 className="result-section-title">Kriteria</h3>
+      <h3 className="result-section-title">Criteria</h3>
       <div className="lc-table-wrap">
         <table className="lc-table">
           <thead>
             <tr>
               <th>Check</th>
-              <th className="num">Nilai</th>
-              <th className="num">Batas</th>
+              <th className="num">Value</th>
+              <th className="num">Limit</th>
               <th>Status</th>
-              <th>Catatan</th>
+              <th>Notes</th>
             </tr>
           </thead>
           <tbody>
@@ -176,12 +176,12 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
         </table>
       </div>
 
-      <h3 className="result-section-title">Rincian Pressure Drop</h3>
+      <h3 className="result-section-title">Pressure Drop Breakdown</h3>
       <div className="lc-table-wrap">
         <table className="lc-table">
           <thead>
             <tr>
-              <th>Komponen</th>
+              <th>Component</th>
               <th className="num">{u.dp}</th>
               <th className="num">%</th>
             </tr>
@@ -210,7 +210,7 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
       {s.fittings && s.fittings.length > 0 ? (
         <details className="details-box">
           <summary>
-            Rincian K-factor (Sum K = {fmt(s.k_total, 3)}, L_eq = {fmt(h.equivalent_length_m, 2)} m)
+            K-factor Breakdown (Sum K = {fmt(s.k_total, 3)}, L_eq = {fmt(h.equivalent_length_m, 2)} m)
           </summary>
           <div className="lc-table-wrap" style={{ marginTop: 8 }}>
             <table className="lc-table">
@@ -218,8 +218,8 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
                 <tr>
                   <th>Fitting</th>
                   <th className="num">Qty</th>
-                  <th className="num">K satuan</th>
-                  <th className="num">K total</th>
+                  <th className="num">Unit K</th>
+                  <th className="num">Total K</th>
                   <th className="num">L eq (m)</th>
                   <th>Basis</th>
                 </tr>
@@ -243,16 +243,16 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
 
       {data.comparison && data.comparison.length > 1 ? (
         <>
-          <h3 className="result-section-title">Tabel Banding Ukuran</h3>
+          <h3 className="result-section-title">Size Comparison Table</h3>
           <div className="lc-table-wrap">
             <table className="lc-table">
               <thead>
                 <tr>
-                  <th>Ukuran</th>
+                  <th>Size</th>
                   <th className="num">ID (mm)</th>
                   <th className="num">v ({u.velocity})</th>
                   <th className="num">Re</th>
-                  <th className="num">dP total ({u.dp})</th>
+                  <th className="num">Total dP ({u.dp})</th>
                   <th className="num">{u.dp_per_length}</th>
                   <th>Verdict</th>
                 </tr>
@@ -300,8 +300,8 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
             <table className="lc-table">
               <thead>
                 <tr>
-                  <th>Suku</th>
-                  <th className="num">Nilai</th>
+                  <th>Term</th>
+                  <th className="num">Value</th>
                 </tr>
               </thead>
               <tbody>
@@ -319,18 +319,18 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
 
       {data.pressure_design ? (
         <>
-          <h3 className="result-section-title">Pressure Design ASME B31.3</h3>
+          <h3 className="result-section-title">ASME B31.3 Pressure Design</h3>
           {data.pressure_design.error ? (
             <NoticeBox variant="err">{data.pressure_design.error}</NoticeBox>
           ) : (
             <NoticeBox variant={data.pressure_design.verdict === 'FAIL' ? 'err' : 'info'}>
               <VerdictBadge status={data.pressure_design.verdict} />{' '}
-              {`t perlu ${fmt(data.pressure_design.display.t_pressure, 3)} ${data.pressure_design.display.units.wall}, `}
-              {`T nominal perlu ${fmt(data.pressure_design.display.t_nominal_required, 3)} ${data.pressure_design.display.units.wall}, `}
-              {`dinding terpasang ${fmt(data.pressure_design.display.selected_wall, 2)} ${data.pressure_design.display.units.wall} -> `}
+              {`req t ${fmt(data.pressure_design.display.t_pressure, 3)} ${data.pressure_design.display.units.wall}, `}
+              {`req nominal T ${fmt(data.pressure_design.display.t_nominal_required, 3)} ${data.pressure_design.display.units.wall}, `}
+              {`installed wall ${fmt(data.pressure_design.display.selected_wall, 2)} ${data.pressure_design.display.units.wall} -> `}
               {`MAWP ${fmt(data.pressure_design.display.mawp, 2)} ${data.pressure_design.display.units.pressure}`}
               {data.pressure_design.suggested_schedule
-                ? ` | schedule minimum memenuhi: Sch ${data.pressure_design.suggested_schedule}`
+                ? ` | min passing schedule: Sch ${data.pressure_design.suggested_schedule}`
                 : ''}
             </NoticeBox>
           )}
@@ -339,28 +339,28 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
 
       {data.insulation ? (
         <>
-          <h3 className="result-section-title">Insulasi &amp; Rugi Panas</h3>
+          <h3 className="result-section-title">Insulation &amp; Heat Loss</h3>
           <div className="kpi-grid">
             <div className="kpi-card">
-              <div className="kpi-label">Rugi panas</div>
+              <div className="kpi-label">Heat loss</div>
               <div className="kpi-value">
                 {fmt(data.insulation.heat_loss_w_per_m, 1)} <span className="kpi-unit">W/m</span>
               </div>
             </div>
             <div className="kpi-card">
-              <div className="kpi-label">Suhu permukaan</div>
+              <div className="kpi-label">Surface temp</div>
               <div className="kpi-value">
                 {fmt(data.insulation.surface_temp_c, 1)} <span className="kpi-unit">C</span>
               </div>
             </div>
             <div className="kpi-card">
-              <div className="kpi-label">h permukaan</div>
+              <div className="kpi-label">Surface h</div>
               <div className="kpi-value">
                 {fmt(data.insulation.h_total, 2)} <span className="kpi-unit">W/m2K</span>
               </div>
             </div>
             <div className="kpi-card">
-              <div className="kpi-label">Tebal insulasi</div>
+              <div className="kpi-label">Thickness</div>
               <div className="kpi-value">
                 {fmt(data.insulation.thickness_mm, 0)} <span className="kpi-unit">mm</span>
               </div>
@@ -379,10 +379,10 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
             <table className="lc-table">
               <thead>
                 <tr>
-                  <th>Lapisan</th>
+                  <th>Layer</th>
                   <th className="num">R (m.K/W)</th>
-                  <th className="num">T masuk (C)</th>
-                  <th className="num">T keluar (C)</th>
+                  <th className="num">T in (C)</th>
+                  <th className="num">T out (C)</th>
                 </tr>
               </thead>
               <tbody>
@@ -396,7 +396,7 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
                 ))}
                 <tr>
                   <td>
-                    Permukaan (konv {fmt(data.insulation.h_convection, 2)} + rad{' '}
+                    Surface (conv {fmt(data.insulation.h_convection, 2)} + rad{' '}
                     {fmt(data.insulation.h_radiation, 2)})
                   </td>
                   <td className="num">{fmt(data.insulation.surface_resistance, 4)}</td>
@@ -408,14 +408,14 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
           </div>
 
           <details className="details-box">
-            <summary>Sensitivitas terhadap koefisien permukaan h</summary>
+            <summary>Sensitivity to surface coefficient h</summary>
             <div className="lc-table-wrap" style={{ marginTop: 8 }}>
               <table className="lc-table">
                 <thead>
                   <tr>
                     <th className="num">h (W/m2K)</th>
-                    <th className="num">Rugi panas (W/m)</th>
-                    <th className="num">Suhu permukaan (C)</th>
+                    <th className="num">Heat loss (W/m)</th>
+                    <th className="num">Surface temp (C)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -430,8 +430,8 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
               </table>
             </div>
             <p className="field-hint" style={{ marginTop: 6 }}>
-              h yang dipakai: {fmt(data.insulation.h_total, 2)} W/m2K ({data.insulation.h_basis}).
-              k insulasi: {data.insulation.k_basis}.
+              Used h: {fmt(data.insulation.h_total, 2)} W/m2K ({data.insulation.h_basis}).
+              Insulation k: {data.insulation.k_basis}.
             </p>
           </details>
         </>
@@ -439,37 +439,37 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
 
       {data.support ? (
         <>
-          <h3 className="result-section-title">Jarak Antar Support</h3>
+          <h3 className="result-section-title">Pipe Support Span</h3>
           <div className="kpi-grid">
             <div className="kpi-card">
-              <div className="kpi-label">Jarak maksimum</div>
+              <div className="kpi-label">Maximum span</div>
               <div className="kpi-value">
                 {fmt(data.support.display.span, 2)}{' '}
                 <span className="kpi-unit">{data.support.display.units.length}</span>
               </div>
             </div>
             <div className="kpi-card">
-              <div className="kpi-label">Kriteria penentu</div>
+              <div className="kpi-label">Governing criterion</div>
               <div className="kpi-value">
-                {data.support.governed_by === 'deflection' ? 'sag' : 'tegangan'}
+                {data.support.governed_by === 'deflection' ? 'sag' : 'stress'}
               </div>
             </div>
             <div className="kpi-card">
-              <div className="kpi-label">Sag di bentang itu</div>
+              <div className="kpi-label">Sag at span</div>
               <div className="kpi-value">
                 {fmt(data.support.display.deflection_at_span_mm, 2)}{' '}
                 <span className="kpi-unit">mm</span>
               </div>
             </div>
             <div className="kpi-card">
-              <div className="kpi-label">Tegangan di bentang itu</div>
+              <div className="kpi-label">Stress at span</div>
               <div className="kpi-value">
                 {fmt(data.support.display.stress_at_span, 1)}{' '}
                 <span className="kpi-unit">{data.support.display.units.stress}</span>
               </div>
             </div>
             <div className="kpi-card">
-              <div className="kpi-label">Beban total</div>
+              <div className="kpi-label">Total load</div>
               <div className="kpi-value">
                 {fmt(data.support.load.total_kg_per_m, 1)} <span className="kpi-unit">kg/m</span>
               </div>
@@ -480,14 +480,14 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
             <table className="lc-table">
               <thead>
                 <tr>
-                  <th>Kriteria</th>
-                  <th className="num">Bentang ({data.support.display.units.length})</th>
-                  <th>Keterangan</th>
+                  <th>Criterion</th>
+                  <th className="num">Span ({data.support.display.units.length})</th>
+                  <th>Basis</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className={data.support.governed_by === 'stress' ? 'is-selected' : undefined}>
-                  <td>Tegangan bending</td>
+                  <td>Bending stress</td>
                   <td className="num">{fmt(data.support.display.span_stress, 2)}</td>
                   <td>
                     L = sqrt({data.support.cm}*S*Z/w), S ={' '}
@@ -496,10 +496,10 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
                   </td>
                 </tr>
                 <tr className={data.support.governed_by === 'deflection' ? 'is-selected' : undefined}>
-                  <td>Defleksi (sag)</td>
+                  <td>Deflection (sag)</td>
                   <td className="num">{fmt(data.support.display.span_deflection, 2)}</td>
                   <td>
-                    L = ({data.support.cd}*E*I*y/w)^(1/4), batas sag{' '}
+                    L = ({data.support.cd}*E*I*y/w)^(1/4), sag limit{' '}
                     {fmt(data.support.deflection_limit_m * 1000, 2)} mm
                   </td>
                 </tr>
@@ -508,19 +508,19 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
           </div>
 
           <details className="details-box">
-            <summary>Rincian beban dan penampang</summary>
+            <summary>Load and section properties</summary>
             <div className="lc-table-wrap" style={{ marginTop: 8 }}>
               <table className="lc-table">
                 <thead>
                   <tr>
-                    <th>Suku</th>
-                    <th className="num">Nilai</th>
+                    <th>Term</th>
+                    <th className="num">Value</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>Berat pipa (kg/m)</td><td className="num">{fmt(data.support.load.pipe_kg_per_m, 3)}</td></tr>
-                  <tr><td>Berat isi (kg/m)</td><td className="num">{fmt(data.support.load.fluid_kg_per_m, 3)}</td></tr>
-                  <tr><td>Berat insulasi (kg/m)</td><td className="num">{fmt(data.support.load.insulation_kg_per_m, 3)}</td></tr>
+                  <tr><td>Pipe weight (kg/m)</td><td className="num">{fmt(data.support.load.pipe_kg_per_m, 3)}</td></tr>
+                  <tr><td>Contents weight (kg/m)</td><td className="num">{fmt(data.support.load.fluid_kg_per_m, 3)}</td></tr>
+                  <tr><td>Insulation weight (kg/m)</td><td className="num">{fmt(data.support.load.insulation_kg_per_m, 3)}</td></tr>
                   <tr><td>Total (kg/m)</td><td className="num">{fmt(data.support.load.total_kg_per_m, 3)}</td></tr>
                   <tr><td>w (N/m)</td><td className="num">{fmt(data.support.load.w_n_per_m, 3)}</td></tr>
                   <tr><td>I (cm4)</td><td className="num">{fmt(data.support.inertia_m4 * 1e8, 3)}</td></tr>
@@ -529,7 +529,7 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
               </table>
             </div>
             <p className="field-hint" style={{ marginTop: 6 }}>
-              {data.support.beam_case_label} | isi: {data.support.fill_basis}
+              {data.support.beam_case_label} | contents: {data.support.fill_basis}
             </p>
           </details>
         </>
@@ -537,15 +537,15 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
 
       {data.fluid ? (
         <details className="details-box">
-          <summary>Properti fluida &amp; basis perhitungan</summary>
+          <summary>Fluid properties &amp; calculation basis</summary>
           <div className="preview-strip">
             {[
               `${data.fluid.name} (${data.fluid.source})`,
-              `fasa ${data.fluid.phase} | rho ${fmt(data.fluid.density, 4)} kg/m3 | mu ${fmt(data.fluid.viscosity_cP, 5)} cP | nu ${fmt(data.fluid.kinematic_viscosity_cSt, 4)} cSt`,
-              `metode: ${h.method || h.correlation || '-'}`,
-              `kekasaran: ${data.line.roughness_label}`,
-              `panjang lurus ${fmt(data.line.length_m, 2)} m + L_eq ${fmt(h.equivalent_length_m, 2)} m = ${fmt(h.total_length_m, 2)} m`,
-              `laju massa ${fmt(data.mass_flow_kg_s, 5)} kg/s`,
+              `phase ${data.fluid.phase} | rho ${fmt(data.fluid.density, 4)} kg/m3 | mu ${fmt(data.fluid.viscosity_cP, 5)} cP | nu ${fmt(data.fluid.kinematic_viscosity_cSt, 4)} cSt`,
+              `method: ${h.method || h.correlation || '-'}`,
+              `roughness: ${data.line.roughness_label}`,
+              `straight length ${fmt(data.line.length_m, 2)} m + L_eq ${fmt(h.equivalent_length_m, 2)} m = ${fmt(h.total_length_m, 2)} m`,
+              `mass flow ${fmt(data.mass_flow_kg_s, 5)} kg/s`,
               '',
               data.basis_note,
             ].join('\n')}

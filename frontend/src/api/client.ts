@@ -20,7 +20,7 @@ interface ValidationItem {
 export function apiErrorMessage(data: unknown): string {
   const payload = data as { detail?: string | ValidationItem[] } | null;
   const detail = payload?.detail;
-  if (detail == null) return 'Terjadi kesalahan yang tidak diketahui.';
+  if (detail == null) return 'An unknown error occurred.';
   if (typeof detail === 'string') return detail;
   if (Array.isArray(detail)) {
     return detail
@@ -30,16 +30,16 @@ export function apiErrorMessage(data: unknown): string {
         );
         const field = loc.length ? loc.join(' -> ') : 'input';
         const type = item.type ?? '';
-        const rawMsg = item.msg ?? 'tidak valid';
+        const rawMsg = item.msg ?? 'invalid';
         let msg = rawMsg;
         if (
           type === 'missing' ||
           type === 'model_attributes_type' ||
           /required|none is not an allowed/i.test(rawMsg)
         ) {
-          msg = 'wajib diisi';
+          msg = 'is required';
         } else if (/valid number|valid float|valid integer|parsing/i.test(rawMsg)) {
-          msg = 'harus berupa angka';
+          msg = 'must be a valid number';
         }
         return `${field}: ${msg}`;
       })

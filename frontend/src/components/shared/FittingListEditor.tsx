@@ -53,7 +53,7 @@ export function FittingListEditor({
   meta,
   rows,
   onChange,
-  addLabel = '+ Tambah fitting',
+  addLabel = '+ Add fitting',
 }: FittingListEditorProps) {
   const groups = meta.fittings.reduce<Record<string, typeof meta.fittings>>((acc, item) => {
     (acc[item.group] ??= []).push(item);
@@ -85,18 +85,18 @@ export function FittingListEditor({
     <div>
       {rows.length > 0 ? (
         <div className="fitting-head" aria-hidden="true">
-          <span>Jenis fitting</span>
+          <span>Fitting type</span>
           <span>Qty</span>
           <span>Beta</span>
-          <span>Sudut/K</span>
-          <span>Hapus</span>
+          <span>Angle/K</span>
+          <span>Remove</span>
         </div>
       ) : null}
 
       {rows.map((row) => (
         <div key={row.id} className="fitting-row">
           <select
-            aria-label="Jenis fitting"
+            aria-label="Fitting type"
             value={row.key}
             onChange={(e) => updateRow(row.id, { key: e.target.value })}
           >
@@ -115,7 +115,7 @@ export function FittingListEditor({
             type="number"
             min="0"
             step="1"
-            aria-label="Jumlah fitting"
+            aria-label="Fitting quantity"
             value={row.quantity}
             onChange={(e) => updateRow(row.id, { quantity: e.target.value })}
           />
@@ -123,7 +123,7 @@ export function FittingListEditor({
           <input
             type="number"
             step="any"
-            aria-label="Beta rasio diameter"
+            aria-label="Beta diameter ratio"
             placeholder="beta"
             value={row.beta}
             onChange={(e) => updateRow(row.id, { beta: e.target.value })}
@@ -132,7 +132,7 @@ export function FittingListEditor({
           <input
             type="number"
             step="any"
-            aria-label="Sudut atau K override"
+            aria-label="Angle or K override"
             placeholder="deg / K"
             value={row.angleOrK}
             onChange={(e) => updateRow(row.id, { angleOrK: e.target.value })}
@@ -141,7 +141,7 @@ export function FittingListEditor({
           <button
             type="button"
             className="btn btn-surface btn-sm"
-            aria-label="Hapus baris fitting"
+            aria-label="Remove fitting row"
             onClick={() => removeRow(row.id)}
           >
             x

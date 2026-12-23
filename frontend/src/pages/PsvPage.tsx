@@ -82,7 +82,7 @@ const DEFAULT_PSV_STATE: PsvFormState = {
   inletLine: [
     {
       id: 'vin-1',
-      name: 'Vessel ke PSV',
+      name: 'Vessel to PSV',
       nps: '6',
       schedule: '40',
       length: '4',
@@ -98,7 +98,7 @@ const DEFAULT_PSV_STATE: PsvFormState = {
   dischargeLine: [
     {
       id: 'vout-1',
-      name: 'PSV ke header flare',
+      name: 'PSV to flare header',
       nps: '10',
       schedule: '40',
       length: '60',
@@ -133,7 +133,7 @@ export function PsvPage() {
       .then((d) => setPsvMeta(d))
       .catch((err: unknown) => {
         if (err instanceof DOMException && err.name === 'AbortError') return;
-        setPsvMetaErr(err instanceof Error ? err.message : 'Gagal memuat metadata PSV.');
+        setPsvMetaErr(err instanceof Error ? err.message : 'Failed to load PSV metadata.');
       });
     return () => controller.abort();
   }, []);
@@ -271,7 +271,7 @@ export function PsvPage() {
       setResult(res);
     } catch (err: unknown) {
       setResult(null);
-      setError(err instanceof Error ? err.message : 'Perhitungan PSV gagal.');
+      setError(err instanceof Error ? err.message : 'PSV calculation failed.');
     } finally {
       setLoading(false);
     }
@@ -298,8 +298,8 @@ export function PsvPage() {
         <div>
           <h1>05. PSV &amp; Flare</h1>
           <p className="page-head-sub">
-            Sizing orifice API STD 520/526, skenario kebakaran API 521, cek rugi inlet 3%,
-            backpressure flare, dan dua-fasa HEM numerik.
+            API STD 520/526 orifice sizing, API 521 fire scenarios, 3% inlet loss check, flare
+            backpressure, and numerical two-phase HEM sizing.
           </p>
         </div>
       </div>
@@ -314,22 +314,22 @@ export function PsvPage() {
             handleSubmit();
           }}
         >
-          <h2 className="panel-title">Parameter PSV &amp; Flare</h2>
+          <h2 className="panel-title">PSV &amp; Flare Parameters</h2>
 
-          <FieldSection legend="Umum &amp; Skenario">
+          <FieldSection legend="General &amp; Scenario">
             <div className="form-grid">
               <div className="field-block">
-                <label className="field-label" htmlFor="psv-tag">Tag PSV</label>
+                <label className="field-label" htmlFor="psv-tag">PSV Tag</label>
                 <input
                   id="psv-tag"
                   type="text"
                   value={state.tag}
-                  placeholder="mis. PSV-101"
+                  placeholder="e.g. PSV-101"
                   onChange={(e) => patch({ tag: e.target.value })}
                 />
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="psv-units">Sistem Satuan</label>
+                <label className="field-label" htmlFor="psv-units">Unit System</label>
                 <select
                   id="psv-units"
                   value={state.unitSystem}
@@ -340,19 +340,19 @@ export function PsvPage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="psv-phase">Fasa</label>
+                <label className="field-label" htmlFor="psv-phase">Phase</label>
                 <select
                   id="psv-phase"
                   value={state.phase}
                   onChange={(e) => handlePhaseChange(e.target.value as PsvFormState['phase'])}
                 >
-                  <option value="vapour">Gas / Vapour / Steam</option>
+                  <option value="vapour">Gas / Vapor / Steam</option>
                   <option value="liquid">Liquid</option>
-                  <option value="twophase">Dua-fasa / Flashing (HEM)</option>
+                  <option value="twophase">Two-phase / Flashing (HEM)</option>
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="psv-scen">Skenario</label>
+                <label className="field-label" htmlFor="psv-scen">Scenario</label>
                 <select
                   id="psv-scen"
                   value={activeScenario?.key ?? state.scenario}
@@ -369,10 +369,10 @@ export function PsvPage() {
             ) : null}
           </FieldSection>
 
-          <FieldSection legend="Fluida &amp; Kondisi Relieving">
+          <FieldSection legend="Fluid &amp; Relieving Conditions">
             <div className="form-grid">
               <div className="field-block">
-                <label className="field-label" htmlFor="psv-fluid">Fluida</label>
+                <label className="field-label" htmlFor="psv-fluid">Fluid</label>
                 <select
                   id="psv-fluid"
                   value={state.fluid}
@@ -411,7 +411,7 @@ export function PsvPage() {
               />
               {!state.satTemp ? (
                 <QuantityField
-                  label="Suhu Relieving"
+                  label="Relieving Temperature"
                   value={state.tVal}
                   onValueChange={(v) => patch({ tVal: v })}
                   unit={state.tUnit}
@@ -422,7 +422,7 @@ export function PsvPage() {
               {isTwoPhase ? (
                 <div className="field-block">
                   <label className="field-label" htmlFor="psv-qual">
-                    Kualitas Uap Inlet x (opsional, 0-1)
+                    Inlet Vapor Quality x (optional, 0-1)
                   </label>
                   <input
                     id="psv-qual"
@@ -430,7 +430,7 @@ export function PsvPage() {
                     step="any"
                     min="0"
                     max="1"
-                    placeholder="kosong = pakai suhu"
+                    placeholder="blank = use temperature"
                     value={state.inletQuality}
                     onChange={(e) => patch({ inletQuality: e.target.value })}
                   />
@@ -444,11 +444,11 @@ export function PsvPage() {
                 checked={state.satTemp}
                 onChange={(e) => patch({ satTemp: e.target.checked })}
               />
-              <span>Gunakan suhu saturasi pada tekanan relieving</span>
+              <span>Use saturation temperature at relieving pressure</span>
             </label>
           </FieldSection>
 
-          <FieldSection legend={isFire ? 'Skenario Kebakaran (API 521)' : 'Laju Relief'}>
+          <FieldSection legend={isFire ? 'Fire Scenario (API 521)' : 'Required Relief Flow'}>
             {isFire ? (
               <>
                 <div className="form-grid">
@@ -463,7 +463,7 @@ export function PsvPage() {
                     />
                   </div>
                   <div className="field-block">
-                    <label className="field-label" htmlFor="psv-fenv">Lingkungan</label>
+                    <label className="field-label" htmlFor="psv-fenv">Environment</label>
                     <select
                       id="psv-fenv"
                       value={state.fireEnv}
@@ -482,24 +482,24 @@ export function PsvPage() {
                     checked={state.fireDrain}
                     onChange={(e) => patch({ fireDrain: e.target.checked })}
                   />
-                  <span>Drainase &amp; pemadam kebakaran memadai</span>
+                  <span>Adequate drainage &amp; firefighting provisions</span>
                 </label>
               </>
             ) : (
               <div className="form-grid">
                 <div className="field-block">
-                  <label className="field-label" htmlFor="psv-basis">Basis Laju</label>
+                  <label className="field-label" htmlFor="psv-basis">Flow Basis</label>
                   <select
                     id="psv-basis"
                     value={state.basis}
                     onChange={(e) => handleBasisChange(e.target.value as 'mass' | 'volumetric')}
                   >
-                    <option value="mass">Massa</option>
-                    <option value="volumetric">Volumetrik</option>
+                    <option value="mass">Mass</option>
+                    <option value="volumetric">Volumetric</option>
                   </select>
                 </div>
                 <QuantityField
-                  label="Laju Relief Diperlukan"
+                  label="Required Relief Flow"
                   value={state.flowVal}
                   onValueChange={(v) => patch({ flowVal: v })}
                   unit={state.flowUnit}
@@ -510,10 +510,10 @@ export function PsvPage() {
             )}
           </FieldSection>
 
-          <FieldSection legend="Tipe Valve &amp; Orifice">
+          <FieldSection legend="Valve Type &amp; Orifice">
             <div className="form-grid">
               <div className="field-block">
-                <label className="field-label" htmlFor="psv-vtype">Tipe PSV</label>
+                <label className="field-label" htmlFor="psv-vtype">PSV Type</label>
                 <select
                   id="psv-vtype"
                   value={state.valveType}
@@ -527,24 +527,24 @@ export function PsvPage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="psv-kd">Kd Override (opsional)</label>
+                <label className="field-label" htmlFor="psv-kd">Kd Override (optional)</label>
                 <input
                   id="psv-kd"
                   type="number"
                   step="any"
-                  placeholder={isTwoPhase ? 'default 0.85' : 'default API 520'}
+                  placeholder={isTwoPhase ? 'default 0.85' : 'API 520 default'}
                   value={state.kd}
                   onChange={(e) => patch({ kd: e.target.value })}
                 />
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="psv-orif">Orifice Maksimum</label>
+                <label className="field-label" htmlFor="psv-orif">Maximum Orifice</label>
                 <select
                   id="psv-orif"
                   value={state.orificeMax}
                   onChange={(e) => patch({ orificeMax: e.target.value })}
                 >
-                  <option value="">(semua sampai T)</option>
+                  <option value="">(all up to T)</option>
                   {(psvMeta?.orifices ?? []).map((o: any) => (
                     <option key={o.letter} value={o.letter}>
                       {o.letter} - {o.area_mm2} mm2
@@ -553,7 +553,7 @@ export function PsvPage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="psv-inlim">Batas Rugi Inlet (%)</label>
+                <label className="field-label" htmlFor="psv-inlim">Inlet Loss Limit (%)</label>
                 <input
                   id="psv-inlim"
                   type="number"
@@ -570,11 +570,11 @@ export function PsvPage() {
                 checked={state.ruptureDisc}
                 onChange={(e) => patch({ ruptureDisc: e.target.checked })}
               />
-              <span>Kombinasi dengan rupture disc (Kc = 0.9)</span>
+              <span>Combination with rupture disc (Kc = 0.9)</span>
             </label>
           </FieldSection>
 
-          <FieldSection legend="Inlet Line &amp; Discharge Line Flare">
+          <FieldSection legend="Inlet Line &amp; Flare Discharge Line">
             <div className="form-grid" style={{ marginBottom: 12 }}>
               <div className="field-block">
                 <label className="field-label" htmlFor="psv-sched">Schedule</label>
@@ -589,7 +589,7 @@ export function PsvPage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="psv-npsmax">NPS Maksimum</label>
+                <label className="field-label" htmlFor="psv-npsmax">Maximum NPS</label>
                 <select
                   id="psv-npsmax"
                   value={state.npsMax}
@@ -601,7 +601,7 @@ export function PsvPage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="psv-lenu">Satuan Panjang</label>
+                <label className="field-label" htmlFor="psv-lenu">Length Unit</label>
                 <select
                   id="psv-lenu"
                   value={state.lenUnit}
@@ -613,7 +613,7 @@ export function PsvPage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="psv-dpu">Satuan dP</label>
+                <label className="field-label" htmlFor="psv-dpu">dP Unit</label>
                 <select
                   id="psv-dpu"
                   value={state.dpUnit}
@@ -631,7 +631,7 @@ export function PsvPage() {
               meta={meta}
               rows={state.inletLine}
               onChange={(inletLine) => patch({ inletLine })}
-              addLabel="+ Tambah segmen inlet"
+              addLabel="+ Add inlet segment"
             />
 
             <h3 className="sub-heading" style={{ marginTop: 16 }}>Discharge Line</h3>
@@ -639,13 +639,13 @@ export function PsvPage() {
               meta={meta}
               rows={state.dischargeLine}
               onChange={(dischargeLine) => patch({ dischargeLine })}
-              addLabel="+ Tambah segmen discharge"
+              addLabel="+ Add discharge segment"
             />
           </FieldSection>
 
           <div className="actions-bar">
             <button type="submit" className="btn btn-primary" disabled={loading || !psvMeta}>
-              {loading ? 'Menghitung...' : 'Hitung PSV'}
+              {loading ? 'Calculating...' : 'Calculate PSV'}
             </button>
             <button
               type="button"
@@ -657,29 +657,29 @@ export function PsvPage() {
                 setError(null);
               }}
             >
-              Reset Default
+              Reset Defaults
             </button>
             {result ? (
               <button type="button" className="btn btn-surface" onClick={() => window.print()}>
-                Cetak Datasheet
+                Print Datasheet
               </button>
             ) : null}
           </div>
         </form>
 
         <section className="lc-panel" aria-live="polite">
-          <h2 className="panel-title">Hasil Perhitungan</h2>
+          <h2 className="panel-title">Calculation Results</h2>
           {loading ? (
             <div className="empty-state">
-              <h3>Menghitung orifice PSV...</h3>
-              <p>Mengevaluasi kapasitas relief, inlet 3%, dan backpressure flare.</p>
+              <h3>Sizing PSV orifice...</h3>
+              <p>Evaluating relief capacity, 3% inlet loss, and flare backpressure.</p>
             </div>
           ) : error ? (
-            <NoticeBox variant="err" title="Perhitungan gagal">{error}</NoticeBox>
+            <NoticeBox variant="err" title="Calculation failed">{error}</NoticeBox>
           ) : !result ? (
             <div className="empty-state">
-              <h3>Belum ada hasil PSV</h3>
-              <p>Atur kondisi relieving dan skenario, lalu tekan <strong>Hitung PSV</strong>.</p>
+              <h3>No PSV results yet</h3>
+              <p>Set relieving conditions and scenario, then click <strong>Calculate PSV</strong>.</p>
             </div>
           ) : (
             <>
@@ -691,7 +691,7 @@ export function PsvPage() {
                   <div className="headline-meta">
                     {sz.orifice_area_mm2 ? `${fmt(sz.orifice_area_mm2, 1)} mm2 | ` : ''}
                     {sz.orifice_typical_size ? `${sz.orifice_typical_size} | ` : ''}
-                    perlu {fmt(sz.area_required_mm2, 1)} mm2
+                    req {fmt(sz.area_required_mm2, 1)} mm2
                     {sz.utilisation_pct ? ` (util ${fmt(sz.utilisation_pct, 1)}%)` : ''}
                     {result.tag ? ` | tag: ${result.tag}` : ''}
                   </div>
@@ -701,29 +701,28 @@ export function PsvPage() {
 
               {result.phase === 'twophase' ? (
                 <NoticeBox variant="info">
-                  Fasa dua-fasa/flashing memakai Homogeneous Equilibrium Model (HEM) yang
-                  diselesaikan numerik dari properti CoolProp sepanjang lintasan isentropik.
-                  Iterasi backpressure discharge line dan aturan 3% inlet belum didukung untuk
-                  fasa ini.
+                  Two-phase / flashing flow uses the Homogeneous Equilibrium Model (HEM) solved
+                  numerically from CoolProp properties along an isentropic path. Discharge-line
+                  backpressure iteration and 3% inlet loss check are not supported for this phase.
                 </NoticeBox>
               ) : null}
 
               <div className="kpi-grid">
                 <div className="kpi-card">
-                  <div className="kpi-label">P relieving</div>
+                  <div className="kpi-label">Relieving P</div>
                   <div className="kpi-value">
                     {fmt(disp.relieving_pressure, 3)} <span className="kpi-unit">{u.pressure_abs}</span>
                   </div>
                 </div>
                 <div className="kpi-card">
-                  <div className="kpi-label">Laju relief</div>
+                  <div className="kpi-label">Relief flow</div>
                   <div className="kpi-value">
                     {fmt(sz.required_flow_kg_s * 3.6, 3)} <span className="kpi-unit">t/h</span>
                   </div>
                 </div>
                 {sz.rated_flow_kg_s ? (
                   <div className="kpi-card">
-                    <div className="kpi-label">Kapasitas rated</div>
+                    <div className="kpi-label">Rated capacity</div>
                     <div className="kpi-value">
                       {fmt(sz.rated_flow_kg_s * 3.6, 3)} <span className="kpi-unit">t/h</span>
                     </div>
@@ -732,13 +731,13 @@ export function PsvPage() {
                 {result.phase === 'twophase' && hem ? (
                   <>
                     <div className="kpi-card">
-                      <div className="kpi-label">Fluks massa G*</div>
+                      <div className="kpi-label">Mass flux G*</div>
                       <div className="kpi-value">
                         {fmt(hem.mass_flux_kg_s_m2, 1)} <span className="kpi-unit">kg/m2s</span>
                       </div>
                     </div>
                     <div className="kpi-card">
-                      <div className="kpi-label">P tercekik</div>
+                      <div className="kpi-label">Choke P</div>
                       <div className="kpi-value">
                         {fmt(disp.choke_pressure, 3)} <span className="kpi-unit">{u.pressure_abs}</span>
                       </div>
@@ -747,11 +746,11 @@ export function PsvPage() {
                 ) : (
                   <>
                     <div className="kpi-card">
-                      <div className="kpi-label">Rezim aliran</div>
+                      <div className="kpi-label">Flow regime</div>
                       <div className="kpi-value" style={{ fontSize: 13 }}>{sz.flow_regime}</div>
                     </div>
                     <div className="kpi-card">
-                      <div className="kpi-label">Backpressure total</div>
+                      <div className="kpi-label">Total backpressure</div>
                       <div className="kpi-value">
                         {fmt(disp.total_backpressure, 3)} <span className="kpi-unit">{u.pressure}</span>
                       </div>
@@ -760,7 +759,7 @@ export function PsvPage() {
                 )}
               </div>
 
-              <h3 className="result-section-title">Pemeriksaan Sistem</h3>
+              <h3 className="result-section-title">System Checks</h3>
               <div className="lc-table-wrap">
                 <table className="lc-table">
                   <thead>
@@ -768,12 +767,12 @@ export function PsvPage() {
                       <th>Check</th>
                       {result.phase !== 'twophase' ? (
                         <>
-                          <th className="num">Nilai</th>
-                          <th className="num">Batas</th>
+                          <th className="num">Value</th>
+                          <th className="num">Limit</th>
                         </>
                       ) : null}
                       <th>Status</th>
-                      <th>Catatan</th>
+                      <th>Notes</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -804,40 +803,40 @@ export function PsvPage() {
 
               {result.phase === 'twophase' && hem ? (
                 <>
-                  <h3 className="result-section-title">Kondisi Relieving dan HEM</h3>
+                  <h3 className="result-section-title">Relieving &amp; HEM Conditions</h3>
                   <div className="lc-table-wrap">
                     <table className="lc-table">
                       <thead>
-                        <tr><th>Suku</th><th className="num">Nilai</th><th>Dasar</th></tr>
+                        <tr><th>Term</th><th className="num">Value</th><th>Basis</th></tr>
                       </thead>
                       <tbody>
                         <tr><td>Set pressure</td><td className="num">{fmt(disp.set_pressure, 4)} {u.pressure}</td><td>Input</td></tr>
                         <tr><td>Overpressure</td><td className="num">{fmt(result.overpressure_pct, 1)} %</td><td>{result.scenario.label}</td></tr>
-                        <tr><td>P1 relieving (absolut)</td><td className="num">{fmt(disp.relieving_pressure, 4)} {u.pressure_abs}</td><td>set * (1 + OP%) + atm</td></tr>
-                        <tr><td>Suhu / kondisi inlet</td><td className="num">{fmt(disp.inlet_temperature_c, 2)} C</td><td>{sz.inlet_quality !== null && sz.inlet_quality !== undefined ? `Mixture jenuh x = ${fmt(sz.inlet_quality, 4)}` : 'Cairan'}</td></tr>
-                        <tr><td>Densitas inlet</td><td className="num">{fmt(hem.inlet_density_kg_m3, 2)} kg/m3</td><td>CoolProp stagnasi</td></tr>
-                        <tr><td>Densitas P tercekik</td><td className="num">{fmt(hem.choke_density_kg_m3, 3)} kg/m3</td><td>Flashing</td></tr>
-                        <tr><td>Rasio tekanan tercekik</td><td className="num">{fmt(hem.pressure_ratio_at_choke, 4)}</td><td>P_choke / P1</td></tr>
+                        <tr><td>Relieving P1 (abs)</td><td className="num">{fmt(disp.relieving_pressure, 4)} {u.pressure_abs}</td><td>set * (1 + OP%) + atm</td></tr>
+                        <tr><td>Inlet temp / state</td><td className="num">{fmt(disp.inlet_temperature_c, 2)} C</td><td>{sz.inlet_quality !== null && sz.inlet_quality !== undefined ? `Saturated mixture x = ${fmt(sz.inlet_quality, 4)}` : 'Liquid'}</td></tr>
+                        <tr><td>Inlet density</td><td className="num">{fmt(hem.inlet_density_kg_m3, 2)} kg/m3</td><td>CoolProp stagnation</td></tr>
+                        <tr><td>Choke density</td><td className="num">{fmt(hem.choke_density_kg_m3, 3)} kg/m3</td><td>Flashing</td></tr>
+                        <tr><td>Choke pressure ratio</td><td className="num">{fmt(hem.pressure_ratio_at_choke, 4)}</td><td>P_choke / P1</td></tr>
                       </tbody>
                     </table>
                   </div>
                 </>
               ) : (
                 <>
-                  <h3 className="result-section-title">Kondisi Relieving &amp; Faktor</h3>
+                  <h3 className="result-section-title">Relieving Conditions &amp; Factors</h3>
                   <div className="lc-table-wrap">
                     <table className="lc-table">
                       <thead>
-                        <tr><th>Suku</th><th className="num">Nilai</th><th>Dasar</th></tr>
+                        <tr><th>Term</th><th className="num">Value</th><th>Basis</th></tr>
                       </thead>
                       <tbody>
                         <tr><td>Set pressure</td><td className="num">{fmt(disp.set_pressure, 4)} {u.pressure}</td><td>Input</td></tr>
                         <tr><td>Overpressure</td><td className="num">{fmt(result.overpressure_pct, 1)} %</td><td>{result.scenario.label}</td></tr>
-                        <tr><td>P1 relieving (absolut)</td><td className="num">{fmt(disp.relieving_pressure, 4)} {u.pressure_abs}</td><td>set * (1 + OP%) + atm</td></tr>
-                        <tr><td>Suhu relieving</td><td className="num">{fmt(sz.relieving_temperature_k - 273.15, 2)} C</td><td>{result.fluid.source}</td></tr>
-                        <tr><td>Backpressure superimposed</td><td className="num">{fmt(disp.superimposed_backpressure, 4)} {u.pressure}</td><td>Input</td></tr>
-                        <tr><td>Backpressure built-up</td><td className="num">{fmt(disp.built_up_backpressure, 4)} bar</td><td>{result.discharge_line ? 'Discharge line' : 'Tidak dihitung'}</td></tr>
-                        <tr><td>Kd / Kb / Kw / Kc / Kv</td><td className="num">{`${fmt(sz.kd, 3)} / ${fmt(sz.kb, 3)} / ${fmt(sz.kw, 3)} / ${fmt(sz.kc, 2)} / ${fmt(sz.kv, 3)}`}</td><td>Faktor API 520</td></tr>
+                        <tr><td>Relieving P1 (abs)</td><td className="num">{fmt(disp.relieving_pressure, 4)} {u.pressure_abs}</td><td>set * (1 + OP%) + atm</td></tr>
+                        <tr><td>Relieving temperature</td><td className="num">{fmt(sz.relieving_temperature_k - 273.15, 2)} C</td><td>{result.fluid.source}</td></tr>
+                        <tr><td>Superimposed backpressure</td><td className="num">{fmt(disp.superimposed_backpressure, 4)} {u.pressure}</td><td>Input</td></tr>
+                        <tr><td>Built-up backpressure</td><td className="num">{fmt(disp.built_up_backpressure, 4)} bar</td><td>{result.discharge_line ? 'Discharge line' : 'Not calculated'}</td></tr>
+                        <tr><td>Kd / Kb / Kw / Kc / Kv</td><td className="num">{`${fmt(sz.kd, 3)} / ${fmt(sz.kb, 3)} / ${fmt(sz.kw, 3)} / ${fmt(sz.kc, 2)} / ${fmt(sz.kv, 3)}`}</td><td>API 520 factors</td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -846,31 +845,31 @@ export function PsvPage() {
 
               {result.fire ? (
                 <>
-                  <h3 className="result-section-title">Skenario Kebakaran (API STD 521)</h3>
+                  <h3 className="result-section-title">Fire Scenario (API STD 521)</h3>
                   <div className="lc-table-wrap">
                     <table className="lc-table">
-                      <thead><tr><th>Suku</th><th className="num">Nilai</th></tr></thead>
+                      <thead><tr><th>Term</th><th className="num">Value</th></tr></thead>
                       <tbody>
-                        <tr><td>Luas basah</td><td className="num">{fmt(result.fire.wetted_area_m2, 1)} m2</td></tr>
-                        <tr><td>Lingkungan (F = {fmt(result.fire.environment_factor, 4)})</td><td className="num">{result.fire.environment_label}</td></tr>
-                        <tr><td>Masukan panas Q</td><td className="num">{fmt(result.fire.heat_input_w / 1000, 1)} kW</td></tr>
-                        <tr><td>Panas laten</td><td className="num">{fmt(result.fire.latent_heat_j_per_kg / 1000, 1)} kJ/kg</td></tr>
+                        <tr><td>Wetted area</td><td className="num">{fmt(result.fire.wetted_area_m2, 1)} m2</td></tr>
+                        <tr><td>Environment (F = {fmt(result.fire.environment_factor, 4)})</td><td className="num">{result.fire.environment_label}</td></tr>
+                        <tr><td>Heat input Q</td><td className="num">{fmt(result.fire.heat_input_w / 1000, 1)} kW</td></tr>
+                        <tr><td>Latent heat</td><td className="num">{fmt(result.fire.latent_heat_j_per_kg / 1000, 1)} kJ/kg</td></tr>
                       </tbody>
                     </table>
                   </div>
                 </>
               ) : null}
 
-              <h3 className="result-section-title">Orifice Standar API STD 526</h3>
+              <h3 className="result-section-title">API STD 526 Standard Orifices</h3>
               <div className="lc-table-wrap">
                 <table className="lc-table">
                   <thead>
                     <tr>
                       <th>Orifice</th>
-                      <th className="num">Luas (mm2)</th>
-                      <th>Ukuran tipikal</th>
-                      <th className="num">Utilisasi</th>
-                      <th>Memadai</th>
+                      <th className="num">Area (mm2)</th>
+                      <th>Typical size</th>
+                      <th className="num">Utilization</th>
+                      <th>Adequate</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -886,7 +885,7 @@ export function PsvPage() {
                         <td>
                           <VerdictBadge
                             status={o.adequate ? 'PASS' : 'FAIL'}
-                            label={o.adequate ? 'ya' : 'tidak'}
+                            label={o.adequate ? 'yes' : 'no'}
                           />
                         </td>
                       </tr>
@@ -897,15 +896,15 @@ export function PsvPage() {
 
               {result.iterations && result.iterations.length > 1 ? (
                 <details className="details-box">
-                  <summary>Iterasi backpressure &lt;-&gt; orifice ({result.iterations.length} putaran)</summary>
+                  <summary>Backpressure &lt;-&gt; orifice iterations ({result.iterations.length} passes)</summary>
                   <div className="lc-table-wrap" style={{ marginTop: 8 }}>
                     <table className="lc-table">
                       <thead>
                         <tr>
-                          <th>Putaran</th>
+                          <th>Pass</th>
                           <th>Orifice</th>
                           <th className="num">Built-up (bar)</th>
-                          <th className="num">Backpressure total</th>
+                          <th className="num">Total backpressure</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -928,7 +927,7 @@ export function PsvPage() {
               ))}
 
               <details className="details-box">
-                <summary>Basis perhitungan</summary>
+                <summary>Calculation basis</summary>
                 <div className="preview-strip">{result.basis_note}</div>
               </details>
             </>

@@ -68,7 +68,7 @@ const DEFAULT_CV_STATE: CvFormState = {
   cases: [
     { id: 'cv-1', name: 'minimum', flow: '30', unit: 'm3/h', p1: '12.0', p2: '9.0', fr: '' },
     { id: 'cv-2', name: 'normal', flow: '90', unit: 'm3/h', p1: '11.5', p2: '8.5', fr: '' },
-    { id: 'cv-3', name: 'maksimum', flow: '130', unit: 'm3/h', p1: '11.0', p2: '8.0', fr: '' },
+    { id: 'cv-3', name: 'maximum', flow: '130', unit: 'm3/h', p1: '11.0', p2: '8.0', fr: '' },
   ],
 };
 
@@ -80,9 +80,9 @@ const RISK_BADGE: Record<string, 'PASS' | 'WARN' | 'FAIL'> = {
 };
 
 const RISK_LABEL: Record<string, string> = {
-  none: 'aman',
-  incipient: 'kavitasi awal',
-  severe: 'kavitasi berat',
+  none: 'safe',
+  incipient: 'incipient cavitation',
+  severe: 'severe cavitation',
   flashing: 'flashing',
 };
 
@@ -109,7 +109,7 @@ export function ControlValvePage() {
       .then((d) => setCvMeta(d))
       .catch((err: unknown) => {
         if (err instanceof DOMException && err.name === 'AbortError') return;
-        setCvMetaErr(err instanceof Error ? err.message : 'Gagal memuat metadata control valve.');
+        setCvMetaErr(err instanceof Error ? err.message : 'Failed to load control valve metadata.');
       });
     return () => controller.abort();
   }, []);
@@ -188,7 +188,7 @@ export function ControlValvePage() {
           const p2 = parseNumOrNull(c.p2);
           if (f === null || p1 === null || p2 === null) return null;
           return {
-            name: c.name.trim() || 'kasus',
+            name: c.name.trim() || 'case',
             flow: { basis: state.basis, value: f, unit: c.unit },
             p1: { value: p1, unit: state.pUnit },
             p2: { value: p2, unit: state.pUnit },
@@ -227,7 +227,7 @@ export function ControlValvePage() {
       setResult(res);
     } catch (err: unknown) {
       setResult(null);
-      setError(err instanceof Error ? err.message : 'Perhitungan control valve gagal.');
+      setError(err instanceof Error ? err.message : 'Control valve calculation failed.');
     } finally {
       setLoading(false);
     }
@@ -261,8 +261,8 @@ export function ControlValvePage() {
         <div>
           <h1>04. Control Valve Sizing</h1>
           <p className="page-head-sub">
-            Sizing Kv dan Cv multi-kasus menurut IEC 60534-2-1 beserta cek choked flow, kavitasi,
-            dan flashing.
+            Multi-case Kv and Cv sizing per IEC 60534-2-1 with choked flow, cavitation, and flashing
+            checks.
           </p>
         </div>
       </div>
@@ -277,22 +277,22 @@ export function ControlValvePage() {
             handleSubmit();
           }}
         >
-          <h2 className="panel-title">Parameter Control Valve</h2>
+          <h2 className="panel-title">Control Valve Parameters</h2>
 
-          <FieldSection legend="Umum &amp; Fluida">
+          <FieldSection legend="General &amp; Fluid">
             <div className="form-grid">
               <div className="field-block">
-                <label className="field-label" htmlFor="cv-tag">Tag Valve</label>
+                <label className="field-label" htmlFor="cv-tag">Valve Tag</label>
                 <input
                   id="cv-tag"
                   type="text"
                   value={state.tag}
-                  placeholder="mis. FCV-101"
+                  placeholder="e.g. FCV-101"
                   onChange={(e) => patch({ tag: e.target.value })}
                 />
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="cv-units">Sistem Satuan</label>
+                <label className="field-label" htmlFor="cv-units">Unit System</label>
                 <select
                   id="cv-units"
                   value={state.unitSystem}
@@ -303,19 +303,19 @@ export function ControlValvePage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="cv-phase">Fasa</label>
+                <label className="field-label" htmlFor="cv-phase">Phase</label>
                 <select
                   id="cv-phase"
                   value={state.phase}
                   onChange={(e) => patch({ phase: e.target.value as CvFormState['phase'] })}
                 >
                   <option value="liquid">Liquid</option>
-                  <option value="gas">Gas / vapour</option>
+                  <option value="gas">Gas / vapor</option>
                   <option value="steam">Steam</option>
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="cv-fluid">Fluida</label>
+                <label className="field-label" htmlFor="cv-fluid">Fluid</label>
                 <select
                   id="cv-fluid"
                   value={state.fluid}
@@ -327,7 +327,7 @@ export function ControlValvePage() {
                 </select>
               </div>
               <QuantityField
-                label="Suhu"
+                label="Temperature"
                 value={state.tVal}
                 onValueChange={(v) => patch({ tVal: v })}
                 unit={state.tUnit}
@@ -335,7 +335,7 @@ export function ControlValvePage() {
                 units={meta.units.temperature}
               />
               <div className="field-block">
-                <label className="field-label" htmlFor="cv-punit">Satuan Tekanan (P1, P2)</label>
+                <label className="field-label" htmlFor="cv-punit">Pressure Unit (P1, P2)</label>
                 <select
                   id="cv-punit"
                   value={state.pUnit}
@@ -348,7 +348,7 @@ export function ControlValvePage() {
               </div>
               <QuantityField
                 label="Pvap Override"
-                hint="kosong = CoolProp"
+                hint="blank = CoolProp"
                 value={state.pvVal}
                 onValueChange={(v) => patch({ pvVal: v })}
                 unit={state.pvUnit}
@@ -356,29 +356,29 @@ export function ControlValvePage() {
                 units={meta.units.pressure}
               />
               <div className="field-block">
-                <label className="field-label" htmlFor="cv-basis">Basis Laju</label>
+                <label className="field-label" htmlFor="cv-basis">Flow Basis</label>
                 <select
                   id="cv-basis"
                   value={state.basis}
                   onChange={(e) => handleBasisChange(e.target.value as 'volumetric' | 'mass')}
                 >
-                  <option value="volumetric">Volumetrik</option>
-                  <option value="mass">Massa</option>
+                  <option value="volumetric">Volumetric</option>
+                  <option value="mass">Mass</option>
                 </select>
               </div>
             </div>
           </FieldSection>
 
-          <FieldSection legend="Kasus Aliran">
+          <FieldSection legend="Flow Cases">
             {state.cases.length > 0 ? (
               <div className="cv-legend" aria-hidden="true">
-                <span>Kasus</span>
-                <span>Laju</span>
-                <span>Satuan</span>
+                <span>Case</span>
+                <span>Flow</span>
+                <span>Unit</span>
                 <span>P1</span>
                 <span>P2</span>
                 <span>FR</span>
-                <span>Hapus</span>
+                <span>Remove</span>
               </div>
             ) : null}
 
@@ -386,21 +386,21 @@ export function ControlValvePage() {
               <div key={c.id} className="cv-case-row">
                 <input
                   type="text"
-                  aria-label={`Nama kasus ${idx + 1}`}
-                  placeholder="nama kasus"
+                  aria-label={`Case ${idx + 1} name`}
+                  placeholder="case name"
                   value={c.name}
                   onChange={(e) => updateCase(c.id, { name: e.target.value })}
                 />
                 <input
                   type="number"
                   step="any"
-                  aria-label={`Laju kasus ${idx + 1}`}
-                  placeholder="laju"
+                  aria-label={`Case ${idx + 1} flow`}
+                  placeholder="flow"
                   value={c.flow}
                   onChange={(e) => updateCase(c.id, { flow: e.target.value })}
                 />
                 <select
-                  aria-label={`Satuan laju kasus ${idx + 1}`}
+                  aria-label={`Case ${idx + 1} flow unit`}
                   value={c.unit}
                   onChange={(e) => updateCase(c.id, { unit: e.target.value })}
                 >
@@ -411,7 +411,7 @@ export function ControlValvePage() {
                 <input
                   type="number"
                   step="any"
-                  aria-label={`P1 kasus ${idx + 1}`}
+                  aria-label={`Case ${idx + 1} P1`}
                   placeholder="P1"
                   value={c.p1}
                   onChange={(e) => updateCase(c.id, { p1: e.target.value })}
@@ -419,7 +419,7 @@ export function ControlValvePage() {
                 <input
                   type="number"
                   step="any"
-                  aria-label={`P2 kasus ${idx + 1}`}
+                  aria-label={`Case ${idx + 1} P2`}
                   placeholder="P2"
                   value={c.p2}
                   onChange={(e) => updateCase(c.id, { p2: e.target.value })}
@@ -429,7 +429,7 @@ export function ControlValvePage() {
                   step="any"
                   min="0"
                   max="1"
-                  aria-label={`Faktor FR kasus ${idx + 1}`}
+                  aria-label={`Case ${idx + 1} FR factor`}
                   placeholder="FR"
                   value={c.fr}
                   onChange={(e) => updateCase(c.id, { fr: e.target.value })}
@@ -437,7 +437,7 @@ export function ControlValvePage() {
                 <button
                   type="button"
                   className="btn btn-surface btn-sm"
-                  aria-label={`Hapus kasus ${idx + 1}`}
+                  aria-label={`Remove case ${idx + 1}`}
                   onClick={() => patch({ cases: state.cases.filter((x) => x.id !== c.id) })}
                 >
                   x
@@ -446,14 +446,14 @@ export function ControlValvePage() {
             ))}
 
             <button type="button" className="btn btn-surface btn-sm" onClick={addCase}>
-              + Tambah kasus
+              + Add case
             </button>
           </FieldSection>
 
-          <FieldSection legend="Jenis Valve &amp; Geometri Pipa">
+          <FieldSection legend="Valve Style &amp; Pipe Geometry">
             <div className="form-grid">
               <div className="field-block">
-                <label className="field-label" htmlFor="cv-style">Jenis Valve</label>
+                <label className="field-label" htmlFor="cv-style">Valve Style</label>
                 <select
                   id="cv-style"
                   value={state.valveStyle}
@@ -467,7 +467,7 @@ export function ControlValvePage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="cv-char">Karakteristik</label>
+                <label className="field-label" htmlFor="cv-char">Characteristic</label>
                 <select
                   id="cv-char"
                   value={state.characteristic}
@@ -491,44 +491,44 @@ export function ControlValvePage() {
                 />
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="cv-kvrated">Kv Rated (opsional)</label>
+                <label className="field-label" htmlFor="cv-kvrated">Kv Rated (optional)</label>
                 <input
                   id="cv-kvrated"
                   type="number"
                   step="any"
-                  placeholder="untuk cek bukaan %"
+                  placeholder="for % opening check"
                   value={state.kvRated}
                   onChange={(e) => patch({ kvRated: e.target.value })}
                 />
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="cv-vnps">NPS Valve</label>
+                <label className="field-label" htmlFor="cv-vnps">Valve NPS</label>
                 <select
                   id="cv-vnps"
                   value={state.valveNps}
                   onChange={(e) => patch({ valveNps: e.target.value })}
                 >
-                  <option value="">(tidak diisi)</option>
+                  <option value="">(unspecified)</option>
                   {meta.nps.map((n) => (
                     <option key={n} value={n}>{n}"</option>
                   ))}
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="cv-pnps">NPS Pipa</label>
+                <label className="field-label" htmlFor="cv-pnps">Pipe NPS</label>
                 <select
                   id="cv-pnps"
                   value={state.pipeNps}
                   onChange={(e) => patch({ pipeNps: e.target.value })}
                 >
-                  <option value="">(tidak diisi)</option>
+                  <option value="">(unspecified)</option>
                   {meta.nps.map((n) => (
                     <option key={n} value={n}>{n}"</option>
                   ))}
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="cv-psch">Schedule Pipa</label>
+                <label className="field-label" htmlFor="cv-psch">Pipe Schedule</label>
                 <select
                   id="cv-psch"
                   value={state.pipeSched}
@@ -545,12 +545,12 @@ export function ControlValvePage() {
               <div className="preview-strip">
                 {`FL = ${activeStyle.fl} | xT = ${activeStyle.xt} | Fd = ${activeStyle.fd}`}
                 {activeStyle.note ? `\n${activeStyle.note}` : ''}
-                {'\nNilai tipikal per jenis valve; untuk desain ambil dari datasheet vendor.'}
+                {'\nTypical values per valve style; use vendor datasheet values for final design.'}
               </div>
             ) : null}
 
             <details className="details-box">
-              <summary>Override FL, xT, dan Kc</summary>
+              <summary>Override FL, xT, and Kc</summary>
               <div className="form-grid" style={{ marginTop: 8 }}>
                 <div className="field-block">
                   <label className="field-label" htmlFor="cv-fl">FL override</label>
@@ -573,7 +573,7 @@ export function ControlValvePage() {
                   />
                 </div>
                 <div className="field-block">
-                  <label className="field-label" htmlFor="cv-kc">Kc (kavitasi awal)</label>
+                  <label className="field-label" htmlFor="cv-kc">Kc (incipient cavitation)</label>
                   <input
                     id="cv-kc"
                     type="number"
@@ -588,7 +588,7 @@ export function ControlValvePage() {
 
           <div className="actions-bar">
             <button type="submit" className="btn btn-primary" disabled={loading || !cvMeta}>
-              {loading ? 'Menghitung...' : 'Hitung Control Valve'}
+              {loading ? 'Calculating...' : 'Calculate Control Valve'}
             </button>
             <button
               type="button"
@@ -600,29 +600,29 @@ export function ControlValvePage() {
                 setError(null);
               }}
             >
-              Reset Default
+              Reset Defaults
             </button>
             {result ? (
               <button type="button" className="btn btn-surface" onClick={() => window.print()}>
-                Cetak Datasheet
+                Print Datasheet
               </button>
             ) : null}
           </div>
         </form>
 
         <section className="lc-panel" aria-live="polite">
-          <h2 className="panel-title">Hasil Perhitungan</h2>
+          <h2 className="panel-title">Calculation Results</h2>
           {loading ? (
             <div className="empty-state">
-              <h3>Menghitung Kv / Cv...</h3>
-              <p>Mengevaluasi seluruh kasus aliran menurut IEC 60534-2-1.</p>
+              <h3>Calculating Kv / Cv...</h3>
+              <p>Evaluating all flow cases per IEC 60534-2-1.</p>
             </div>
           ) : error ? (
-            <NoticeBox variant="err" title="Perhitungan gagal">{error}</NoticeBox>
+            <NoticeBox variant="err" title="Calculation failed">{error}</NoticeBox>
           ) : !result ? (
             <div className="empty-state">
-              <h3>Belum ada hasil control valve</h3>
-              <p>Isi kasus aliran (laju, P1, P2), lalu tekan <strong>Hitung Control Valve</strong>.</p>
+              <h3>No control valve results yet</h3>
+              <p>Enter flow cases (flow, P1, P2), then click <strong>Calculate Control Valve</strong>.</p>
             </div>
           ) : (
             <>
@@ -630,7 +630,7 @@ export function ControlValvePage() {
                 <div>
                   <div className="headline-size">Kv {fmt(kvMax, 2)}</div>
                   <div className="headline-meta">
-                    Cv {fmt(kvMax * 1.156, 2)} pada kasus terbesar | {result.style.label}
+                    Cv {fmt(kvMax * 1.156, 2)} at governing case | {result.style.label}
                     {result.tag ? ` | tag: ${result.tag}` : ''}
                   </div>
                 </div>
@@ -639,18 +639,18 @@ export function ControlValvePage() {
 
               {disp.suggested_kv_rated ? (
                 <NoticeBox variant="info">
-                  Saran Kv rated minimum <strong>{fmt(disp.suggested_kv_rated, 2)}</strong> (Cv{' '}
+                  Suggested min Kv rated <strong>{fmt(disp.suggested_kv_rated, 2)}</strong> (Cv{' '}
                   {fmt(disp.suggested_cv_rated, 2)}) - {result.suggestion.basis}
                 </NoticeBox>
               ) : null}
 
-              <h3 className="result-section-title">Per Kasus</h3>
+              <h3 className="result-section-title">Case Summary</h3>
               <div className="lc-table-wrap">
                 <table className="lc-table">
                   <thead>
                     <tr>
-                      <th>Kasus</th>
-                      <th className="num">Laju</th>
+                      <th>Case</th>
+                      <th className="num">Flow</th>
                       <th className="num">P1 ({u.pressure})</th>
                       <th className="num">P2 ({u.pressure})</th>
                       <th className="num">dP ({u.dp})</th>
@@ -660,8 +660,8 @@ export function ControlValvePage() {
                       <th className="num">FR</th>
                       <th className="num">{result.phase === 'liquid' ? 'sigma' : 'Y'}</th>
                       <th>Choked</th>
-                      <th>Kondisi</th>
-                      {disp.kv_rated ? <th className="num">Bukaan</th> : null}
+                      <th>Condition</th>
+                      {disp.kv_rated ? <th className="num">Opening</th> : null}
                     </tr>
                   </thead>
                   <tbody>
@@ -679,7 +679,7 @@ export function ControlValvePage() {
                           {c.fr !== null && c.fr !== undefined ? (
                             fmt(c.fr, 3)
                           ) : c.fr_needed ? (
-                            <VerdictBadge status="FAIL" label="perlu" />
+                            <VerdictBadge status="FAIL" label="required" />
                           ) : (
                             '-'
                           )}
@@ -692,7 +692,7 @@ export function ControlValvePage() {
                             : fmt(c.y, 4)}
                         </td>
                         <td>
-                          {c.choked ? <VerdictBadge status="FAIL" label="ya" /> : '-'}
+                          {c.choked ? <VerdictBadge status="FAIL" label="yes" /> : '-'}
                         </td>
                         <td>
                           <VerdictBadge
@@ -711,14 +711,14 @@ export function ControlValvePage() {
                 </table>
               </div>
 
-              <h3 className="result-section-title">Pemeriksaan</h3>
+              <h3 className="result-section-title">Checks</h3>
               <div className="lc-table-wrap">
                 <table className="lc-table">
                   <thead>
                     <tr>
                       <th>Check</th>
                       <th>Status</th>
-                      <th>Catatan</th>
+                      <th>Notes</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -734,18 +734,18 @@ export function ControlValvePage() {
               </div>
 
               <details className="details-box">
-                <summary>Detail per kasus &amp; basis</summary>
+                <summary>Case details &amp; basis</summary>
                 <div className="lc-table-wrap" style={{ marginTop: 8 }}>
                   <table className="lc-table">
                     <thead>
                       <tr>
-                        <th>Kasus</th>
-                        <th className="num">dP efektif</th>
-                        <th className="num">v keluar ({u.velocity})</th>
-                        <th className="num">Mach keluar</th>
+                        <th>Case</th>
+                        <th className="num">Effective dP</th>
+                        <th className="num">Outlet v ({u.velocity})</th>
+                        <th className="num">Outlet Mach</th>
                         <th className="num">x</th>
                         <th className="num">x choked</th>
-                        <th className="num">Re valve</th>
+                        <th className="num">Valve Re</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -776,7 +776,7 @@ export function ControlValvePage() {
                   </table>
                 </div>
                 <div className="preview-strip">
-                  {`FL = ${result.style.fl} | xT = ${result.style.xt} | Fd = ${result.style.fd}\nKarakteristik: ${result.characteristic} | rangeability R = ${result.rangeability}\n\n${result.basis_note}`}
+                  {`FL = ${result.style.fl} | xT = ${result.style.xt} | Fd = ${result.style.fd}\nCharacteristic: ${result.characteristic} | rangeability R = ${result.rangeability}\n\n${result.basis_note}`}
                 </div>
               </details>
 

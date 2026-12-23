@@ -163,7 +163,7 @@ export function ThicknessPage() {
       setResult(res);
     } catch (err: unknown) {
       setResult(null);
-      setError(err instanceof Error ? err.message : 'Perhitungan ketebalan gagal.');
+      setError(err instanceof Error ? err.message : 'Thickness calculation failed.');
     } finally {
       setLoading(false);
     }
@@ -185,8 +185,8 @@ export function ThicknessPage() {
         <div>
           <h1>07. Wall Thickness (ASME B31.3)</h1>
           <p className="page-head-sub">
-            Pressure design pipa lurus &amp; bend, tekanan uji hidrostatik, MAWP per schedule, dan
-            cek rating flange ASME B16.5.
+            Straight pipe &amp; bend pressure design, hydrostatic test pressure, schedule MAWP
+            comparison, and ASME B16.5 flange rating check.
           </p>
         </div>
       </div>
@@ -194,10 +194,10 @@ export function ThicknessPage() {
       {unverifiedCount > 0 ? (
         <NoticeBox variant="warn">
           <strong>
-            {unverifiedCount} dari {meta.materials.length} material berstatus indicative.
+            {unverifiedCount} of {meta.materials.length} materials are marked indicative.
           </strong>{' '}
-          Allowable stress belum diverifikasi terhadap edisi ASME B31.3 proyek Anda. Cocokkan
-          dengan Table A-1 di <code>data/allowable_stress.json</code> atau masukkan S manual.
+          Allowable stresses have not been verified against your project&apos;s ASME B31.3 edition.
+          Verify against Table A-1 in <code>data/allowable_stress.json</code> or enter S manually.
         </NoticeBox>
       ) : null}
 
@@ -209,22 +209,22 @@ export function ThicknessPage() {
             handleSubmit();
           }}
         >
-          <h2 className="panel-title">Parameter Pressure Design</h2>
+          <h2 className="panel-title">Pressure Design Parameters</h2>
 
-          <FieldSection legend="Umum &amp; Kondisi Desain">
+          <FieldSection legend="General &amp; Design Conditions">
             <div className="form-grid">
               <div className="field-block">
-                <label className="field-label" htmlFor="th-tag">Tag / Nomor Line</label>
+                <label className="field-label" htmlFor="th-tag">Tag / Line Number</label>
                 <input
                   id="th-tag"
                   type="text"
                   value={state.tag}
-                  placeholder="mis. P-101-6in"
+                  placeholder="e.g. P-101-6in"
                   onChange={(e) => patch({ tag: e.target.value })}
                 />
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="th-units">Sistem Satuan</label>
+                <label className="field-label" htmlFor="th-units">Unit System</label>
                 <select
                   id="th-units"
                   value={state.unitSystem}
@@ -235,7 +235,7 @@ export function ThicknessPage() {
                 </select>
               </div>
               <QuantityField
-                label="Tekanan Desain"
+                label="Design Pressure"
                 value={state.pVal}
                 onValueChange={(v) => patch({ pVal: v })}
                 unit={state.pUnit}
@@ -243,7 +243,7 @@ export function ThicknessPage() {
                 units={meta.units.pressure}
               />
               <QuantityField
-                label="Suhu Desain"
+                label="Design Temperature"
                 value={state.tVal}
                 onValueChange={(v) => patch({ tVal: v })}
                 unit={state.tUnit}
@@ -253,7 +253,7 @@ export function ThicknessPage() {
             </div>
           </FieldSection>
 
-          <FieldSection legend="Geometri">
+          <FieldSection legend="Geometry">
             <div className="form-grid">
               <div className="field-block">
                 <label className="field-label" htmlFor="th-nps">NPS</label>
@@ -274,20 +274,20 @@ export function ThicknessPage() {
                   value={state.schedule}
                   onChange={(e) => patch({ schedule: e.target.value })}
                 >
-                  <option value="">(pilih otomatis paling tipis)</option>
+                  <option value="">(auto-select thinnest passing)</option>
                   {availSchedules.map((s) => (
                     <option key={s} value={s}>Sch {s}</option>
                   ))}
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="th-minsch">Schedule Minimum Spec</label>
+                <label className="field-label" htmlFor="th-minsch">Spec Minimum Schedule</label>
                 <select
                   id="th-minsch"
                   value={state.minSchedule}
                   onChange={(e) => patch({ minSchedule: e.target.value })}
                 >
-                  <option value="">(tanpa batas minimum)</option>
+                  <option value="">(no minimum limit)</option>
                   {availSchedules.map((s) => (
                     <option key={s} value={s}>Sch {s}</option>
                   ))}
@@ -309,7 +309,7 @@ export function ThicknessPage() {
           <FieldSection legend="Material">
             <div className="form-grid">
               <div className="field-block">
-                <label className="field-label" htmlFor="th-msrc">Sumber Allowable Stress S</label>
+                <label className="field-label" htmlFor="th-msrc">Allowable Stress S Source</label>
                 <select
                   id="th-msrc"
                   value={state.matSource}
@@ -317,8 +317,8 @@ export function ThicknessPage() {
                     patch({ matSource: e.target.value as 'database' | 'manual' })
                   }
                 >
-                  <option value="database">Database material</option>
-                  <option value="manual">Masukkan S manual</option>
+                  <option value="database">Material database</option>
+                  <option value="manual">Enter S manually</option>
                 </select>
               </div>
 
@@ -346,10 +346,10 @@ export function ThicknessPage() {
                     unit={state.manualSUnit}
                     onUnitChange={(u) => patch({ manualSUnit: u })}
                     units={meta.units.stress}
-                    placeholder="mis. 137.9"
+                    placeholder="e.g. 137.9"
                   />
                   <div className="field-block">
-                    <label className="field-label" htmlFor="th-ycls">Kelas Y (Table 304.1.1)</label>
+                    <label className="field-label" htmlFor="th-ycls">Y Class (Table 304.1.1)</label>
                     <select
                       id="th-ycls"
                       value={state.yClass}
@@ -366,7 +366,7 @@ export function ThicknessPage() {
               )}
 
               <div className="field-block">
-                <label className="field-label" htmlFor="th-weld">Jenis Las (Factor E)</label>
+                <label className="field-label" htmlFor="th-weld">Weld Joint Type (Factor E)</label>
                 <select
                   id="th-weld"
                   value={state.weldType}
@@ -383,14 +383,14 @@ export function ThicknessPage() {
 
             <div className="preview-strip">
               {state.matSource === 'manual'
-                ? 'S dimasukkan manual (mengalahkan database dan tanpa peringatan verifikasi).'
+                ? 'S entered manually (overrides database without verification warning).'
                 : activeMat
-                  ? `${activeMat.family} | ${activeMat.form}\nkelas Y: ${activeMat.y_class} | Ej default: ${activeMat.e_default}\nrentang suhu: ${activeMat.min_temp_c ?? '-'} .. ${activeMat.max_temp_c} C | status: ${activeMat.status}`
+                  ? `${activeMat.family} | ${activeMat.form}\nY class: ${activeMat.y_class} | default Ej: ${activeMat.e_default}\ntemp range: ${activeMat.min_temp_c ?? '-'} .. ${activeMat.max_temp_c} C | status: ${activeMat.status}`
                   : ''}
             </div>
           </FieldSection>
 
-          <FieldSection legend="Allowance &amp; Bend">
+          <FieldSection legend="Allowances &amp; Bend">
             <div className="form-grid">
               <QuantityField
                 label="Corrosion Allowance"
@@ -409,16 +409,16 @@ export function ThicknessPage() {
                 units={meta.units.length}
               />
               <QuantityField
-                label="Radius Bend (opsional)"
+                label="Bend Radius (optional)"
                 value={state.bendRadius}
                 onValueChange={(v) => patch({ bendRadius: v })}
                 unit={state.bendUnit}
                 onUnitChange={(u) => patch({ bendUnit: u })}
                 units={meta.units.length}
-                placeholder="kosong = pipa lurus"
+                placeholder="blank = straight pipe"
               />
               <div className="field-block">
-                <label className="field-label" htmlFor="th-bloc">Lokasi Bend</label>
+                <label className="field-label" htmlFor="th-bloc">Bend Location</label>
                 <select
                   id="th-bloc"
                   value={state.bendLoc}
@@ -426,15 +426,15 @@ export function ThicknessPage() {
                     patch({ bendLoc: e.target.value as ThicknessFormState['bendLoc'] })
                   }
                 >
-                  <option value="intrados">Intrados (sisi dalam - paling kritis)</option>
-                  <option value="extrados">Extrados (sisi luar)</option>
-                  <option value="sidewall">Sidewall (sisi netral)</option>
+                  <option value="intrados">Intrados (inner side - most critical)</option>
+                  <option value="extrados">Extrados (outer side)</option>
+                  <option value="sidewall">Sidewall (neutral axis)</option>
                 </select>
               </div>
             </div>
           </FieldSection>
 
-          <FieldSection legend="Hydrotest &amp; Flange ASME B16.5">
+          <FieldSection legend="Hydrotest &amp; ASME B16.5 Flange">
             <label className="checkbox-row" htmlFor="th-hydro">
               <input
                 id="th-hydro"
@@ -442,7 +442,7 @@ export function ThicknessPage() {
                 checked={state.hydrotest}
                 onChange={(e) => patch({ hydrotest: e.target.checked })}
               />
-              <span>Hitung tekanan uji hidrostatik (para. 345.4.2)</span>
+              <span>Calculate hydrostatic test pressure (para. 345.4.2)</span>
             </label>
             <label className="checkbox-row" htmlFor="th-flange">
               <input
@@ -451,11 +451,11 @@ export function ThicknessPage() {
                 checked={state.flangeCheck}
                 onChange={(e) => patch({ flangeCheck: e.target.checked })}
               />
-              <span>Cek rating flange ASME B16.5</span>
+              <span>Check ASME B16.5 flange P-T rating</span>
             </label>
             <div className="form-grid">
               <QuantityField
-                label="Suhu Uji"
+                label="Test Temperature"
                 value={state.testTemp}
                 onValueChange={(v) => patch({ testTemp: v })}
                 unit={state.testTempUnit}
@@ -464,7 +464,7 @@ export function ThicknessPage() {
               />
               {state.flangeCheck ? (
                 <div className="field-block">
-                  <label className="field-label" htmlFor="th-fgrp">Grup Material Flange</label>
+                  <label className="field-label" htmlFor="th-fgrp">Flange Material Group</label>
                   <select
                     id="th-fgrp"
                     value={state.flangeGroup || meta.flange_default_group}
@@ -483,7 +483,7 @@ export function ThicknessPage() {
 
           <div className="actions-bar">
             <button type="submit" className="btn btn-primary" disabled={loading}>
-              {loading ? 'Menghitung...' : 'Hitung Ketebalan'}
+              {loading ? 'Calculating...' : 'Calculate Thickness'}
             </button>
             <button
               type="button"
@@ -495,29 +495,29 @@ export function ThicknessPage() {
                 setError(null);
               }}
             >
-              Reset Default
+              Reset Defaults
             </button>
             {result ? (
               <button type="button" className="btn btn-surface" onClick={() => window.print()}>
-                Cetak Datasheet
+                Print Datasheet
               </button>
             ) : null}
           </div>
         </form>
 
         <section className="lc-panel" aria-live="polite">
-          <h2 className="panel-title">Hasil Perhitungan</h2>
+          <h2 className="panel-title">Calculation Results</h2>
           {loading ? (
             <div className="empty-state">
-              <h3>Menghitung ketebalan B31.3...</h3>
-              <p>Menginterpolasi allowable stress dan mengevaluasi schedule pipa.</p>
+              <h3>Calculating ASME B31.3 thickness...</h3>
+              <p>Interpolating allowable stress and evaluating pipe schedules.</p>
             </div>
           ) : error ? (
-            <NoticeBox variant="err" title="Perhitungan gagal">{error}</NoticeBox>
+            <NoticeBox variant="err" title="Calculation failed">{error}</NoticeBox>
           ) : !result ? (
             <div className="empty-state">
-              <h3>Belum ada hasil wall thickness</h3>
-              <p>Isi kondisi desain, lalu tekan <strong>Hitung Ketebalan</strong>.</p>
+              <h3>No wall thickness results yet</h3>
+              <p>Enter design conditions, then click <strong>Calculate Thickness</strong>.</p>
             </div>
           ) : (
             <>
@@ -529,7 +529,7 @@ export function ThicknessPage() {
                   <div className="headline-meta">
                     {result.nps ? `${result.nps}" | ` : ''}
                     OD {fmt(disp.od, 2)} {u.wall}
-                    {disp.selected_wall ? ` | dinding ${fmt(disp.selected_wall, 2)} ${u.wall}` : ''}
+                    {disp.selected_wall ? ` | wall ${fmt(disp.selected_wall, 2)} ${u.wall}` : ''}
                     {disp.selected_id ? ` | ID ${fmt(disp.selected_id, 2)} ${u.wall}` : ''}
                     {result.tag ? ` | tag: ${result.tag}` : ''}
                   </div>
@@ -539,7 +539,7 @@ export function ThicknessPage() {
 
               <div className="kpi-grid">
                 <div className="kpi-card">
-                  <div className="kpi-label">t (tekanan)</div>
+                  <div className="kpi-label">t (pressure)</div>
                   <div className="kpi-value">{fmt(disp.t_pressure, 3)} <span className="kpi-unit">{u.wall}</span></div>
                 </div>
                 <div className="kpi-card">
@@ -547,18 +547,18 @@ export function ThicknessPage() {
                   <div className="kpi-value">{fmt(disp.t_minimum, 3)} <span className="kpi-unit">{u.wall}</span></div>
                 </div>
                 <div className="kpi-card">
-                  <div className="kpi-label">T nominal perlu</div>
+                  <div className="kpi-label">Req nominal T</div>
                   <div className="kpi-value">{fmt(disp.t_nominal_required, 3)} <span className="kpi-unit">{u.wall}</span></div>
                 </div>
                 {disp.wall_after_allowances !== null && disp.wall_after_allowances !== undefined ? (
                   <div className="kpi-card">
-                    <div className="kpi-label">Dinding tersisa</div>
+                    <div className="kpi-label">Remaining wall</div>
                     <div className="kpi-value">{fmt(disp.wall_after_allowances, 3)} <span className="kpi-unit">{u.wall}</span></div>
                   </div>
                 ) : null}
                 {result.utilisation_pct !== null && Number.isFinite(result.utilisation_pct) ? (
                   <div className="kpi-card">
-                    <div className="kpi-label">Utilisasi</div>
+                    <div className="kpi-label">Utilization</div>
                     <div className="kpi-value">{fmt(result.utilisation_pct, 1)} <span className="kpi-unit">%</span></div>
                   </div>
                 ) : null}
@@ -570,24 +570,24 @@ export function ThicknessPage() {
                 ) : null}
               </div>
 
-              <h3 className="result-section-title">Rumus &amp; Faktor</h3>
+              <h3 className="result-section-title">Formulas &amp; Factors</h3>
               <div className="lc-table-wrap">
                 <table className="lc-table">
                   <thead>
-                    <tr><th>Suku</th><th className="num">Nilai</th><th>Dasar</th></tr>
+                    <tr><th>Term</th><th className="num">Value</th><th>Basis</th></tr>
                   </thead>
                   <tbody>
-                    <tr><td>P - tekanan desain (gauge)</td><td className="num">{fmt(disp.design_pressure, 4)} {u.pressure}</td><td>Input</td></tr>
-                    <tr><td>D - diameter luar</td><td className="num">{fmt(disp.od, 3)} {u.wall}</td><td>ASME B36.10M</td></tr>
+                    <tr><td>P - design pressure (gauge)</td><td className="num">{fmt(disp.design_pressure, 4)} {u.pressure}</td><td>Input</td></tr>
+                    <tr><td>D - outside diameter</td><td className="num">{fmt(disp.od, 3)} {u.wall}</td><td>ASME B36.10M</td></tr>
                     <tr><td>S - allowable stress</td><td className="num">{fmt(disp.stress, 2)} {u.stress}</td><td>{result.material.label} @ {fmt(disp.design_temperature, 0)} {u.temperature} ({result.material.source})</td></tr>
                     <tr><td>E - quality factor</td><td className="num">{fmt(result.quality_factor_e, 3)}</td><td>{result.factors.e_basis}</td></tr>
                     <tr><td>W - weld strength reduction</td><td className="num">{fmt(result.weld_factor_w, 3)}</td><td>{result.factors.w_basis}</td></tr>
-                    <tr><td>Y - koefisien</td><td className="num">{fmt(result.y_coefficient, 4)}</td><td>{result.y_basis}</td></tr>
+                    <tr><td>Y - coefficient</td><td className="num">{fmt(result.y_coefficient, 4)}</td><td>{result.y_basis}</td></tr>
                     <tr><td>c - corrosion allowance</td><td className="num">{fmt(disp.corrosion_allowance, 3)} {u.wall}</td><td>Input</td></tr>
                     <tr><td>c - mechanical allowance</td><td className="num">{fmt(disp.mechanical_allowance, 3)} {u.wall}</td><td>Threading / grooving</td></tr>
-                    <tr><td>Mill tolerance</td><td className="num">{fmt(result.mill_tolerance_pct, 1)} %</td><td>Toleransi pabrik pipa</td></tr>
+                    <tr><td>Mill tolerance</td><td className="num">{fmt(result.mill_tolerance_pct, 1)} %</td><td>Pipe mill tolerance</td></tr>
                     {disp.hoop_stress !== null && disp.hoop_stress !== undefined ? (
-                      <tr><td>Tegangan hoop aktual</td><td className="num">{fmt(disp.hoop_stress, 2)} {u.stress}</td><td>Pada dinding sisa vs S</td></tr>
+                      <tr><td>Actual hoop stress</td><td className="num">{fmt(disp.hoop_stress, 2)} {u.stress}</td><td>On remaining wall vs S</td></tr>
                     ) : null}
                   </tbody>
                 </table>
@@ -597,12 +597,12 @@ export function ThicknessPage() {
                 <>
                   <h3 className="result-section-title">Hydrostatic Leak Test (para. 345.4.2)</h3>
                   <NoticeBox variant="info">
-                    Tekanan uji = 1.5 * P_desain * (S_uji/S_desain) = 1.5 *{' '}
+                    Test pressure = 1.5 * P_design * (S_test/S_design) = 1.5 *{' '}
                     {fmt(disp.design_pressure, 3)} * {fmt(result.hydrotest.ratio, 4)} ={' '}
                     <strong>
                       {fmt(result.hydrotest.test_pressure_display, 3)} {u.pressure}
                     </strong>{' '}
-                    (pada {fmt(result.hydrotest.test_temperature_c, 0)} C)
+                    (at {fmt(result.hydrotest.test_temperature_c, 0)} C)
                   </NoticeBox>
                 </>
               ) : result.hydrotest?.error ? (
@@ -611,7 +611,7 @@ export function ThicknessPage() {
 
               {result.flange ? (
                 <>
-                  <h3 className="result-section-title">Rating Flange ASME B16.5</h3>
+                  <h3 className="result-section-title">ASME B16.5 Flange Rating</h3>
                   {result.flange.error ? (
                     <NoticeBox variant="err">{result.flange.error}</NoticeBox>
                   ) : (
@@ -627,7 +627,7 @@ export function ThicknessPage() {
                               <th>Class</th>
                               <th className="num">Rating (barg)</th>
                               <th className="num">Margin</th>
-                              <th>Memadai</th>
+                              <th>Adequate</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -644,7 +644,7 @@ export function ThicknessPage() {
                                 <td>
                                   <VerdictBadge
                                     status={c.adequate ? 'PASS' : 'FAIL'}
-                                    label={c.adequate ? 'ya' : 'tidak'}
+                                    label={c.adequate ? 'yes' : 'no'}
                                   />
                                 </td>
                               </tr>
@@ -659,17 +659,17 @@ export function ThicknessPage() {
 
               {result.ladder?.length ? (
                 <>
-                  <h3 className="result-section-title">MAWP per Schedule</h3>
+                  <h3 className="result-section-title">MAWP by Schedule</h3>
                   <div className="lc-table-wrap">
                     <table className="lc-table">
                       <thead>
                         <tr>
                           <th>Schedule</th>
-                          <th className="num">Dinding ({u.wall})</th>
+                          <th className="num">Wall ({u.wall})</th>
                           <th className="num">ID ({u.wall})</th>
-                          <th className="num">Sisa (mm)</th>
+                          <th className="num">Remaining (mm)</th>
                           <th className="num">MAWP ({u.pressure})</th>
-                          <th>Memenuhi</th>
+                          <th>Passing</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -688,7 +688,7 @@ export function ThicknessPage() {
                             <td>
                               <VerdictBadge
                                 status={r.adequate ? 'PASS' : 'FAIL'}
-                                label={r.adequate ? 'ya' : 'tidak'}
+                                label={r.adequate ? 'yes' : 'no'}
                               />
                             </td>
                           </tr>
@@ -705,7 +705,7 @@ export function ThicknessPage() {
 
               {result.notes?.length ? (
                 <details className="details-box">
-                  <summary>Catatan &amp; batasan</summary>
+                  <summary>Notes &amp; limits</summary>
                   <div className="preview-strip">
                     {`${result.notes.join('\n\n')}\n\n${result.basis_note}`}
                   </div>

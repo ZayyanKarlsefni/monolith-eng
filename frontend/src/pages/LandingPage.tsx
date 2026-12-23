@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { EditorialCursor } from '../components/editorial/EditorialCursor';
+import { EditorialFooter } from '../components/editorial/EditorialFooter';
 import { EditorialHeader } from '../components/editorial/EditorialHeader';
 import { WaveDivider } from '../components/editorial/WaveDivider';
 import { SpecPlotterCard } from '../components/landing/SpecPlotterCard';
@@ -79,47 +80,49 @@ export function LandingPage() {
         <section className="ed-hero" aria-labelledby="hero-title">
           <div className="ed-hero-inner">
             <span className="ed-kicker">
-              [ 00 / WORKBENCH PERPIPAAN PROSES &amp; MEKANIKAL ]
+              00 · Process &amp; Mechanical Piping Workbench
             </span>
 
             <h1 id="hero-title" className="ed-hero-title">
-              Presisi Hidraulik, Relief &amp; Ketebalan Pipa
+              Precision Hydraulics, Relief &amp; Pipe Wall Thickness
             </h1>
 
             <p className="ed-hero-sub">
-              Integrasi properti fluida CoolProp (IAPWS-95), tabel pipa ASME B36.10M/B36.19M,
-              K-factor Crane TP-410, dan evaluasi ASME B31.3 dalam satu lembar kerja teknis.
+              CoolProp (IAPWS-95) fluid properties, ASME B36.10M/B36.19M pipe schedules, Crane
+              TP-410 K-factors, and ASME B31.3 thickness checks in one engineering worksheet.
             </p>
 
             <div className="ed-hero-cta-wrap">
-              <svg
-                className="ed-hand-arrow"
-                viewBox="0 0 72 44"
-                aria-hidden="true"
-              >
-                <path
-                  d="M 4 8 C 22 4, 38 14, 48 34"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M 40 31 L 49 36 L 52 26"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <div className="ed-hand-callout" aria-hidden="true">
+                <span className="ed-hand-note">start here</span>
+                <svg
+                  className="ed-hand-arrow"
+                  viewBox="0 0 72 44"
+                >
+                  <path
+                    d="M 4 8 C 22 4, 38 14, 48 34"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M 40 31 L 49 36 L 52 26"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
 
               <div className="ed-hero-actions">
                 <Link to="/app/sizing" className="btn btn-primary">
-                  Buka Pipe Sizing
+                  Open Pipe Sizing
                 </Link>
                 <Link to="/modul" className="btn">
-                  Lihat 9 Modul
+                  View 9 Modules
                 </Link>
               </div>
             </div>
@@ -133,28 +136,28 @@ export function LandingPage() {
           <div className="ed-container ed-dark-grid">
             <div className="ed-dark-copy ed-reveal">
               <span className="ed-kicker ed-kicker-inverse">
-                [ 01 / MESIN TERMODINAMIKA ]
+                01 · Thermodynamic Engine
               </span>
               <h2 id="dark-section-title" className="ed-h2 ed-h2-inverse">
-                Kalkulasi Real-Time Berbasis Fisika Murni
+                Real-Time Physics-Based Calculation
               </h2>
               <p className="ed-body-inverse">
-                Seluruh perhitungan berjalan di backend FastAPI dalam satuan SI murni, dengan
-                konversi dua arah SI dan US Customary pada setiap field input serta output.
+                All calculations execute in the FastAPI backend using pure SI physics kernels, with
+                bidirectional SI and US Customary unit conversion on every input and output field.
               </p>
 
               <div className="ed-stat-list">
                 <div className="ed-stat-item">
                   <span className="ed-stat-num">33</span>
-                  <span className="ed-stat-label">Fluida CoolProp + Manual Override</span>
+                  <span className="ed-stat-label">CoolProp Fluids + Manual Override</span>
                 </div>
                 <div className="ed-stat-item">
                   <span className="ed-stat-num">09</span>
-                  <span className="ed-stat-label">Modul Proses &amp; Mekanikal</span>
+                  <span className="ed-stat-label">Process &amp; Mechanical Modules</span>
                 </div>
                 <div className="ed-stat-item">
                   <span className="ed-stat-num">785</span>
-                  <span className="ed-stat-label">Uji Regresi Terverifikasi</span>
+                  <span className="ed-stat-label">Verified Regression Tests</span>
                 </div>
               </div>
             </div>
@@ -172,13 +175,13 @@ export function LandingPage() {
           <div className="ed-container">
             <div className="ed-gallery-head ed-reveal">
               <div>
-                <span className="ed-kicker">[ 02 / MODUL UNGGULAN ]</span>
+                <span className="ed-kicker">02 · Featured Modules</span>
                 <h2 id="gallery-title" className="ed-h2">
-                  Sembilan Modul dalam Satu Workbench
+                  Nine Modules in One Workbench
                 </h2>
               </div>
               <Link to="/modul" className="btn">
-                Semua 9 Modul →
+                All 9 Modules →
               </Link>
             </div>
 
@@ -191,13 +194,14 @@ export function LandingPage() {
                     key={mod.id}
                     to={mod.path}
                     data-cursor="view"
+                    data-transition="curtain"
                     className={`ed-module-card ed-reveal ${isWide ? 'is-col-7' : 'is-col-5'} ${
                       isOffset ? 'is-offset' : ''
                     }`}
                   >
                     <div className="ed-module-card-top">
                       <span className="ed-tag">
-                        [ {mod.code} / {mod.group.toUpperCase()} ]
+                        {mod.code} · {mod.group}
                       </span>
                       <span className="ed-module-arrow" aria-hidden="true">
                         ↗
@@ -220,25 +224,7 @@ export function LandingPage() {
         </section>
       </main>
 
-      <footer className="ed-footer">
-        <div className="ed-container ed-footer-inner">
-          <div>
-            <Link to="/" className="ed-logo ed-logo-inverse">
-              MONOLITH ENG
-            </Link>
-            <p className="ed-footer-note">
-              Hasil perhitungan adalah alat bantu engineering, bukan pengganti verifikasi engineer
-              kompeten dan piping specification proyek.
-            </p>
-          </div>
-
-          <div className="ed-footer-links">
-            <Link to="/modul">Indeks 9 Modul</Link>
-            <Link to="/app/sizing">Pipe Sizing</Link>
-            <Link to="/app/reference">Referensi Standar</Link>
-          </div>
-        </div>
-      </footer>
+      <EditorialFooter />
     </div>
   );
 }

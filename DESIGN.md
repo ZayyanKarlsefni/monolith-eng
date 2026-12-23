@@ -39,11 +39,9 @@ Dokumentasi panduan identitas visual dan sistem desain antarmuka web **Monolith 
 
 | Category | Font Family | Weight | Desktop Size | Line Height | Letter Spacing | Usage |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Signature / Logo** | `Caveat Brush` | 400 | Variable | `1.0` | `0.02em` | Logotype, anotasi coretan tangan (*all-caps*, `rotate(-2deg)`). |
-| **Hero Display (H1)** | `Zilla Slab` | 700 | `64px – 84px` | `1.04` | `-0.02em` | Judul utama pada *hero section*. |
-| **Section Heading (H2)** | `Zilla Slab` / `Plus Jakarta Sans` | 600–700 | `40px – 56px` | `1.05` | `-0.02em` | Judul tiap bagian halaman. |
-| **Subheading (H3)** | `Plus Jakarta Sans` | 600 | `24px – 32px` | `1.2` | `-0.01em` | Judul *card* modul atau fitur. |
-| **Body Copy** | `Plus Jakarta Sans` | 400–500 | `16px – 18px` | `1.6` | `0` | Paragraf utama dan deskripsi modul. |
+| **Signature / Accent Headings** | `Caveat Brush` | 400 | Variable | `1.08` | `0.02em` | Logotype, H2 section, H3 module cards, group titles, footer titles, and hand-drawn CTA note (`start here`). |
+| **Hero Display (H1)** | `Zilla Slab` | 700 | `64px – 84px` | `1.04` | `-0.02em` | Primary headline on hero section & primary menu routes. |
+| **Body Copy & Controls** | `Plus Jakarta Sans` | 400–600 | `13px – 18px` | `1.6` | `0` | Body copy, kickers, tags, buttons, and descriptions. |
 | **Metadata / Label** | `Space Mono` | 400 | `12px – 13px` | `1.4` | `0.08em` | Navigasi, kode modul, kategori (*uppercase*, misal: `[ 01 / SIZING ]`). |
 
 ---

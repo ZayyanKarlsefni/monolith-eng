@@ -35,7 +35,7 @@ export function SizingPage() {
       setResult(res);
     } catch (err: unknown) {
       setResult(null);
-      setError(err instanceof Error ? err.message : 'Perhitungan gagal.');
+      setError(err instanceof Error ? err.message : 'Calculation failed.');
     } finally {
       setSubmitting(false);
     }
@@ -54,7 +54,7 @@ export function SizingPage() {
   return (
     <div>
       <PrintHeader
-        moduleTitle="01. Pipe Sizing Satu Line"
+        moduleTitle="01. Single-Line Pipe Sizing"
         tag={result?.tag ?? formState.tag}
         unitSystem={formState.unitSystem}
         standardRef="ASME B36.10M/B36.19M, Crane TP-410, API RP 14E, B31.3"
@@ -62,10 +62,10 @@ export function SizingPage() {
 
       <div className="page-head no-print">
         <div>
-          <h1>01. Pipe Sizing Satu Line</h1>
+          <h1>01. Single-Line Pipe Sizing</h1>
           <p className="page-head-sub">
-            ASME B36.10M / B36.19M, Crane TP-410, API RP 14E, CoolProp. Input tersimpan otomatis di
-            browser.
+            ASME B36.10M / B36.19M, Crane TP-410, API RP 14E, CoolProp. Inputs are auto-saved in
+            your browser.
           </p>
         </div>
       </div>

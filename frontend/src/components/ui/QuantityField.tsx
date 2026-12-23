@@ -52,7 +52,7 @@ export function QuantityField({
         />
         <select
           id={unitId}
-          aria-label={`Satuan ${label}`}
+          aria-label={`${label} unit`}
           value={unit}
           disabled={disabled}
           onChange={(e) => onUnitChange(e.target.value)}

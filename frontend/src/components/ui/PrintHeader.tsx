@@ -11,7 +11,7 @@ export function PrintHeader({
   unitSystem,
   standardRef,
 }: PrintHeaderProps) {
-  const dateStr = new Date().toLocaleDateString('id-ID', {
+  const dateStr = new Date().toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'short',
     day: '2-digit',
@@ -21,13 +21,13 @@ export function PrintHeader({
     <div className="print-only print-datasheet-head">
       <div className="print-head-row">
         <div>
-          <div className="print-brand">Monolith Eng - Lembar Perhitungan</div>
+          <div className="print-brand">Monolith Eng - Calculation Datasheet</div>
           <div className="print-module">{moduleTitle}</div>
         </div>
         <div className="print-meta">
           <div>Tag: {tag || '-'}</div>
-          <div>Satuan: {unitSystem} | Tanggal: {dateStr}</div>
-          <div>Acuan: {standardRef}</div>
+          <div>Units: {unitSystem} | Date: {dateStr}</div>
+          <div>Ref: {standardRef}</div>
         </div>
       </div>
     </div>

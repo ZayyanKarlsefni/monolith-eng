@@ -86,7 +86,7 @@ const DEFAULT_PUMP_STATE: PumpFormState = {
   suction: [
     {
       id: 'psuc-1',
-      name: 'Tangki ke pompa',
+      name: 'Tank to pump',
       nps: '8',
       schedule: '40',
       length: '15',
@@ -104,7 +104,7 @@ const DEFAULT_PUMP_STATE: PumpFormState = {
   discharge: [
     {
       id: 'pdis-1',
-      name: 'Pompa ke rack',
+      name: 'Pump to rack',
       nps: '6',
       schedule: '40',
       length: '45',
@@ -119,7 +119,7 @@ const DEFAULT_PUMP_STATE: PumpFormState = {
     },
     {
       id: 'pdis-2',
-      name: 'Rack ke vessel',
+      name: 'Rack to vessel',
       nps: '6',
       schedule: '40',
       length: '220',
@@ -179,7 +179,7 @@ function PumpCurveChart({ disp }: { disp: any }) {
 
   return (
     <div className="chart-box">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Kurva sistem vs kurva pompa">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="System curve vs pump curve">
         {[0, 1, 2, 3, 4].map((i) => {
           const vy = (y1 * i) / 4;
           const y = sy(vy);
@@ -228,9 +228,9 @@ function PumpCurveChart({ disp }: { disp: any }) {
         </text>
 
         <rect x={M.l + 8} y={M.t + 4} width="12" height="3" fill="#A84A44" />
-        <text x={M.l + 25} y={M.t + 9} fontSize="10" fill="#111415">kurva pompa</text>
+        <text x={M.l + 25} y={M.t + 9} fontSize="10" fill="#111415">pump curve</text>
         <rect x={M.l + 114} y={M.t + 4} width="12" height="3" fill="#111415" />
-        <text x={M.l + 131} y={M.t + 9} fontSize="10" fill="#111415">kurva sistem</text>
+        <text x={M.l + 131} y={M.t + 9} fontSize="10" fill="#111415">system curve</text>
       </svg>
     </div>
   );
@@ -329,7 +329,7 @@ export function PumpPage() {
       setResult(res);
     } catch (err: unknown) {
       setResult(null);
-      setError(err instanceof Error ? err.message : 'Perhitungan pompa gagal.');
+      setError(err instanceof Error ? err.message : 'Pump calculation failed.');
     } finally {
       setLoading(false);
     }
@@ -341,7 +341,7 @@ export function PumpPage() {
   return (
     <div>
       <PrintHeader
-        moduleTitle="03. Pompa &amp; Kurva Sistem"
+        moduleTitle="03. Pump &amp; System Curve"
         tag={result?.tag ?? state.tag}
         unitSystem={state.unitSystem}
         standardRef="API STD 610, Hydraulic Institute NPSH"
@@ -349,10 +349,10 @@ export function PumpPage() {
 
       <div className="page-head no-print">
         <div>
-          <h1>03. Pompa &amp; Kurva Sistem</h1>
+          <h1>03. Pump &amp; System Curve</h1>
           <p className="page-head-sub">
-            Total Dynamic Head, kurva sistem vs kurva pompa, titik operasi, daya motor API 610,
-            dan NPSHa.
+            Total Dynamic Head, system vs. pump head curve, operating point, API 610 motor power,
+            and NPSHa.
           </p>
         </div>
       </div>
@@ -365,22 +365,22 @@ export function PumpPage() {
             handleSubmit();
           }}
         >
-          <h2 className="panel-title">Parameter Pompa</h2>
+          <h2 className="panel-title">Pump Parameters</h2>
 
-          <FieldSection legend="Umum &amp; Fluida">
+          <FieldSection legend="General &amp; Fluid">
             <div className="form-grid">
               <div className="field-block">
-                <label className="field-label" htmlFor="pm-tag">Tag Pompa</label>
+                <label className="field-label" htmlFor="pm-tag">Pump Tag</label>
                 <input
                   id="pm-tag"
                   type="text"
                   value={state.tag}
-                  placeholder="mis. P-101A"
+                  placeholder="e.g. P-101A"
                   onChange={(e) => patch({ tag: e.target.value })}
                 />
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="pm-units">Sistem Satuan</label>
+                <label className="field-label" htmlFor="pm-units">Unit System</label>
                 <select
                   id="pm-units"
                   value={state.unitSystem}
@@ -391,7 +391,7 @@ export function PumpPage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="pm-fluid">Fluida</label>
+                <label className="field-label" htmlFor="pm-fluid">Fluid</label>
                 <select
                   id="pm-fluid"
                   value={state.fluid}
@@ -403,7 +403,7 @@ export function PumpPage() {
                 </select>
               </div>
               <QuantityField
-                label="Tekanan Fluida"
+                label="Fluid Pressure"
                 value={state.pVal}
                 onValueChange={(v) => patch({ pVal: v })}
                 unit={state.pUnit}
@@ -411,7 +411,7 @@ export function PumpPage() {
                 units={meta.units.pressure}
               />
               <QuantityField
-                label="Suhu"
+                label="Temperature"
                 value={state.tVal}
                 onValueChange={(v) => patch({ tVal: v })}
                 unit={state.tUnit}
@@ -419,18 +419,18 @@ export function PumpPage() {
                 units={meta.units.temperature}
               />
               <div className="field-block">
-                <label className="field-label" htmlFor="pm-basis">Basis Laju Rated</label>
+                <label className="field-label" htmlFor="pm-basis">Rated Flow Basis</label>
                 <select
                   id="pm-basis"
                   value={state.basis}
                   onChange={(e) => handleBasisChange(e.target.value as 'volumetric' | 'mass')}
                 >
-                  <option value="volumetric">Volumetrik</option>
-                  <option value="mass">Massa</option>
+                  <option value="volumetric">Volumetric</option>
+                  <option value="mass">Mass</option>
                 </select>
               </div>
               <QuantityField
-                label="Laju Rated"
+                label="Rated Flow"
                 value={state.flowVal}
                 onValueChange={(v) => patch({ flowVal: v })}
                 unit={state.flowUnit}
@@ -440,10 +440,10 @@ export function PumpPage() {
             </div>
           </FieldSection>
 
-          <FieldSection legend="Vessel Sumber &amp; Tujuan">
+          <FieldSection legend="Source &amp; Destination Vessels">
             <div className="form-grid">
               <QuantityField
-                label="P Sumber"
+                label="Source P"
                 value={state.srcP}
                 onValueChange={(v) => patch({ srcP: v })}
                 unit={state.srcPUnit}
@@ -451,7 +451,7 @@ export function PumpPage() {
                 units={meta.units.pressure}
               />
               <QuantityField
-                label="P Tujuan"
+                label="Destination P"
                 value={state.dstP}
                 onValueChange={(v) => patch({ dstP: v })}
                 unit={state.dstPUnit}
@@ -459,7 +459,7 @@ export function PumpPage() {
                 units={meta.units.pressure}
               />
               <QuantityField
-                label="Level Cairan Sumber (rel. pompa)"
+                label="Source Liquid Level (rel. pump)"
                 value={state.srcZ}
                 onValueChange={(v) => patch({ srcZ: v })}
                 unit={state.srcZUnit}
@@ -467,7 +467,7 @@ export function PumpPage() {
                 units={meta.units.length}
               />
               <QuantityField
-                label="Level Cairan Tujuan (rel. pompa)"
+                label="Destination Liquid Level (rel. pump)"
                 value={state.dstZ}
                 onValueChange={(v) => patch({ dstZ: v })}
                 unit={state.dstZUnit}
@@ -477,10 +477,10 @@ export function PumpPage() {
             </div>
           </FieldSection>
 
-          <FieldSection legend="Efisiensi, NPSHr, &amp; Kurva Pompa">
+          <FieldSection legend="Efficiency, NPSHr, &amp; Pump Curve">
             <div className="form-grid">
               <div className="field-block">
-                <label className="field-label" htmlFor="pm-eff">Efisiensi Pompa (%)</label>
+                <label className="field-label" htmlFor="pm-eff">Pump Efficiency (%)</label>
                 <input
                   id="pm-eff"
                   type="number"
@@ -490,7 +490,7 @@ export function PumpPage() {
                 />
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="pm-meff">Efisiensi Motor (%)</label>
+                <label className="field-label" htmlFor="pm-meff">Motor Efficiency (%)</label>
                 <input
                   id="pm-meff"
                   type="number"
@@ -508,7 +508,7 @@ export function PumpPage() {
                 units={meta.units.length}
               />
               <QuantityField
-                label="BEP Flow (opsional)"
+                label="BEP Flow (optional)"
                 value={state.bepFlow}
                 onValueChange={(v) => patch({ bepFlow: v })}
                 unit={state.bepUnit}
@@ -516,7 +516,7 @@ export function PumpPage() {
                 units={meta.units.vol_flow}
               />
               <div className="field-block">
-                <label className="field-label" htmlFor="pm-cq">Satuan Flow Kurva</label>
+                <label className="field-label" htmlFor="pm-cq">Curve Flow Unit</label>
                 <select
                   id="pm-cq"
                   value={state.curveQUnit}
@@ -528,7 +528,7 @@ export function PumpPage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="pm-ch">Satuan Head Kurva</label>
+                <label className="field-label" htmlFor="pm-ch">Curve Head Unit</label>
                 <select
                   id="pm-ch"
                   value={state.curveHUnit}
@@ -543,7 +543,7 @@ export function PumpPage() {
 
             <div className="field-block" style={{ marginTop: 10 }}>
               <label className="field-label" htmlFor="pm-curve">
-                Titik Kurva Pompa (tiap baris: flow head [efisiensi%] [npshr])
+                Pump Curve Points (per line: flow head [efficiency%] [npshr])
               </label>
               <textarea
                 id="pm-curve"
@@ -554,10 +554,10 @@ export function PumpPage() {
             </div>
           </FieldSection>
 
-          <FieldSection legend="Default Segmen &amp; Line Suction / Discharge">
+          <FieldSection legend="Segment Defaults &amp; Suction / Discharge Lines">
             <div className="form-grid" style={{ marginBottom: 12 }}>
               <div className="field-block">
-                <label className="field-label" htmlFor="pm-sched">Schedule Default</label>
+                <label className="field-label" htmlFor="pm-sched">Default Schedule</label>
                 <select
                   id="pm-sched"
                   value={state.sched}
@@ -569,7 +569,7 @@ export function PumpPage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="pm-npsmax">NPS Maksimum</label>
+                <label className="field-label" htmlFor="pm-npsmax">Maximum NPS</label>
                 <select
                   id="pm-npsmax"
                   value={state.npsMax}
@@ -581,7 +581,7 @@ export function PumpPage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="pm-lenunit">Satuan Panjang</label>
+                <label className="field-label" htmlFor="pm-lenunit">Length Unit</label>
                 <select
                   id="pm-lenunit"
                   value={state.lenUnit}
@@ -593,7 +593,7 @@ export function PumpPage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="pm-dpunit">Satuan dP Peralatan</label>
+                <label className="field-label" htmlFor="pm-dpunit">Equipment dP Unit</label>
                 <select
                   id="pm-dpunit"
                   value={state.dpUnit}
@@ -611,7 +611,7 @@ export function PumpPage() {
               meta={meta}
               rows={state.suction}
               onChange={(suction) => patch({ suction })}
-              addLabel="+ Tambah segmen suction"
+              addLabel="+ Add suction segment"
             />
 
             <h3 className="sub-heading" style={{ marginTop: 16 }}>Discharge Line</h3>
@@ -619,13 +619,13 @@ export function PumpPage() {
               meta={meta}
               rows={state.discharge}
               onChange={(discharge) => patch({ discharge })}
-              addLabel="+ Tambah segmen discharge"
+              addLabel="+ Add discharge segment"
             />
           </FieldSection>
 
           <div className="actions-bar">
             <button type="submit" className="btn btn-primary" disabled={loading}>
-              {loading ? 'Menghitung...' : 'Hitung Pompa'}
+              {loading ? 'Calculating...' : 'Calculate Pump'}
             </button>
             <button
               type="button"
@@ -637,29 +637,29 @@ export function PumpPage() {
                 setError(null);
               }}
             >
-              Reset Default
+              Reset Defaults
             </button>
             {result ? (
               <button type="button" className="btn btn-surface" onClick={() => window.print()}>
-                Cetak Datasheet
+                Print Datasheet
               </button>
             ) : null}
           </div>
         </form>
 
         <section className="lc-panel" aria-live="polite">
-          <h2 className="panel-title">Hasil Perhitungan</h2>
+          <h2 className="panel-title">Calculation Results</h2>
           {loading ? (
             <div className="empty-state">
-              <h3>Menghitung TDH &amp; kurva sistem...</h3>
-              <p>Mengevaluasi rugi gesekan suction/discharge dan titik operasi pompa.</p>
+              <h3>Calculating TDH &amp; system curve...</h3>
+              <p>Evaluating suction/discharge friction losses and pump operating point.</p>
             </div>
           ) : error ? (
-            <NoticeBox variant="err" title="Perhitungan gagal">{error}</NoticeBox>
+            <NoticeBox variant="err" title="Calculation failed">{error}</NoticeBox>
           ) : !result ? (
             <div className="empty-state">
-              <h3>Belum ada hasil pompa</h3>
-              <p>Isi kondisi sumber/tujuan dan segmen pipa, lalu tekan <strong>Hitung Pompa</strong>.</p>
+              <h3>No pump results yet</h3>
+              <p>Enter source/destination conditions and line segments, then click <strong>Calculate Pump</strong>.</p>
             </div>
           ) : (
             <>
@@ -669,7 +669,7 @@ export function PumpPage() {
                     {fmt(disp.head, 2)} <span className="kpi-unit">{u.head}</span>
                   </div>
                   <div className="headline-meta">
-                    TDH pada {fmt(disp.rated_flow, 1)} {u.flow} | motor rated{' '}
+                    TDH at {fmt(disp.rated_flow, 1)} {u.flow} | motor rated{' '}
                     {fmt(disp.motor_rated_kw, 1)} kW
                     {result.tag ? ` | tag: ${result.tag}` : ''}
                   </div>
@@ -679,19 +679,19 @@ export function PumpPage() {
 
               <div className="kpi-grid">
                 <div className="kpi-card">
-                  <div className="kpi-label">Head statik</div>
+                  <div className="kpi-label">Static head</div>
                   <div className="kpi-value">{fmt(disp.static_head, 2)} <span className="kpi-unit">{u.head}</span></div>
                 </div>
                 <div className="kpi-card">
-                  <div className="kpi-label">Head tekanan</div>
+                  <div className="kpi-label">Pressure head</div>
                   <div className="kpi-value">{fmt(disp.pressure_head, 2)} <span className="kpi-unit">{u.head}</span></div>
                 </div>
                 <div className="kpi-card">
-                  <div className="kpi-label">Head gesekan</div>
+                  <div className="kpi-label">Friction head</div>
                   <div className="kpi-value">{fmt(disp.friction_head, 2)} <span className="kpi-unit">{u.head}</span></div>
                 </div>
                 <div className="kpi-card">
-                  <div className="kpi-label">Daya poros</div>
+                  <div className="kpi-label">Shaft power</div>
                   <div className="kpi-value">{fmt(disp.shaft_kw, 2)} <span className="kpi-unit">kW</span></div>
                 </div>
                 <div className="kpi-card">
@@ -706,14 +706,14 @@ export function PumpPage() {
                 ) : null}
               </div>
 
-              <h3 className="result-section-title">Pemeriksaan</h3>
+              <h3 className="result-section-title">Checks</h3>
               <div className="lc-table-wrap">
                 <table className="lc-table">
                   <thead>
                     <tr>
                       <th>Check</th>
                       <th>Status</th>
-                      <th>Catatan</th>
+                      <th>Notes</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -728,41 +728,41 @@ export function PumpPage() {
                 </table>
               </div>
 
-              <h3 className="result-section-title">Susunan Total Dynamic Head</h3>
+              <h3 className="result-section-title">Total Dynamic Head Breakdown</h3>
               <div className="lc-table-wrap">
                 <table className="lc-table">
                   <thead>
                     <tr>
-                      <th>Suku</th>
+                      <th>Term</th>
                       <th className="num">{u.head}</th>
-                      <th>Keterangan</th>
+                      <th>Notes</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td>Head tekanan (P tujuan - P sumber)</td>
+                      <td>Pressure head (P dest - P src)</td>
                       <td className="num">{fmt(disp.pressure_head, 3)}</td>
-                      <td>Beda tekanan antara vessel tujuan dan sumber</td>
+                      <td>Pressure differential between destination and source vessels</td>
                     </tr>
                     <tr>
-                      <td>Head statik (z tujuan - z sumber)</td>
+                      <td>Static head (z dest - z src)</td>
                       <td className="num">{fmt(disp.static_head, 3)}</td>
-                      <td>Beda elevasi permukaan cairan terhadap centreline pompa</td>
+                      <td>Liquid elevation difference relative to pump centerline</td>
                     </tr>
                     <tr>
-                      <td>Rugi gesekan suction</td>
+                      <td>Suction friction loss</td>
                       <td className="num">{fmt(disp.h_f_suction, 3)}</td>
-                      <td>Gesekan + fitting + peralatan di sisi suction</td>
+                      <td>Friction + fittings + equipment on suction side</td>
                     </tr>
                     <tr>
-                      <td>Rugi gesekan discharge</td>
+                      <td>Discharge friction loss</td>
                       <td className="num">{fmt(disp.h_f_discharge, 3)}</td>
-                      <td>Gesekan + fitting + peralatan di sisi discharge</td>
+                      <td>Friction + fittings + equipment on discharge side</td>
                     </tr>
                     <tr className="is-selected">
                       <td>Total dynamic head</td>
                       <td className="num">{fmt(disp.head, 3)}</td>
-                      <td>Yang harus dihasilkan pompa</td>
+                      <td>Required pump total head</td>
                     </tr>
                   </tbody>
                 </table>
@@ -770,39 +770,39 @@ export function PumpPage() {
 
               {disp.system_curve?.length ? (
                 <>
-                  <h3 className="result-section-title">Kurva Sistem vs Kurva Pompa</h3>
+                  <h3 className="result-section-title">System Curve vs. Pump Curve</h3>
                   <PumpCurveChart disp={disp} />
                 </>
               ) : null}
 
-              <h3 className="result-section-title">Daya</h3>
+              <h3 className="result-section-title">Power</h3>
               <div className="lc-table-wrap">
                 <table className="lc-table">
                   <thead>
                     <tr>
-                      <th>Suku</th>
+                      <th>Term</th>
                       <th className="num">kW</th>
-                      <th>Dasar</th>
+                      <th>Basis</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td>Daya hidraulik</td>
+                      <td>Hydraulic power</td>
                       <td className="num">{fmt(result.power.hydraulic_w / 1000, 3)}</td>
                       <td>rho * g * Q * H</td>
                     </tr>
                     <tr>
-                      <td>Daya poros</td>
+                      <td>Shaft power</td>
                       <td className="num">{fmt(result.power.shaft_w / 1000, 3)}</td>
-                      <td>daya hidraulik / efisiensi pompa ({(result.power.pump_efficiency * 100).toFixed(0)}%)</td>
+                      <td>hydraulic power / pump efficiency ({(result.power.pump_efficiency * 100).toFixed(0)}%)</td>
                     </tr>
                     <tr>
-                      <td>Daya masuk motor</td>
+                      <td>Motor input power</td>
                       <td className="num">{fmt(result.power.motor_input_w / 1000, 3)}</td>
-                      <td>daya poros / efisiensi motor ({(result.power.motor_efficiency * 100).toFixed(0)}%)</td>
+                      <td>shaft power / motor efficiency ({(result.power.motor_efficiency * 100).toFixed(0)}%)</td>
                     </tr>
                     <tr>
-                      <td>Motor rated minimum</td>
+                      <td>Minimum rated motor</td>
                       <td className="num">{fmt(result.power.motor_rated_w / 1000, 3)}</td>
                       <td>{result.power.margin_basis} (x{result.power.margin_factor.toFixed(2)})</td>
                     </tr>
@@ -816,8 +816,8 @@ export function PumpPage() {
                 return (
                   <details key={lineKey} className="details-box">
                     <summary>
-                      {lineKey === 'suction_line' ? 'Segmen suction' : 'Segmen discharge'} (
-                      {ln.segments.length} segmen, dP{' '}
+                      {lineKey === 'suction_line' ? 'Suction segments' : 'Discharge segments'} (
+                      {ln.segments.length} segments, dP{' '}
                       {fmt(lineKey === 'suction_line' ? disp.suction_dp : disp.discharge_dp, 4)}{' '}
                       {u.dp})
                     </summary>
@@ -825,8 +825,8 @@ export function PumpPage() {
                       <table className="lc-table">
                         <thead>
                           <tr>
-                            <th>Segmen</th>
-                            <th>Ukuran</th>
+                            <th>Segment</th>
+                            <th>Size</th>
                             <th className="num">L (m)</th>
                             <th className="num">v (m/s)</th>
                             <th className="num">Sum K</th>
@@ -858,7 +858,7 @@ export function PumpPage() {
               ))}
 
               <details className="details-box">
-                <summary>Basis perhitungan</summary>
+                <summary>Calculation basis</summary>
                 <div className="preview-strip">{result.basis_note}</div>
               </details>
             </>

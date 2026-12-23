@@ -79,6 +79,7 @@
 html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  overscroll-behavior-x: none;
 }
 
 body {
@@ -90,6 +91,17 @@ body {
   background-color: var(--bg-light);
   color: var(--text-primary);
   overflow-x: hidden;
+  -webkit-tap-highlight-color: rgba(255, 77, 45, 0.16);
+}
+
+a[href],
+button,
+input,
+select,
+textarea,
+[role="button"],
+[role="tab"] {
+  touch-action: manipulation;
 }
 
 /* Base interaction affordances (R-39) */
@@ -170,16 +182,15 @@ textarea::placeholder {
   justify-content: center;
   gap: 8px;
   min-height: 38px;
-  padding: 8px 18px;
+  padding: 8px 20px;
   border: 1px solid var(--text-primary);
   border-radius: var(--radius-pill);
   background-color: transparent;
   color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
-  font-weight: var(--weight-regular);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.01em;
   text-decoration: none;
   transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
@@ -324,7 +335,9 @@ textarea::placeholder {
 /* Tables */
 .lc-table-wrap {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border-strong);
 }
 
@@ -387,11 +400,19 @@ textarea::placeholder {
   border: 0;
 }
 
-@media (max-width: 640px) {
-  .btn,
+@media (max-width: 768px) {
   input[type="text"],
   input[type="number"],
-  select {
+  input[type="search"],
+  input:not([type]),
+  select,
+  textarea {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .btn,
+  .btn-sm {
     min-height: 44px;
   }
 }

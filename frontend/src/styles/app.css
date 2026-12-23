@@ -571,6 +571,7 @@
 
 .ws-shell {
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   background-color: var(--nm-surface-light);
@@ -581,14 +582,17 @@
 }
 
 .ws-sidebar {
-  background-color: var(--nm-canvas-white);
-  border-right: 1px solid var(--nm-void-ink);
+  background-color: var(--bg-light);
+  border-right: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100dvh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   z-index: 30;
 }
 
@@ -597,9 +601,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 12px;
+  padding: 12px 14px;
   min-height: 64px;
-  border-bottom: 1px solid var(--nm-void-ink);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .ws-side-brand {
@@ -617,25 +621,34 @@
 .ws-collapse-btn {
   min-width: 34px;
   min-height: 34px;
-  padding: 4px 8px;
-  border: 1px solid var(--nm-void-ink);
-  background-color: var(--nm-surface-light);
+  padding: 4px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
   font-weight: var(--weight-medium);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.ws-collapse-btn:hover {
+  border-color: var(--text-primary);
+  color: var(--accent-pop);
 }
 
 .ws-nav-groups {
   flex: 1;
-  padding: 14px 8px;
+  padding: 16px 10px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .ws-group-title {
-  font-size: var(--text-meta);
-  font-weight: var(--weight-medium);
-  letter-spacing: 0.04em;
-  color: var(--nm-shadow-slate);
+  font-family: var(--font-signature);
+  font-size: 19px;
+  font-weight: var(--weight-regular);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
   padding: 0 8px 4px;
 }
 
@@ -653,30 +666,31 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 10px;
+  padding: 7px 10px;
   min-height: 40px;
+  border-radius: 10px;
   text-decoration: none;
-  color: var(--nm-void-ink);
-  border: 1px solid transparent;
+  color: var(--text-primary);
   font-size: var(--text-ui);
+  font-weight: var(--weight-medium);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .ws-nav-link:hover {
-  background-color: var(--nm-surface-light);
-  border-color: var(--nm-void-ink);
+  background-color: var(--bg-surface);
 }
 
 .ws-nav-link.is-current {
-  background-color: var(--nm-accent-rust);
-  color: var(--nm-canvas-white);
-  border: 1px solid var(--nm-void-ink);
-  font-weight: var(--weight-medium);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid rgba(18, 18, 18, 0.18);
+  font-weight: var(--weight-semibold);
 }
 
 .ws-nav-link-left {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
 }
 
@@ -687,9 +701,23 @@
   width: 24px;
   height: 24px;
   flex-shrink: 0;
-  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(18, 18, 18, 0.22);
   font-size: 11px;
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-semibold);
+  color: var(--text-muted);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.ws-nav-link:hover .ws-nav-code {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.ws-nav-link.is-current .ws-nav-code {
+  background-color: var(--accent-pop);
+  border-color: var(--accent-pop);
+  color: var(--text-inverse);
 }
 
 .ws-nav-phase {
@@ -713,22 +741,31 @@
 
 .ws-mobile-bar {
   display: none;
+  position: sticky;
+  top: 0;
+  z-index: 20;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 16px;
-  min-height: 64px;
+  padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+  min-height: 60px;
   background-color: var(--nm-canvas-white);
   border-bottom: 1px solid var(--nm-void-ink);
 }
 
+.ws-mobile-bar .ed-ws-brand {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
 .ws-main {
   flex: 1;
-  padding: 24px;
+  padding: 24px max(24px, env(safe-area-inset-right)) 24px max(24px, env(safe-area-inset-left));
   min-width: 0;
 }
 
 .ws-footer {
-  padding: 16px 24px;
+  padding: 16px max(24px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
   border-top: 1px solid var(--nm-void-ink);
   background-color: var(--nm-canvas-white);
   font-size: var(--text-meta);
@@ -782,7 +819,7 @@
 
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
   gap: 10px 12px;
 }
 
@@ -907,7 +944,7 @@
 
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
   gap: 8px;
   margin-bottom: 16px;
 }
@@ -1137,8 +1174,15 @@
     top: 0;
     bottom: 0;
     width: min(300px, 86vw);
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
     transform: translateX(-105%);
     transition: transform 0.16s ease;
+  }
+
+  .ws-nav-link {
+    min-height: 44px;
+    padding: 9px 10px;
   }
 
   .ws-sidebar.is-mobile-open {
@@ -1182,8 +1226,8 @@
 
   .live-preset-btn,
   .live-step-btn {
-    min-height: 36px;
-    padding: 4px 10px;
+    min-height: 44px;
+    padding: 6px 12px;
   }
 
   .nm-header-inner,
@@ -1191,8 +1235,21 @@
   .lp-section,
   .lp-footer,
   .ws-main {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .ws-main {
+    padding-top: 16px;
+    padding-bottom: 24px;
+  }
+
+  .lc-panel {
+    padding: 14px;
+  }
+
+  .lc-fieldset {
+    padding: 12px;
   }
 
   .lp-module-grid,

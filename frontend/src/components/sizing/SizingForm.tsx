@@ -83,7 +83,7 @@ export function SizingForm({
       .catch((err: unknown) => {
         if (err instanceof DOMException && err.name === 'AbortError') return;
         setFluidPreview(null);
-        setFluidPreviewErr(err instanceof Error ? err.message : 'Lookup gagal');
+        setFluidPreviewErr(err instanceof Error ? err.message : 'Lookup failed');
       });
 
     return () => controller.abort();
@@ -134,7 +134,7 @@ export function SizingForm({
       .catch((err: unknown) => {
         if (err instanceof DOMException && err.name === 'AbortError') return;
         setTplPreview(null);
-        setTplPreviewErr(err instanceof Error ? err.message : 'Lookup gagal');
+        setTplPreviewErr(err instanceof Error ? err.message : 'Lookup failed');
       });
 
     return () => controller.abort();
@@ -222,26 +222,26 @@ export function SizingForm({
         onSubmit();
       }}
     >
-      <h2 className="panel-title">Parameter Input</h2>
+      <h2 className="panel-title">Input Parameters</h2>
 
-      <FieldSection legend="Umum">
+      <FieldSection legend="General">
         <div className="form-grid">
           <div className="field-block">
             <label className="field-label" htmlFor="sz-tag">
-              Tag / Nomor Line
+              Tag / Line Number
             </label>
             <input
               id="sz-tag"
               type="text"
               value={state.tag}
-              placeholder='mis. P-1001-6"-CS'
+              placeholder='e.g. P-1001-6"-CS'
               onChange={(e) => patch({ tag: e.target.value })}
             />
           </div>
 
           <div className="field-block">
             <label className="field-label" htmlFor="sz-unit-sys">
-              Sistem Satuan
+              Unit System
             </label>
             <select
               id="sz-unit-sys"
@@ -266,15 +266,15 @@ export function SizingForm({
               value={state.mode}
               onChange={(e) => patch({ mode: e.target.value as SizingFormState['mode'] })}
             >
-              <option value="auto">Auto-select ukuran minimum</option>
-              <option value="compare">Auto + tabel banding</option>
-              <option value="check">Check ukuran tertentu</option>
+              <option value="auto">Auto-select minimum size</option>
+              <option value="compare">Auto + comparison table</option>
+              <option value="check">Check specified size</option>
             </select>
           </div>
 
           <div className="field-block">
             <label className="field-label" htmlFor="sz-phase">
-              Fasa
+              Phase
             </label>
             <select
               id="sz-phase"
@@ -282,7 +282,7 @@ export function SizingForm({
               onChange={(e) => handlePhaseChange(e.target.value as SizingFormState['phase'])}
             >
               <option value="liquid">Liquid</option>
-              <option value="gas">Gas / vapour</option>
+              <option value="gas">Gas / vapor</option>
               <option value="steam">Steam</option>
               <option value="twophase">Two-phase (gas + liquid)</option>
             </select>
@@ -291,11 +291,11 @@ export function SizingForm({
       </FieldSection>
 
       {!isTwoPhaseSeparate ? (
-        <FieldSection legend="Fluida">
+        <FieldSection legend="Fluid">
           <div className="form-grid">
             <div className="field-block">
               <label className="field-label" htmlFor="sz-fsrc">
-                Sumber Properti
+                Property Source
               </label>
               <select
                 id="sz-fsrc"
@@ -304,14 +304,14 @@ export function SizingForm({
                   patch({ fluidSource: e.target.value as SizingFormState['fluidSource'] })
                 }
               >
-                <option value="coolprop">CoolProp (otomatis dari P &amp; T)</option>
+                <option value="coolprop">CoolProp (auto from P &amp; T)</option>
                 <option value="manual">Manual</option>
               </select>
             </div>
 
             <div className="field-block">
               <label className="field-label" htmlFor="sz-fname">
-                Fluida
+                Fluid
               </label>
               <select
                 id="sz-fname"
@@ -327,7 +327,7 @@ export function SizingForm({
             </div>
 
             <QuantityField
-              label="Tekanan Operasi"
+              label="Operating Pressure"
               value={state.pVal}
               onValueChange={(v) => patch({ pVal: v })}
               unit={state.pUnit}
@@ -336,7 +336,7 @@ export function SizingForm({
             />
 
             <QuantityField
-              label="Suhu Operasi"
+              label="Operating Temperature"
               value={state.tVal}
               onValueChange={(v) => patch({ tVal: v })}
               unit={state.tUnit}
@@ -345,23 +345,23 @@ export function SizingForm({
             />
 
             <QuantityField
-              label="Densitas"
+              label="Density"
               value={state.rhoVal}
               onValueChange={(v) => patch({ rhoVal: v })}
               unit={state.rhoUnit}
               onUnitChange={(u) => patch({ rhoUnit: u })}
               units={meta.units.density}
-              placeholder={state.fluidSource === 'manual' ? 'wajib diisi' : 'kosong = dari CoolProp'}
+              placeholder={state.fluidSource === 'manual' ? 'required' : 'blank = CoolProp'}
             />
 
             <QuantityField
-              label="Viskositas"
+              label="Viscosity"
               value={state.muVal}
               onValueChange={(v) => patch({ muVal: v })}
               unit={state.muUnit}
               onUnitChange={(u) => patch({ muUnit: u })}
               units={meta.units.viscosity}
-              placeholder={state.fluidSource === 'manual' ? 'wajib diisi' : 'kosong = dari CoolProp'}
+              placeholder={state.fluidSource === 'manual' ? 'required' : 'blank = CoolProp'}
             />
           </div>
 
@@ -369,7 +369,7 @@ export function SizingForm({
             <div className="preview-strip">[!] {fluidPreviewErr}</div>
           ) : fluidPreview ? (
             <div className="preview-strip">
-              {`fasa ${fluidPreview.phase}  |  rho ${fmtPreview(fluidPreview.density, 3)} kg/m3  |  mu ${fmtPreview(fluidPreview.viscosity_cP, 5)} cP  |  nu ${fmtPreview(fluidPreview.kinematic_viscosity_cSt, 4)} cSt`}
+              {`phase ${fluidPreview.phase}  |  rho ${fmtPreview(fluidPreview.density, 3)} kg/m3  |  mu ${fmtPreview(fluidPreview.viscosity_cP, 5)} cP  |  nu ${fmtPreview(fluidPreview.kinematic_viscosity_cSt, 4)} cSt`}
               {fluidPreview.compressible && fluidPreview.speed_of_sound
                 ? `  |  a ${fmtPreview(fluidPreview.speed_of_sound, 1)} m/s`
                 : ''}
@@ -385,7 +385,7 @@ export function SizingForm({
       ) : null}
 
       {!isTwoPhaseSeparate ? (
-        <FieldSection legend="Laju Aliran">
+        <FieldSection legend="Flow Rate">
           <div className="form-grid">
             <div className="field-block">
               <label className="field-label" htmlFor="sz-fbasis">
@@ -402,13 +402,13 @@ export function SizingForm({
                   )
                 }
               >
-                <option value="volumetric">Volumetrik</option>
-                <option value="mass">Massa</option>
+                <option value="volumetric">Volumetric</option>
+                <option value="mass">Mass</option>
               </select>
             </div>
 
             <QuantityField
-              label="Laju"
+              label="Flow"
               value={state.flowVal}
               onValueChange={(v) => patch({ flowVal: v })}
               unit={state.flowUnit}
@@ -424,7 +424,7 @@ export function SizingForm({
           <div className="form-grid">
             <div className="field-block">
               <label className="field-label" htmlFor="sz-tp-corr">
-                Korelasi
+                Correlation
               </label>
               <select
                 id="sz-tp-corr"
@@ -443,7 +443,7 @@ export function SizingForm({
 
             <div className="field-block">
               <label className="field-label" htmlFor="sz-tp-def">
-                Definisi campuran
+                Mixture Definition
               </label>
               <select
                 id="sz-tp-def"
@@ -452,15 +452,15 @@ export function SizingForm({
                   patch({ tpDef: e.target.value as SizingFormState['tpDef'] })
                 }
               >
-                <option value="separate">Dua stream terpisah (liquid + gas)</option>
-                <option value="quality">Fluida tunggal + kualitas uap (saturasi)</option>
+                <option value="separate">Two separate streams (liquid + gas)</option>
+                <option value="quality">Single fluid + vapor quality (saturated)</option>
               </select>
             </div>
 
             {state.tpDef === 'quality' ? (
               <div className="field-block">
                 <label className="field-label" htmlFor="sz-tp-x">
-                  Kualitas uap x (0-1)
+                  Vapor quality x (0-1)
                 </label>
                 <input
                   id="sz-tp-x"
@@ -476,7 +476,7 @@ export function SizingForm({
 
             <div className="field-block">
               <label className="field-label" htmlFor="sz-tp-sigma">
-                Tegangan permukaan (N/m)
+                Surface tension (N/m)
               </label>
               <input
                 id="sz-tp-sigma"
@@ -490,11 +490,11 @@ export function SizingForm({
 
           {state.tpDef === 'separate' ? (
             <div>
-              <h3 className="sub-heading">Fasa cair</h3>
+              <h3 className="sub-heading">Liquid phase</h3>
               <div className="form-grid">
                 <div className="field-block">
                   <label className="field-label" htmlFor="sz-tpl-src">
-                    Sumber cair
+                    Liquid source
                   </label>
                   <select
                     id="sz-tpl-src"
@@ -504,13 +504,13 @@ export function SizingForm({
                     }
                   >
                     <option value="manual">Manual</option>
-                    <option value="coolprop">CoolProp (otomatis dari P &amp; T)</option>
+                    <option value="coolprop">CoolProp (auto from P &amp; T)</option>
                   </select>
                 </div>
 
                 <div className="field-block">
                   <label className="field-label" htmlFor="sz-tpl-name">
-                    Fluida cair
+                    Liquid fluid
                   </label>
                   <select
                     id="sz-tpl-name"
@@ -529,7 +529,7 @@ export function SizingForm({
                   <>
                     <div className="field-block">
                       <label className="field-label" htmlFor="sz-tpl-rho">
-                        Densitas cair (kg/m3)
+                        Liquid density (kg/m3)
                       </label>
                       <input
                         id="sz-tpl-rho"
@@ -541,7 +541,7 @@ export function SizingForm({
                     </div>
                     <div className="field-block">
                       <label className="field-label" htmlFor="sz-tpl-mu">
-                        Viskositas cair (cP)
+                        Liquid viscosity (cP)
                       </label>
                       <input
                         id="sz-tpl-mu"
@@ -555,7 +555,7 @@ export function SizingForm({
                 ) : (
                   <>
                     <QuantityField
-                      label="Tekanan cair"
+                      label="Liquid pressure"
                       value={state.tplP}
                       onValueChange={(v) => patch({ tplP: v })}
                       unit={state.tplPUnit}
@@ -563,7 +563,7 @@ export function SizingForm({
                       units={meta.units.pressure}
                     />
                     <QuantityField
-                      label="Suhu cair"
+                      label="Liquid temperature"
                       value={state.tplT}
                       onValueChange={(v) => patch({ tplT: v })}
                       unit={state.tplTUnit}
@@ -574,7 +574,7 @@ export function SizingForm({
                 )}
 
                 <QuantityField
-                  label="Laju cair"
+                  label="Liquid flow"
                   value={state.tplFlow}
                   onValueChange={(v) => patch({ tplFlow: v })}
                   unit={state.tplFlowUnit}
@@ -584,7 +584,7 @@ export function SizingForm({
 
                 <div className="field-block">
                   <label className="field-label" htmlFor="sz-tpl-basis">
-                    Basis cair
+                    Liquid basis
                   </label>
                   <select
                     id="sz-tpl-basis"
@@ -598,8 +598,8 @@ export function SizingForm({
                       )
                     }
                   >
-                    <option value="mass">Massa</option>
-                    <option value="volumetric">Volumetrik</option>
+                    <option value="mass">Mass</option>
+                    <option value="volumetric">Volumetric</option>
                   </select>
                 </div>
               </div>
@@ -608,15 +608,15 @@ export function SizingForm({
                 <div className="preview-strip">[!] {tplPreviewErr}</div>
               ) : tplPreview ? (
                 <div className="preview-strip">
-                  {`fasa ${tplPreview.phase}  |  rho ${fmtPreview(tplPreview.density, 3)} kg/m3  |  mu ${fmtPreview(tplPreview.viscosity_cP, 5)} cP`}
+                  {`phase ${tplPreview.phase}  |  rho ${fmtPreview(tplPreview.density, 3)} kg/m3  |  mu ${fmtPreview(tplPreview.viscosity_cP, 5)} cP`}
                 </div>
               ) : null}
 
-              <h3 className="sub-heading">Fasa gas</h3>
+              <h3 className="sub-heading">Gas phase</h3>
               <div className="form-grid">
                 <div className="field-block">
                   <label className="field-label" htmlFor="sz-tpg-name">
-                    Fluida gas
+                    Gas fluid
                   </label>
                   <select
                     id="sz-tpg-name"
@@ -632,7 +632,7 @@ export function SizingForm({
                 </div>
 
                 <QuantityField
-                  label="Tekanan gas"
+                  label="Gas pressure"
                   value={state.tpgP}
                   onValueChange={(v) => patch({ tpgP: v })}
                   unit={state.tpgPUnit}
@@ -641,7 +641,7 @@ export function SizingForm({
                 />
 
                 <QuantityField
-                  label="Suhu gas"
+                  label="Gas temperature"
                   value={state.tpgT}
                   onValueChange={(v) => patch({ tpgT: v })}
                   unit={state.tpgTUnit}
@@ -650,7 +650,7 @@ export function SizingForm({
                 />
 
                 <QuantityField
-                  label="Laju gas"
+                  label="Gas flow"
                   value={state.tpgFlow}
                   onValueChange={(v) => patch({ tpgFlow: v })}
                   unit={state.tpgFlowUnit}
@@ -660,7 +660,7 @@ export function SizingForm({
 
                 <div className="field-block">
                   <label className="field-label" htmlFor="sz-tpg-basis">
-                    Basis gas
+                    Gas basis
                   </label>
                   <select
                     id="sz-tpg-basis"
@@ -674,8 +674,8 @@ export function SizingForm({
                       )
                     }
                   >
-                    <option value="mass">Massa</option>
-                    <option value="volumetric">Volumetrik</option>
+                    <option value="mass">Mass</option>
+                    <option value="volumetric">Volumetric</option>
                   </select>
                 </div>
               </div>
@@ -684,10 +684,10 @@ export function SizingForm({
         </FieldSection>
       ) : null}
 
-      <FieldSection legend="Line &amp; Fitting">
+      <FieldSection legend="Line &amp; Fittings">
         <div className="form-grid">
           <QuantityField
-            label="Panjang lurus"
+            label="Straight length"
             value={state.lenVal}
             onValueChange={(v) => patch({ lenVal: v })}
             unit={state.lenUnit}
@@ -696,7 +696,7 @@ export function SizingForm({
           />
 
           <QuantityField
-            label="Perubahan elevasi (+ naik)"
+            label="Elevation change (+ up)"
             value={state.elevVal}
             onValueChange={(v) => patch({ elevVal: v })}
             unit={state.elevUnit}
@@ -706,7 +706,7 @@ export function SizingForm({
 
           <div className="field-block">
             <label className="field-label" htmlFor="sz-rough">
-              Material / kekasaran
+              Material / roughness
             </label>
             <select
               id="sz-rough"
@@ -722,7 +722,7 @@ export function SizingForm({
           </div>
 
           <QuantityField
-            label="dP peralatan inline"
+            label="Inline equipment dP"
             value={state.eqdpVal}
             onValueChange={(v) => patch({ eqdpVal: v })}
             unit={state.eqdpUnit}
@@ -732,23 +732,23 @@ export function SizingForm({
         </div>
 
         <h3 className="sub-heading">
-          Fitting &amp; Valve <span className="field-hint">(K-factor Crane TP-410)</span>
+          Fittings &amp; Valves <span className="field-hint">(Crane TP-410 K-factor)</span>
         </h3>
 
         {state.fittings.length > 0 ? (
           <div className="fitting-head" aria-hidden="true">
-            <span>Jenis fitting</span>
+            <span>Fitting type</span>
             <span>Qty</span>
             <span>Beta</span>
-            <span>Sudut/K</span>
-            <span>Hapus</span>
+            <span>Angle/K</span>
+            <span>Remove</span>
           </div>
         ) : null}
 
         {state.fittings.map((row) => (
           <div key={row.id} className="fitting-row">
             <select
-              aria-label="Jenis fitting"
+              aria-label="Fitting type"
               value={row.key}
               onChange={(e) => updateFitting(row.id, { key: e.target.value })}
             >
@@ -767,7 +767,7 @@ export function SizingForm({
               type="number"
               min="0"
               step="1"
-              aria-label="Jumlah fitting"
+              aria-label="Fitting quantity"
               value={row.quantity}
               onChange={(e) => updateFitting(row.id, { quantity: e.target.value })}
             />
@@ -775,7 +775,7 @@ export function SizingForm({
             <input
               type="number"
               step="any"
-              aria-label="Beta rasio diameter"
+              aria-label="Beta diameter ratio"
               placeholder="beta"
               value={row.beta}
               onChange={(e) => updateFitting(row.id, { beta: e.target.value })}
@@ -784,7 +784,7 @@ export function SizingForm({
             <input
               type="number"
               step="any"
-              aria-label="Sudut atau K override"
+              aria-label="Angle or K override"
               placeholder="deg / K"
               value={row.angleOrK}
               onChange={(e) => updateFitting(row.id, { angleOrK: e.target.value })}
@@ -793,7 +793,7 @@ export function SizingForm({
             <button
               type="button"
               className="btn btn-surface btn-sm"
-              aria-label="Hapus baris fitting"
+              aria-label="Remove fitting row"
               onClick={() => removeFittingRow(row.id)}
             >
               x
@@ -802,11 +802,11 @@ export function SizingForm({
         ))}
 
         <button type="button" className="btn btn-surface btn-sm" onClick={addFittingRow}>
-          + Tambah fitting
+          + Add fitting
         </button>
       </FieldSection>
 
-      <FieldSection legend="Pemilihan Ukuran">
+      <FieldSection legend="Size Selection">
         <div className="form-grid">
           <div className="field-block">
             <label className="field-label" htmlFor="sz-sched">
@@ -828,7 +828,7 @@ export function SizingForm({
           {state.mode === 'check' ? (
             <div className="field-block">
               <label className="field-label" htmlFor="sz-nps-chk">
-                NPS (mode check)
+                NPS (check mode)
               </label>
               <select
                 id="sz-nps-chk"
@@ -846,14 +846,14 @@ export function SizingForm({
 
           <div className="field-block">
             <label className="field-label" htmlFor="sz-nps-min">
-              NPS minimum
+              Minimum NPS
             </label>
             <select
               id="sz-nps-min"
               value={state.npsMin}
               onChange={(e) => patch({ npsMin: e.target.value })}
             >
-              <option value="">(terkecil)</option>
+              <option value="">(smallest)</option>
               {meta.nps.map((n) => (
                 <option key={n} value={n}>
                   {n}
@@ -864,7 +864,7 @@ export function SizingForm({
 
           <div className="field-block">
             <label className="field-label" htmlFor="sz-nps-max">
-              NPS maksimum
+              Maximum NPS
             </label>
             <select
               id="sz-nps-max"
@@ -887,11 +887,11 @@ export function SizingForm({
             checked={state.exclUncommon}
             onChange={(e) => patch({ exclUncommon: e.target.checked })}
           />
-          <span>Lewati NPS yang jarang di-stock (1-1/4", 2-1/2", 3-1/2", 5", 22")</span>
+          <span>Skip uncommon stocked NPS (1-1/4", 2-1/2", 3-1/2", 5", 22")</span>
         </label>
       </FieldSection>
 
-      <FieldSection legend="Kriteria">
+      <FieldSection legend="Criteria">
         <div className="field-block">
           <label className="field-label" htmlFor="sz-service">
             Service
@@ -907,7 +907,7 @@ export function SizingForm({
               </option>
             ))}
             <option value="" disabled>
-              -- service fasa lain --
+              -- other phase services --
             </option>
             {otherServices.map((s) => (
               <option key={s.key} value={s.key}>
@@ -921,7 +921,7 @@ export function SizingForm({
           <div className="preview-strip">
             {[
               activeService.v_min !== null || activeService.v_max !== null
-                ? `kecepatan ${activeService.v_min ?? '-'} .. ${activeService.v_max ?? '-'} m/s`
+                ? `velocity ${activeService.v_min ?? '-'} .. ${activeService.v_max ?? '-'} m/s`
                 : null,
               activeService.dp_per_100m_max_bar
                 ? `dP <= ${activeService.dp_per_100m_max_bar} bar/100m`
@@ -931,32 +931,32 @@ export function SizingForm({
             ]
               .filter(Boolean)
               .join('  |  ')}
-            {`\nSumber: ${activeService.source}`}
+            {`\nSource: ${activeService.source}`}
             {activeService.note ? `\n${activeService.note}` : ''}
           </div>
         ) : null}
 
         <details className="details-box">
-          <summary>Override batas (kosongkan = pakai default service)</summary>
+          <summary>Override limits (blank = use service defaults)</summary>
           <div className="form-grid" style={{ marginTop: 8 }}>
             <div className="field-block">
               <label className="field-label" htmlFor="sz-ov-vmin">v minimum</label>
               <input id="sz-ov-vmin" type="number" step="any" value={state.ovVmin} onChange={(e) => patch({ ovVmin: e.target.value })} />
             </div>
             <div className="field-block">
-              <label className="field-label" htmlFor="sz-ov-vmax">v maksimum</label>
+              <label className="field-label" htmlFor="sz-ov-vmax">v maximum</label>
               <input id="sz-ov-vmax" type="number" step="any" value={state.ovVmax} onChange={(e) => patch({ ovVmax: e.target.value })} />
             </div>
             <div className="field-block">
-              <label className="field-label" htmlFor="sz-ov-dp100">dP maks per 100 m</label>
+              <label className="field-label" htmlFor="sz-ov-dp100">max dP per 100 m</label>
               <input id="sz-ov-dp100" type="number" step="any" value={state.ovDp100} onChange={(e) => patch({ ovDp100: e.target.value })} />
             </div>
             <div className="field-block">
-              <label className="field-label" htmlFor="sz-ov-dptot">dP maks total line</label>
+              <label className="field-label" htmlFor="sz-ov-dptot">max total line dP</label>
               <input id="sz-ov-dptot" type="number" step="any" value={state.ovDpTot} onChange={(e) => patch({ ovDpTot: e.target.value })} />
             </div>
             <div className="field-block">
-              <label className="field-label" htmlFor="sz-ov-mach">Mach maksimum</label>
+              <label className="field-label" htmlFor="sz-ov-mach">maximum Mach</label>
               <input id="sz-ov-mach" type="number" step="any" value={state.ovMach} onChange={(e) => patch({ ovMach: e.target.value })} />
             </div>
             <div className="field-block">
@@ -967,7 +967,7 @@ export function SizingForm({
         </details>
       </FieldSection>
 
-      <FieldSection legend="NPSH (Opsional, Suction Line Pompa)">
+      <FieldSection legend="NPSH (Optional, Pump Suction Line)">
         <label className="checkbox-row" htmlFor="sz-npsh-on">
           <input
             id="sz-npsh-on"
@@ -975,13 +975,13 @@ export function SizingForm({
             checked={state.npshOn}
             onChange={(e) => patch({ npshOn: e.target.checked })}
           />
-          <span>Hitung NPSH available</span>
+          <span>Calculate NPSH available</span>
         </label>
 
         {state.npshOn ? (
           <div className="form-grid">
             <QuantityField
-              label="Tekanan di permukaan cairan"
+              label="Liquid surface pressure"
               value={state.npshP}
               onValueChange={(v) => patch({ npshP: v })}
               unit={state.npshPUnit}
@@ -989,7 +989,7 @@ export function SizingForm({
               units={meta.units.pressure}
             />
             <QuantityField
-              label="Head statik (+ di atas pompa)"
+              label="Static head (+ above pump)"
               value={state.npshH}
               onValueChange={(v) => patch({ npshH: v })}
               unit={state.npshHUnit}
@@ -997,7 +997,7 @@ export function SizingForm({
               units={meta.units.length}
             />
             <QuantityField
-              label="NPSH required (kurva pompa)"
+              label="NPSH required (pump curve)"
               value={state.npshR}
               onValueChange={(v) => patch({ npshR: v })}
               unit={state.npshRUnit}
@@ -1008,7 +1008,7 @@ export function SizingForm({
         ) : null}
       </FieldSection>
 
-      <FieldSection legend="Cek Pressure Design ASME B31.3 (Opsional)">
+      <FieldSection legend="ASME B31.3 Pressure Design Check (Optional)">
         <label className="checkbox-row" htmlFor="sz-pd-on">
           <input
             id="sz-pd-on"
@@ -1016,13 +1016,13 @@ export function SizingForm({
             checked={state.pdOn}
             onChange={(e) => patch({ pdOn: e.target.checked })}
           />
-          <span>Periksa ketebalan dinding pada ukuran yang terpilih</span>
+          <span>Check wall thickness on selected pipe size</span>
         </label>
 
         {state.pdOn ? (
           <div className="form-grid">
             <QuantityField
-              label="Tekanan desain"
+              label="Design pressure"
               value={state.pdP}
               onValueChange={(v) => patch({ pdP: v })}
               unit={state.pdPUnit}
@@ -1030,7 +1030,7 @@ export function SizingForm({
               units={meta.units.pressure}
             />
             <QuantityField
-              label="Suhu desain"
+              label="Design temperature"
               value={state.pdT}
               onValueChange={(v) => patch({ pdT: v })}
               unit={state.pdTUnit}
@@ -1052,7 +1052,7 @@ export function SizingForm({
               </select>
             </div>
             <div className="field-block">
-              <label className="field-label" htmlFor="sz-pd-weld">Jenis las</label>
+              <label className="field-label" htmlFor="sz-pd-weld">Weld joint type</label>
               <select
                 id="sz-pd-weld"
                 value={state.pdWeld}
@@ -1074,13 +1074,13 @@ export function SizingForm({
               units={meta.units.length}
             />
             <div className="field-block">
-              <label className="field-label" htmlFor="sz-pd-minsch">Schedule minimum (piping spec)</label>
+              <label className="field-label" htmlFor="sz-pd-minsch">Minimum schedule (piping spec)</label>
               <select
                 id="sz-pd-minsch"
                 value={state.pdMinSch}
                 onChange={(e) => patch({ pdMinSch: e.target.value })}
               >
-                <option value="">(tanpa batas minimum)</option>
+                <option value="">(no minimum limit)</option>
                 {SCHEDULES_ORDER.map((s) => (
                   <option key={s} value={s}>
                     Sch {s}
@@ -1092,7 +1092,7 @@ export function SizingForm({
         ) : null}
       </FieldSection>
 
-      <FieldSection legend="Jarak Antar Support (Opsional)">
+      <FieldSection legend="Support Span Spacing (Optional)">
         <label className="checkbox-row" htmlFor="sz-sup-on">
           <input
             id="sz-sup-on"
@@ -1100,14 +1100,14 @@ export function SizingForm({
             checked={state.supOn}
             onChange={(e) => patch({ supOn: e.target.checked })}
           />
-          <span>Hitung jarak support pada ukuran yang terpilih</span>
+          <span>Calculate support span on selected pipe size</span>
         </label>
 
         {state.supOn ? (
           <>
             <div className="form-grid">
               <div className="field-block">
-                <label className="field-label" htmlFor="sz-sup-case">Kondisi tumpuan</label>
+                <label className="field-label" htmlFor="sz-sup-case">Support condition</label>
                 <select
                   id="sz-sup-case"
                   value={state.supCase}
@@ -1121,7 +1121,7 @@ export function SizingForm({
                 </select>
               </div>
               <QuantityField
-                label="Batas sag"
+                label="Sag limit"
                 value={state.supDefl}
                 onValueChange={(v) => patch({ supDefl: v })}
                 unit={state.supDeflUnit}
@@ -1129,17 +1129,17 @@ export function SizingForm({
                 units={meta.units.length}
               />
               <QuantityField
-                label="Tegangan izin"
-                hint="kosong = dari B31.3"
+                label="Allowable stress"
+                hint="blank = from B31.3"
                 value={state.supS}
                 onValueChange={(v) => patch({ supS: v })}
                 unit={state.supSUnit}
                 onUnitChange={(u) => patch({ supSUnit: u })}
                 units={meta.units.stress}
-                placeholder="kosong = dari B31.3"
+                placeholder="blank = from B31.3"
               />
               <div className="field-block">
-                <label className="field-label" htmlFor="sz-sup-ins">Berat insulasi (kg/m)</label>
+                <label className="field-label" htmlFor="sz-sup-ins">Insulation weight (kg/m)</label>
                 <input
                   id="sz-sup-ins"
                   type="number"
@@ -1156,7 +1156,7 @@ export function SizingForm({
                 checked={state.supHydro}
                 onChange={(e) => patch({ supHydro: e.target.checked })}
               />
-              <span>Hitung dengan isi air uji hidrostatik</span>
+              <span>Include hydrostatic test water weight</span>
             </label>
             {activeBeamCase ? (
               <div className="preview-strip">
@@ -1167,7 +1167,7 @@ export function SizingForm({
         ) : null}
       </FieldSection>
 
-      <FieldSection legend="Insulasi &amp; Rugi Panas (Opsional)">
+      <FieldSection legend="Insulation &amp; Heat Loss (Optional)">
         <label className="checkbox-row" htmlFor="sz-ins-on">
           <input
             id="sz-ins-on"
@@ -1175,14 +1175,14 @@ export function SizingForm({
             checked={state.insOn}
             onChange={(e) => patch({ insOn: e.target.checked })}
           />
-          <span>Hitung rugi panas dan suhu permukaan</span>
+          <span>Calculate heat loss and surface temperature</span>
         </label>
 
         {state.insOn ? (
           <>
             <div className="form-grid">
               <div className="field-block">
-                <label className="field-label" htmlFor="sz-ins-mat">Bahan insulasi</label>
+                <label className="field-label" htmlFor="sz-ins-mat">Insulation material</label>
                 <select
                   id="sz-ins-mat"
                   value={state.insMat}
@@ -1196,7 +1196,7 @@ export function SizingForm({
                 </select>
               </div>
               <QuantityField
-                label="Tebal"
+                label="Thickness"
                 value={state.insTh}
                 onValueChange={(v) => patch({ insTh: v })}
                 unit={state.insThUnit}
@@ -1205,7 +1205,7 @@ export function SizingForm({
               />
               <div className="field-block">
                 <label className="field-label" htmlFor="sz-ins-k">
-                  Konduktivitas k <span className="field-hint">(kosong = dari bahan)</span>
+                  Conductivity k <span className="field-hint">(blank = material default)</span>
                 </label>
                 <input
                   id="sz-ins-k"
@@ -1217,7 +1217,7 @@ export function SizingForm({
                 />
               </div>
               <QuantityField
-                label="Suhu ambien"
+                label="Ambient temperature"
                 value={state.insAmb}
                 onValueChange={(v) => patch({ insAmb: v })}
                 unit={state.insAmbUnit}
@@ -1225,7 +1225,7 @@ export function SizingForm({
                 units={meta.units.temperature}
               />
               <div className="field-block">
-                <label className="field-label" htmlFor="sz-ins-clad">Cladding (emisivitas)</label>
+                <label className="field-label" htmlFor="sz-ins-clad">Cladding (emissivity)</label>
                 <select
                   id="sz-ins-clad"
                   value={state.insClad}
@@ -1239,7 +1239,7 @@ export function SizingForm({
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="sz-ins-wind">Kecepatan angin (m/s)</label>
+                <label className="field-label" htmlFor="sz-ins-wind">Wind speed (m/s)</label>
                 <input
                   id="sz-ins-wind"
                   type="number"
@@ -1249,7 +1249,7 @@ export function SizingForm({
                 />
               </div>
               <QuantityField
-                label="Batas sentuh"
+                label="Touch temperature limit"
                 value={state.insTouch}
                 onValueChange={(v) => patch({ insTouch: v })}
                 unit={state.insTouchUnit}
@@ -1258,7 +1258,7 @@ export function SizingForm({
               />
               <div className="field-block">
                 <label className="field-label" htmlFor="sz-ins-h">
-                  h permukaan <span className="field-hint">(kosong = dari korelasi)</span>
+                  Surface h <span className="field-hint">(blank = correlation)</span>
                 </label>
                 <input
                   id="sz-ins-h"
@@ -1272,7 +1272,7 @@ export function SizingForm({
             </div>
             {activeInsMat ? (
               <div className="preview-strip">
-                {`k = ${activeInsMat.k} W/m.K, batas pakai ${activeInsMat.max_c} C. Status data: ${activeInsMat.status} (nilai representatif; untuk desain gunakan kurva k(T) datasheet pabrikan).`}
+                {`k = ${activeInsMat.k} W/m.K, max service ${activeInsMat.max_c} C. Data status: ${activeInsMat.status} (representative value; use vendor k(T) curve for final design).`}
               </div>
             ) : null}
           </>
@@ -1281,14 +1281,14 @@ export function SizingForm({
 
       <div className="actions-bar">
         <button type="submit" className="btn btn-primary" disabled={submitting}>
-          {submitting ? 'Menghitung...' : 'Hitung Ukuran Pipa'}
+          {submitting ? 'Calculating...' : 'Calculate Pipe Size'}
         </button>
         <button type="button" className="btn btn-surface" onClick={onReset} disabled={submitting}>
-          Reset Default
+          Reset Defaults
         </button>
         {hasResult ? (
           <button type="button" className="btn btn-surface" onClick={onPrint}>
-            Cetak Datasheet
+            Print Datasheet
           </button>
         ) : null}
       </div>

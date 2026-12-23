@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { EditorialCursor } from '../components/editorial/EditorialCursor';
+import { EditorialFooter } from '../components/editorial/EditorialFooter';
 import { EditorialHeader } from '../components/editorial/EditorialHeader';
 import { TOOLKIT_MODULES } from '../data/modules';
 
@@ -7,7 +8,7 @@ const GROUPS = [
   'Process Hydraulics',
   'Valves & Relief',
   'Mechanical & Hygienic',
-  'Batch & Acuan',
+  'Batch & Reference',
 ] as const;
 
 export function ModulesPage() {
@@ -20,17 +21,17 @@ export function ModulesPage() {
         <section className="ed-container" aria-labelledby="modul-page-title">
           <div className="ed-modules-head">
             <div>
-              <span className="ed-kicker">[ INDEKS LENGKAP / 01 - 09 ]</span>
+              <span className="ed-kicker">Complete Index · 01 to 09</span>
               <h1 id="modul-page-title" className="ed-h2">
-                Sembilan Modul Engineering
+                Nine Engineering Modules
               </h1>
               <p className="ed-modules-sub">
-                Seluruh modul terhubung langsung ke backend FastAPI + CoolProp dengan dukungan
-                satuan SI dan US Customary.
+                All modules connect directly to the FastAPI + CoolProp backend with full SI and US
+                Customary unit support.
               </p>
             </div>
             <Link to="/app/sizing" className="btn btn-primary">
-              Buka Pipe Sizing
+              Open Pipe Sizing
             </Link>
           </div>
 
@@ -43,7 +44,7 @@ export function ModulesPage() {
                     <h2 className="ed-group-title">
                       0{gIdx + 1} / {groupName}
                     </h2>
-                    <span className="ed-tag">{items.length} Modul</span>
+                    <span className="ed-tag">{items.length} Modules</span>
                   </div>
 
                   <div className="ed-modules-grid">
@@ -52,11 +53,12 @@ export function ModulesPage() {
                         key={mod.id}
                         to={mod.path}
                         data-cursor="view"
+                        data-transition="curtain"
                         className="ed-module-card"
                       >
                         <div className="ed-module-card-top">
                           <span className="ed-tag">
-                            [ {mod.code} / {mod.group.toUpperCase()} ]
+                            {mod.code} · {mod.group}
                           </span>
                           <span className="ed-module-arrow" aria-hidden="true">
                             ↗
@@ -81,24 +83,7 @@ export function ModulesPage() {
         </section>
       </main>
 
-      <footer className="ed-footer">
-        <div className="ed-container ed-footer-inner">
-          <div>
-            <Link to="/" className="ed-logo ed-logo-inverse">
-              MONOLITH ENG
-            </Link>
-            <p className="ed-footer-note">
-              Hasil perhitungan adalah alat bantu engineering, bukan pengganti verifikasi engineer
-              kompeten dan piping specification proyek.
-            </p>
-          </div>
-          <div className="ed-footer-links">
-            <Link to="/">Beranda</Link>
-            <Link to="/app/sizing">Pipe Sizing</Link>
-            <Link to="/app/reference">Referensi Standar</Link>
-          </div>
-        </div>
-      </footer>
+      <EditorialFooter />
     </div>
   );
 }

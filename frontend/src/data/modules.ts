@@ -3,7 +3,7 @@ export interface ModuleDefinition {
   code: string;
   title: string;
   path: string;
-  group: 'Process Hydraulics' | 'Valves & Relief' | 'Mechanical & Hygienic' | 'Batch & Acuan';
+  group: 'Process Hydraulics' | 'Valves & Relief' | 'Mechanical & Hygienic' | 'Batch & Reference';
   standards: string;
   summary: string;
   activeInPhase1: boolean;
@@ -13,34 +13,34 @@ export const TOOLKIT_MODULES: ModuleDefinition[] = [
   {
     id: 'sizing',
     code: '01',
-    title: 'Pipe Sizing Satu Line',
+    title: 'Single-Line Pipe Sizing',
     path: '/app/sizing',
     group: 'Process Hydraulics',
     standards: 'ASME B36.10M / B36.19M, Crane TP-410, API RP 14E',
     summary:
-      'Pemilihan ukuran pipa minimum atau check ukuran untuk liquid, gas, steam, dan two-phase beserta cek NPSHa, B31.3, support spacing, dan insulasi.',
+      'Minimum pipe size selection or line check for liquid, gas, steam, and two-phase flow with NPSHa, ASME B31.3, support spacing, and insulation checks.',
     activeInPhase1: true,
   },
   {
     id: 'line',
     code: '02',
-    title: 'Line Multi-Segmen',
+    title: 'Multi-Segment Line Hydraulics',
     path: '/app/line',
     group: 'Process Hydraulics',
     standards: 'Darcy-Weisbach, Crane TP-410, Isothermal Marching',
     summary:
-      'Hidraulik line seri dari titik A ke titik B dengan diameter, elevasi, dan fitting berbeda tiap segmen.',
+      'Series line hydraulics from point A to point B with distinct pipe diameters, elevations, and fittings per segment.',
     activeInPhase1: true,
   },
   {
     id: 'pump',
     code: '03',
-    title: 'Pompa & Kurva Sistem',
+    title: 'Pump & System Curve',
     path: '/app/pump',
     group: 'Process Hydraulics',
     standards: 'API STD 610, Hydraulic Institute NPSH',
     summary:
-      'Perhitungan TDH, kurva sistem vs kurva pompa, titik operasi, daya motor, serta margin NPSHa terhadap NPSHr.',
+      'Total dynamic head (TDH), system vs. pump head curve, operating duty point, shaft/motor power, and NPSHa vs. NPSHr margin.',
     activeInPhase1: true,
   },
   {
@@ -51,7 +51,7 @@ export const TOOLKIT_MODULES: ModuleDefinition[] = [
     group: 'Valves & Relief',
     standards: 'IEC 60534-2-1',
     summary:
-      'Sizing Kv/Cv multi-kasus untuk aliran liquid dan gas, termasuk deteksi choked flow, kavitasi, dan flashing.',
+      'Multi-case Kv/Cv sizing for liquid and gas service, including choked flow, cavitation, and flashing detection.',
     activeInPhase1: true,
   },
   {
@@ -62,7 +62,7 @@ export const TOOLKIT_MODULES: ModuleDefinition[] = [
     group: 'Valves & Relief',
     standards: 'API STD 520 Part I & II, API STD 521, API 526',
     summary:
-      'Sizing orifice PSV, skenario kebakaran, evaluasi rugi tekan inlet 3%, backpressure flare, dan dua-fasa HEM numerik.',
+      'PSV orifice sizing, fire-case relief, 3% inlet pressure drop check, flare backpressure, and numerical two-phase HEM sizing.',
     activeInPhase1: true,
   },
   {
@@ -73,7 +73,7 @@ export const TOOLKIT_MODULES: ModuleDefinition[] = [
     group: 'Mechanical & Hygienic',
     standards: 'ASME BPE',
     summary:
-      'Sizing tube higienis (OD + wall gauge), evaluasi dead-leg L/D, drainabilitas, dan laju alir sanitasi.',
+      'Hygienic tubing sizing (OD + wall gauge), dead-leg L/D verification, drainability slope, and CIP/SIP velocity check.',
     activeInPhase1: true,
   },
   {
@@ -84,7 +84,7 @@ export const TOOLKIT_MODULES: ModuleDefinition[] = [
     group: 'Mechanical & Hygienic',
     standards: 'ASME B31.3 para. 304.1.2, ASME B16.5',
     summary:
-      'Perhitungan ketebalan dinding pipa lurus dan bend, tekanan uji hidrostatik, MAWP per schedule, dan rating flange.',
+      'Straight pipe and bend wall thickness calculation, hydrostatic test pressure, schedule MAWP comparison, and flange P-T rating.',
     activeInPhase1: true,
   },
   {
@@ -92,21 +92,21 @@ export const TOOLKIT_MODULES: ModuleDefinition[] = [
     code: '08',
     title: 'Batch Line List',
     path: '/app/batch',
-    group: 'Batch & Acuan',
+    group: 'Batch & Reference',
     standards: 'CSV / XLSX Import & Export',
     summary:
-      'Sizing serentak banyak line dari file line list dengan template CSV serta ekspor laporan berwarna ke XLSX dan CSV.',
+      'Simultaneous multi-line sizing from line-list spreadsheets with downloadable CSV templates and styled XLSX/CSV engineering reports.',
     activeInPhase1: true,
   },
   {
     id: 'reference',
     code: '09',
-    title: 'Referensi & Batasan',
+    title: 'References & Limits',
     path: '/app/reference',
-    group: 'Batch & Acuan',
+    group: 'Batch & Reference',
     standards: 'ASME, API, IEC, CoolProp IAPWS-95',
     summary:
-      'Ringkasan persamaan, sumber data, asumsi metode perhitungan, dan batasan engineering yang berlaku.',
+      'Summary of governing equations, physical property correlations, design assumptions, and applicable engineering limits.',
     activeInPhase1: true,
   },
 ];

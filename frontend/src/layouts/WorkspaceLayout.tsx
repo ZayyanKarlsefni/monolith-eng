@@ -8,7 +8,7 @@ const GROUPS = [
   'Process Hydraulics',
   'Valves & Relief',
   'Mechanical & Hygienic',
-  'Batch & Acuan',
+  'Batch & Reference',
 ] as const;
 
 function WorkspaceInner() {
@@ -45,24 +45,24 @@ function WorkspaceInner() {
       <aside
         id="ws-sidebar"
         className={`ws-sidebar ${mobileOpen ? 'is-mobile-open' : ''}`}
-        aria-label="Navigasi modul engineering"
+        aria-label="Engineering module navigation"
       >
         <div className="ws-side-head">
-          <Link to="/" className="ed-ws-brand" title="Kembali ke Landing Page">
+          <Link to="/" className="ed-ws-brand" title="Back to Landing Page">
             {collapsed ? 'ME' : 'MONOLITH ENG'}
           </Link>
           <button
             type="button"
             className="ws-collapse-btn"
             aria-expanded={!collapsed}
-            aria-label={collapsed ? 'Perluas sidebar modul' : 'Ciutkan sidebar modul'}
+            aria-label={collapsed ? 'Expand module sidebar' : 'Collapse module sidebar'}
             onClick={() => setCollapsed((v) => !v)}
           >
             {collapsed ? '>>' : '<<'}
           </button>
         </div>
 
-        <nav className="ws-nav-groups" aria-label="Daftar modul">
+        <nav className="ws-nav-groups" aria-label="Module list">
           {GROUPS.map((groupName) => {
             const items = TOOLKIT_MODULES.filter((m) => m.group === groupName);
             return (
@@ -98,10 +98,10 @@ function WorkspaceInner() {
 
         <div className="ws-side-foot" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <Link to="/modul" className="btn btn-surface btn-sm" style={{ width: '100%' }}>
-            {collapsed ? 'Mod' : 'Indeks Modul'}
+            {collapsed ? 'Mod' : 'Module Index'}
           </Link>
           <Link to="/" className="btn btn-surface btn-sm" style={{ width: '100%' }}>
-            {collapsed ? 'Home' : 'Halaman Utama'}
+            {collapsed ? 'Home' : 'Main Page'}
           </Link>
         </div>
       </aside>
@@ -119,22 +119,22 @@ function WorkspaceInner() {
             aria-controls="ws-sidebar"
             onClick={() => setMobileOpen((v) => !v)}
           >
-            Menu Modul
+            Modules
           </button>
         </header>
 
         <main className="ws-main">
           {loading ? (
             <div className="lc-panel">
-              <p>Memuat katalog fluida, pipa ASME, dan standar service dari server FastAPI...</p>
+              <p>Loading fluid catalog, ASME pipe tables, and service limits from FastAPI...</p>
             </div>
           ) : error ? (
             <div className="lc-panel">
-              <NoticeBox variant="err" title="Gagal memuat metadata server">
+              <NoticeBox variant="err" title="Failed to load server metadata">
                 {error}
               </NoticeBox>
               <button type="button" className="btn btn-primary" onClick={reload}>
-                Coba Muat Ulang
+                Retry
               </button>
             </div>
           ) : (
@@ -143,8 +143,8 @@ function WorkspaceInner() {
         </main>
 
         <footer className="ws-footer no-print">
-          Hasil perhitungan alat ini adalah bantuan engineering, bukan pengganti verifikasi oleh
-          engineer yang kompeten dan piping specification proyek.
+          Calculation results are an engineering aid and do not substitute for verification by a
+          qualified engineer or project piping specifications.
         </footer>
       </div>
     </div>

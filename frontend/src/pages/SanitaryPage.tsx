@@ -130,7 +130,7 @@ export function SanitaryPage() {
       .catch((err: unknown) => {
         if (err instanceof DOMException && err.name === 'AbortError') return;
         setPreview(null);
-        setPreviewErr(err instanceof Error ? err.message : 'Lookup gagal');
+        setPreviewErr(err instanceof Error ? err.message : 'Lookup failed');
       });
     return () => controller.abort();
   }, [state.fluid, state.pVal, state.pUnit, state.tVal, state.tUnit]);
@@ -219,7 +219,7 @@ export function SanitaryPage() {
       setResult(res);
     } catch (err: unknown) {
       setResult(null);
-      setError(err instanceof Error ? err.message : 'Perhitungan sanitary tube gagal.');
+      setError(err instanceof Error ? err.message : 'Sanitary tube calculation failed.');
     } finally {
       setLoading(false);
     }
@@ -242,8 +242,8 @@ export function SanitaryPage() {
         <div>
           <h1>06. Sanitary Tube (ASME BPE)</h1>
           <p className="page-head-sub">
-            Sizing tube higienis (OD + wall gauge), evaluasi dead-leg L/d, kemiringan drainase,
-            dan sanitasi termal.
+            Hygienic tubing sizing (OD + wall gauge), dead-leg L/d verification, drainability
+            slope, and thermal sanitization checks.
           </p>
         </div>
       </div>
@@ -256,9 +256,9 @@ export function SanitaryPage() {
             handleSubmit();
           }}
         >
-          <h2 className="panel-title">Parameter Sanitary Tube</h2>
+          <h2 className="panel-title">Sanitary Tube Parameters</h2>
 
-          <FieldSection legend="Umum &amp; Tube">
+          <FieldSection legend="General &amp; Tube">
             <div className="form-grid">
               <div className="field-block">
                 <label className="field-label" htmlFor="sa-tag">Tag / Loop</label>
@@ -266,12 +266,12 @@ export function SanitaryPage() {
                   id="sa-tag"
                   type="text"
                   value={state.tag}
-                  placeholder="mis. WFI-LOOP-01"
+                  placeholder="e.g. WFI-LOOP-01"
                   onChange={(e) => patch({ tag: e.target.value })}
                 />
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="sa-units">Sistem Satuan</label>
+                <label className="field-label" htmlFor="sa-units">Unit System</label>
                 <select
                   id="sa-units"
                   value={state.unitSystem}
@@ -289,14 +289,14 @@ export function SanitaryPage() {
                   onChange={(e) => patch({ mode: e.target.value as SanitaryFormState['mode'] })}
                 >
                   <option value="auto">Auto-select tube</option>
-                  <option value="check">Check tube tertentu</option>
-                  <option value="custom">Tube kustom (OD &amp; wall)</option>
+                  <option value="check">Check specified tube</option>
+                  <option value="custom">Custom tube (OD &amp; wall)</option>
                 </select>
               </div>
 
               {state.mode !== 'custom' ? (
                 <div className="field-block">
-                  <label className="field-label" htmlFor="sa-series">Seri Tube</label>
+                  <label className="field-label" htmlFor="sa-series">Tube Series</label>
                   <select
                     id="sa-series"
                     value={effectiveSeries}
@@ -313,7 +313,7 @@ export function SanitaryPage() {
 
               {state.mode === 'check' ? (
                 <div className="field-block">
-                  <label className="field-label" htmlFor="sa-tube">Ukuran Tube</label>
+                  <label className="field-label" htmlFor="sa-tube">Tube Size</label>
                   <select
                     id="sa-tube"
                     value={state.tube}
@@ -329,7 +329,7 @@ export function SanitaryPage() {
               {state.mode === 'custom' ? (
                 <>
                   <QuantityField
-                    label="OD Kustom"
+                    label="Custom OD"
                     value={state.odVal}
                     onValueChange={(v) => patch({ odVal: v })}
                     unit={state.odUnit}
@@ -337,7 +337,7 @@ export function SanitaryPage() {
                     units={meta.units.length}
                   />
                   <QuantityField
-                    label="Ketebalan Wall"
+                    label="Wall Thickness"
                     value={state.wallVal}
                     onValueChange={(v) => patch({ wallVal: v })}
                     unit={state.wallUnit}
@@ -375,20 +375,20 @@ export function SanitaryPage() {
 
             {activeSeries && state.mode !== 'custom' ? (
               <div className="preview-strip">
-                {`${activeSeries.standard ? `${activeSeries.standard} - ` : ''}${activeSeries.count} ukuran, status ${activeSeries.status}.`}
+                {`${activeSeries.standard ? `${activeSeries.standard} - ` : ''}${activeSeries.count} sizes, status ${activeSeries.status}.`}
               </div>
             ) : null}
             {activeService ? (
               <div className="preview-strip">
-                {`Batas kecepatan ${activeService.v_min ?? '-'} .. ${activeService.v_max ?? '-'} m/s. ${activeService.basis}`}
+                {`Velocity limits ${activeService.v_min ?? '-'} .. ${activeService.v_max ?? '-'} m/s. ${activeService.basis}`}
               </div>
             ) : null}
           </FieldSection>
 
-          <FieldSection legend="Fluida &amp; Laju">
+          <FieldSection legend="Fluid &amp; Flow Rate">
             <div className="form-grid">
               <div className="field-block">
-                <label className="field-label" htmlFor="sa-fluid">Fluida</label>
+                <label className="field-label" htmlFor="sa-fluid">Fluid</label>
                 <select
                   id="sa-fluid"
                   value={state.fluid}
@@ -400,7 +400,7 @@ export function SanitaryPage() {
                 </select>
               </div>
               <QuantityField
-                label="Tekanan"
+                label="Pressure"
                 value={state.pVal}
                 onValueChange={(v) => patch({ pVal: v })}
                 unit={state.pUnit}
@@ -408,7 +408,7 @@ export function SanitaryPage() {
                 units={meta.units.pressure}
               />
               <QuantityField
-                label="Suhu"
+                label="Temperature"
                 value={state.tVal}
                 onValueChange={(v) => patch({ tVal: v })}
                 unit={state.tUnit}
@@ -416,18 +416,18 @@ export function SanitaryPage() {
                 units={meta.units.temperature}
               />
               <div className="field-block">
-                <label className="field-label" htmlFor="sa-basis">Basis Laju</label>
+                <label className="field-label" htmlFor="sa-basis">Flow Basis</label>
                 <select
                   id="sa-basis"
                   value={state.basis}
                   onChange={(e) => handleBasisChange(e.target.value as 'volumetric' | 'mass')}
                 >
-                  <option value="volumetric">Volumetrik</option>
-                  <option value="mass">Massa</option>
+                  <option value="volumetric">Volumetric</option>
+                  <option value="mass">Mass</option>
                 </select>
               </div>
               <QuantityField
-                label="Laju"
+                label="Flow"
                 value={state.flowVal}
                 onValueChange={(v) => patch({ flowVal: v })}
                 unit={state.flowUnit}
@@ -440,15 +440,15 @@ export function SanitaryPage() {
               <div className="preview-strip">[!] {previewErr}</div>
             ) : preview ? (
               <div className="preview-strip">
-                {`fasa ${preview.phase} | rho ${fmt(preview.density, 2)} kg/m3 | mu ${fmt(preview.viscosity_cP, 4)} cP`}
+                {`phase ${preview.phase} | rho ${fmt(preview.density, 2)} kg/m3 | mu ${fmt(preview.viscosity_cP, 4)} cP`}
               </div>
             ) : null}
           </FieldSection>
 
-          <FieldSection legend="Line, Drainabilitas, &amp; Fitting">
+          <FieldSection legend="Loop, Drainability, &amp; Fittings">
             <div className="form-grid" style={{ marginBottom: 12 }}>
               <QuantityField
-                label="Panjang Loop"
+                label="Loop Length"
                 value={state.lenVal}
                 onValueChange={(v) => patch({ lenVal: v })}
                 unit={state.lenUnit}
@@ -456,7 +456,7 @@ export function SanitaryPage() {
                 units={meta.units.length}
               />
               <QuantityField
-                label="Elevasi"
+                label="Elevation"
                 value={state.elevVal}
                 onValueChange={(v) => patch({ elevVal: v })}
                 unit={state.elevUnit}
@@ -464,7 +464,7 @@ export function SanitaryPage() {
                 units={meta.units.length}
               />
               <div className="field-block">
-                <label className="field-label" htmlFor="sa-slope">Kemiringan Drainase (mm/m)</label>
+                <label className="field-label" htmlFor="sa-slope">Drainability Slope (mm/m)</label>
                 <input
                   id="sa-slope"
                   type="number"
@@ -475,7 +475,7 @@ export function SanitaryPage() {
               </div>
             </div>
 
-            <h3 className="sub-heading">Fitting &amp; Valve</h3>
+            <h3 className="sub-heading">Fittings &amp; Valves</h3>
             <FittingListEditor
               meta={meta}
               rows={state.fittings}
@@ -483,12 +483,12 @@ export function SanitaryPage() {
             />
           </FieldSection>
 
-          <FieldSection legend="Evaluasi Dead-Leg (Cabang Buntu)">
+          <FieldSection legend="Dead-Leg Evaluation">
             {state.deadlegs.map((dl, idx) => (
               <div key={dl.id} className="dl-row">
                 <input
                   type="text"
-                  aria-label={`Nama dead-leg ${idx + 1}`}
+                  aria-label={`Dead-leg ${idx + 1} name`}
                   placeholder={`Dead-leg ${idx + 1}`}
                   value={dl.name}
                   onChange={(e) =>
@@ -502,7 +502,7 @@ export function SanitaryPage() {
                 <input
                   type="number"
                   step="any"
-                  aria-label={`Panjang dead-leg ${idx + 1} (mm)`}
+                  aria-label={`Dead-leg ${idx + 1} length (mm)`}
                   placeholder="mm"
                   value={dl.lengthMm}
                   onChange={(e) =>
@@ -514,7 +514,7 @@ export function SanitaryPage() {
                   }
                 />
                 <select
-                  aria-label={`Ukuran cabang dead-leg ${idx + 1}`}
+                  aria-label={`Dead-leg ${idx + 1} branch size`}
                   value={dl.branchTube}
                   onChange={(e) =>
                     patch({
@@ -532,7 +532,7 @@ export function SanitaryPage() {
                 <button
                   type="button"
                   className="btn btn-surface btn-sm"
-                  aria-label={`Hapus dead-leg ${idx + 1}`}
+                  aria-label={`Remove dead-leg ${idx + 1}`}
                   onClick={() =>
                     patch({ deadlegs: state.deadlegs.filter((x) => x.id !== dl.id) })
                   }
@@ -559,13 +559,13 @@ export function SanitaryPage() {
                 })
               }
             >
-              + Tambah dead-leg
+              + Add dead-leg
             </button>
           </FieldSection>
 
           <div className="actions-bar">
             <button type="submit" className="btn btn-primary" disabled={loading}>
-              {loading ? 'Menghitung...' : 'Hitung Sanitary Tube'}
+              {loading ? 'Calculating...' : 'Calculate Sanitary Tube'}
             </button>
             <button
               type="button"
@@ -577,29 +577,29 @@ export function SanitaryPage() {
                 setError(null);
               }}
             >
-              Reset Default
+              Reset Defaults
             </button>
             {result ? (
               <button type="button" className="btn btn-surface" onClick={() => window.print()}>
-                Cetak Datasheet
+                Print Datasheet
               </button>
             ) : null}
           </div>
         </form>
 
         <section className="lc-panel" aria-live="polite">
-          <h2 className="panel-title">Hasil Perhitungan</h2>
+          <h2 className="panel-title">Calculation Results</h2>
           {loading ? (
             <div className="empty-state">
-              <h3>Menghitung sanitary tube...</h3>
-              <p>Mengevaluasi kecepatan higienis, dead-leg L/d, dan hold-up volume.</p>
+              <h3>Calculating sanitary tube...</h3>
+              <p>Evaluating hygienic velocity, dead-leg L/d, and hold-up volume.</p>
             </div>
           ) : error ? (
-            <NoticeBox variant="err" title="Perhitungan gagal">{error}</NoticeBox>
+            <NoticeBox variant="err" title="Calculation failed">{error}</NoticeBox>
           ) : !result ? (
             <div className="empty-state">
-              <h3>Belum ada hasil sanitary</h3>
-              <p>Isi parameter loop dan dead-leg, lalu tekan <strong>Hitung Sanitary Tube</strong>.</p>
+              <h3>No sanitary results yet</h3>
+              <p>Enter loop and dead-leg parameters, then click <strong>Calculate Sanitary Tube</strong>.</p>
             </div>
           ) : (
             <>
@@ -617,7 +617,7 @@ export function SanitaryPage() {
 
               <div className="kpi-grid">
                 <div className="kpi-card">
-                  <div className="kpi-label">Kecepatan</div>
+                  <div className="kpi-label">Velocity</div>
                   <div className="kpi-value">{fmt(disp.velocity, 2)} <span className="kpi-unit">{u.velocity}</span></div>
                 </div>
                 <div className="kpi-card">
@@ -629,20 +629,20 @@ export function SanitaryPage() {
                   <div className="kpi-value">{fmt(s.wall_shear_pa, 2)} <span className="kpi-unit">Pa</span></div>
                 </div>
                 <div className="kpi-card">
-                  <div className="kpi-label">dP total</div>
+                  <div className="kpi-label">Total dP</div>
                   <div className="kpi-value">{fmt(disp.dp_total, 4)} <span className="kpi-unit">{u.dp}</span></div>
                 </div>
                 <div className="kpi-card">
-                  <div className="kpi-label">Gradien</div>
+                  <div className="kpi-label">Gradient</div>
                   <div className="kpi-value">{fmt(disp.dp_per_100m, 4)} <span className="kpi-unit">{u.dp_per_length}</span></div>
                 </div>
               </div>
 
-              <h3 className="result-section-title">Kriteria Hidraulik</h3>
+              <h3 className="result-section-title">Hydraulic Criteria</h3>
               <div className="lc-table-wrap">
                 <table className="lc-table">
                   <thead>
-                    <tr><th>Check</th><th>Status</th><th>Catatan</th></tr>
+                    <tr><th>Check</th><th>Status</th><th>Notes</th></tr>
                   </thead>
                   <tbody>
                     {(s.checks ?? []).map((c: any, idx: number) => (
@@ -660,12 +660,12 @@ export function SanitaryPage() {
                       </tr>
                     ) : null}
                     <tr>
-                      <td>Sanitasi termal</td>
+                      <td>Thermal sanitization</td>
                       <td><VerdictBadge status={result.thermal.status} /></td>
                       <td>{result.thermal.message}</td>
                     </tr>
                     <tr>
-                      <td>Rezim kekasaran</td>
+                      <td>Roughness regime</td>
                       <td>
                         <VerdictBadge
                           status={s.roughness_regime === 'smooth' ? 'PASS' : 'WARN'}
@@ -680,16 +680,16 @@ export function SanitaryPage() {
 
               {result.deadlegs?.length ? (
                 <>
-                  <h3 className="result-section-title">Dead-Leg</h3>
+                  <h3 className="result-section-title">Dead-Legs</h3>
                   <div className="lc-table-wrap">
                     <table className="lc-table">
                       <thead>
                         <tr>
-                          <th>Nama</th>
-                          <th>Cabang</th>
+                          <th>Name</th>
+                          <th>Branch</th>
                           <th className="num">L/d</th>
-                          <th className="num">Penetrasi</th>
-                          <th className="num">Zona diam</th>
+                          <th className="num">Penetration</th>
+                          <th className="num">Stagnant zone</th>
                           <th>Status</th>
                         </tr>
                       </thead>
@@ -715,11 +715,11 @@ export function SanitaryPage() {
                   <h3 className="result-section-title">Hold-Up Volume</h3>
                   <div className="kpi-grid">
                     <div className="kpi-card">
-                      <div className="kpi-label">Isi line</div>
+                      <div className="kpi-label">Line volume</div>
                       <div className="kpi-value">{fmt(result.holdup.line_volume_l, 2)} <span className="kpi-unit">L</span></div>
                     </div>
                     <div className="kpi-card">
-                      <div className="kpi-label">Isi dead-leg</div>
+                      <div className="kpi-label">Dead-leg volume</div>
                       <div className="kpi-value">{fmt(result.holdup.deadleg_volume_l, 3)} <span className="kpi-unit">L</span></div>
                     </div>
                     <div className="kpi-card">
@@ -727,7 +727,7 @@ export function SanitaryPage() {
                       <div className="kpi-value">{fmt(result.holdup.total_volume_l, 2)} <span className="kpi-unit">L</span></div>
                     </div>
                     <div className="kpi-card">
-                      <div className="kpi-label">Volume diam</div>
+                      <div className="kpi-label">Stagnant volume</div>
                       <div className="kpi-value">{fmt(result.holdup.stagnant_volume_l, 3)} <span className="kpi-unit">L</span></div>
                     </div>
                   </div>
@@ -739,7 +739,7 @@ export function SanitaryPage() {
 
               {result.comparison?.length ? (
                 <>
-                  <h3 className="result-section-title">Tabel Banding Ukuran</h3>
+                  <h3 className="result-section-title">Size Comparison Table</h3>
                   <div className="lc-table-wrap">
                     <table className="lc-table">
                       <thead>

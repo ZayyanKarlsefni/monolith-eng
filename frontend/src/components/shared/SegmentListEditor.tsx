@@ -59,7 +59,7 @@ export function SegmentListEditor({
   meta,
   rows,
   onChange,
-  addLabel = '+ Tambah segmen',
+  addLabel = '+ Add segment',
 }: SegmentListEditorProps) {
   const updateSeg = (id: string, patch: Partial<SegmentRowState>) => {
     onChange(rows.map((s) => (s.id === id ? { ...s, ...patch } : s)));
@@ -90,14 +90,14 @@ export function SegmentListEditor({
     <div>
       {rows.length > 0 ? (
         <div className="seg-legend" aria-hidden="true">
-          <span>Nama</span>
+          <span>Name</span>
           <span>NPS</span>
           <span>Sch</span>
-          <span>Panjang</span>
-          <span>Elevasi</span>
+          <span>Length</span>
+          <span>Elevation</span>
           <span>dP eq</span>
-          <span>Kekasaran</span>
-          <span>Hapus</span>
+          <span>Roughness</span>
+          <span>Remove</span>
         </div>
       ) : null}
 
@@ -106,13 +106,13 @@ export function SegmentListEditor({
           <div className="seg-head">
             <input
               type="text"
-              aria-label={`Nama segmen ${idx + 1}`}
-              placeholder={`Segmen ${idx + 1}`}
+              aria-label={`Segment ${idx + 1} name`}
+              placeholder={`Segment ${idx + 1}`}
               value={seg.name}
               onChange={(e) => updateSeg(seg.id, { name: e.target.value })}
             />
             <select
-              aria-label={`NPS segmen ${idx + 1}`}
+              aria-label={`Segment ${idx + 1} NPS`}
               value={seg.nps}
               onChange={(e) => updateSeg(seg.id, { nps: e.target.value })}
             >
@@ -124,7 +124,7 @@ export function SegmentListEditor({
               ))}
             </select>
             <select
-              aria-label={`Schedule segmen ${idx + 1}`}
+              aria-label={`Segment ${idx + 1} schedule`}
               value={seg.schedule}
               onChange={(e) => updateSeg(seg.id, { schedule: e.target.value })}
             >
@@ -138,15 +138,15 @@ export function SegmentListEditor({
             <input
               type="number"
               step="any"
-              aria-label={`Panjang segmen ${idx + 1}`}
-              placeholder="panjang"
+              aria-label={`Segment ${idx + 1} length`}
+              placeholder="length"
               value={seg.length}
               onChange={(e) => updateSeg(seg.id, { length: e.target.value })}
             />
             <input
               type="number"
               step="any"
-              aria-label={`Elevasi segmen ${idx + 1}`}
+              aria-label={`Segment ${idx + 1} elevation`}
               placeholder="dz"
               value={seg.elevation}
               onChange={(e) => updateSeg(seg.id, { elevation: e.target.value })}
@@ -154,13 +154,13 @@ export function SegmentListEditor({
             <input
               type="number"
               step="any"
-              aria-label={`dP peralatan segmen ${idx + 1}`}
+              aria-label={`Segment ${idx + 1} equipment dP`}
               placeholder="dP eq"
               value={seg.equipmentDp}
               onChange={(e) => updateSeg(seg.id, { equipmentDp: e.target.value })}
             />
             <select
-              aria-label={`Kekasaran segmen ${idx + 1}`}
+              aria-label={`Segment ${idx + 1} roughness`}
               value={seg.roughnessMaterial}
               onChange={(e) => updateSeg(seg.id, { roughnessMaterial: e.target.value })}
             >
@@ -174,7 +174,7 @@ export function SegmentListEditor({
             <button
               type="button"
               className="btn btn-surface btn-sm"
-              aria-label={`Hapus segmen ${idx + 1}`}
+              aria-label={`Remove segment ${idx + 1}`}
               onClick={() => removeSeg(seg.id)}
             >
               x
@@ -183,14 +183,14 @@ export function SegmentListEditor({
 
           <details className="details-box" style={{ marginTop: 8 }}>
             <summary>
-              Fitting &amp; valve segmen ini ({seg.fittings.length} baris)
+              Segment fittings &amp; valves ({seg.fittings.length} rows)
             </summary>
             <div style={{ marginTop: 6 }}>
               <FittingListEditor
                 meta={meta}
                 rows={seg.fittings}
                 onChange={(next) => updateSeg(seg.id, { fittings: next })}
-                addLabel="+ Tambah fitting segmen"
+                addLabel="+ Add segment fitting"
               />
             </div>
           </details>

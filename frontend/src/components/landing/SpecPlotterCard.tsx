@@ -54,7 +54,7 @@ export function SpecPlotterCard() {
       })
       .catch((err: unknown) => {
         if (err instanceof DOMException && err.name === 'AbortError') return;
-        setError(err instanceof Error ? err.message : 'Backend tidak terjangkau');
+        setError(err instanceof Error ? err.message : 'Backend unreachable');
         setLoading(false);
       });
 
@@ -67,19 +67,19 @@ export function SpecPlotterCard() {
   };
 
   return (
-    <aside className="ed-coolprop-card" aria-label="Pembacaan properti fluida CoolProp">
+    <aside className="ed-coolprop-card" aria-label="CoolProp fluid property readout">
       <div className="ed-coolprop-head">
         <span className="ed-coolprop-kicker">
           <span className={`ed-coolprop-dot ${error ? 'is-err' : ''}`} aria-hidden="true" />
-          [ 01 / {preset.eosLabel.toUpperCase()} ]
+          01 · {preset.eosLabel}
         </span>
         <span className="ed-coolprop-status">
-          {loading ? 'MENGHITUNG...' : error ? 'API OFFLINE' : 'FASTAPI'}
+          {loading ? 'Calculating...' : error ? 'API Offline' : 'FastAPI'}
         </span>
       </div>
 
       <div className="ed-coolprop-controls">
-        <div className="ed-coolprop-presets" role="group" aria-label="Pilih fluida contoh">
+        <div className="ed-coolprop-presets" role="group" aria-label="Select preset fluid">
           {PRESETS.map((item, idx) => (
             <button
               key={item.id}
@@ -93,11 +93,11 @@ export function SpecPlotterCard() {
           ))}
         </div>
 
-        <div className="ed-coolprop-temp" aria-label="Atur temperatur">
+        <div className="ed-coolprop-temp" aria-label="Adjust temperature">
           <button
             type="button"
             className="ed-coolprop-step"
-            aria-label="Turunkan suhu 10 derajat Celsius"
+            aria-label="Decrease temperature by 10 degrees Celsius"
             onClick={() => setTempOffset((v) => v - 10)}
           >
             -10°
@@ -108,7 +108,7 @@ export function SpecPlotterCard() {
           <button
             type="button"
             className="ed-coolprop-step"
-            aria-label="Naikkan suhu 10 derajat Celsius"
+            aria-label="Increase temperature by 10 degrees Celsius"
             onClick={() => setTempOffset((v) => v + 10)}
           >
             +10°
@@ -121,28 +121,28 @@ export function SpecPlotterCard() {
       ) : (
         <div className={`ed-coolprop-metrics ${loading ? 'is-loading' : ''}`}>
           <div className="ed-coolprop-cell">
-            <span className="ed-coolprop-label">Densitas</span>
+            <span className="ed-coolprop-label">Density</span>
             <span className="ed-coolprop-val">
               {data ? `${data.density.toFixed(2)} kg/m³` : '...'}
             </span>
           </div>
           <div className="ed-coolprop-cell">
-            <span className="ed-coolprop-label">Viskositas</span>
+            <span className="ed-coolprop-label">Viscosity</span>
             <span className="ed-coolprop-val">
               {data ? `${data.viscosity_cP.toFixed(4)} cP` : '...'}
             </span>
           </div>
           <div className="ed-coolprop-cell">
-            <span className="ed-coolprop-label">Fasa</span>
+            <span className="ed-coolprop-label">Phase</span>
             <span className="ed-coolprop-val">{data ? formatPhase(data.phase) : '...'}</span>
           </div>
         </div>
       )}
 
       <div className="ed-coolprop-foot">
-        <span>33 Fluida CoolProp · SI &amp; US</span>
+        <span>33 CoolProp Fluids · SI &amp; US</span>
         <Link to="/app/sizing" className="ed-coolprop-link">
-          Buka Sizing →
+          Open Sizing →
         </Link>
       </div>
     </aside>

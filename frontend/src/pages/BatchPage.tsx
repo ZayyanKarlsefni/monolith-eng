@@ -69,7 +69,7 @@ export function BatchPage() {
 
   const handleRun = async () => {
     if (!selectedFile) {
-      setError('Pilih file line list (CSV atau XLSX) terlebih dahulu.');
+      setError('Please select a line list file (CSV or XLSX) first.');
       return;
     }
     setLoading(true);
@@ -102,7 +102,7 @@ export function BatchPage() {
       setResult(res);
     } catch (err: unknown) {
       setResult(null);
-      setError(err instanceof Error ? err.message : 'Proses batch gagal.');
+      setError(err instanceof Error ? err.message : 'Batch processing failed.');
     } finally {
       setLoading(false);
     }
@@ -122,7 +122,7 @@ export function BatchPage() {
       a.remove();
       URL.revokeObjectURL(url);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Ekspor gagal.');
+      setError(err instanceof Error ? err.message : 'Export failed.');
     } finally {
       setExporting(false);
     }
@@ -151,37 +151,38 @@ export function BatchPage() {
   return (
     <div>
       <PrintHeader
-        moduleTitle="08. Batch Sizing dari Line List"
+        moduleTitle="08. Batch Line List Sizing"
         unitSystem={state.unitSystem}
         standardRef="CSV / XLSX Batch Line List"
       />
 
       <div className="page-head no-print">
         <div>
-          <h1>08. Batch Sizing dari Line List</h1>
+          <h1>08. Batch Line List Sizing</h1>
           <p className="page-head-sub">
-            Unggah file CSV/XLSX line list untuk sizing serentak dan ekspor hasil berwarna ke Excel.
+            Upload a CSV/XLSX line list file for simultaneous multi-line sizing and export
+            color-coded results to Excel.
           </p>
         </div>
       </div>
 
       <section className="lc-panel">
-        <h2 className="panel-title">Unggah &amp; Default Line List</h2>
+        <h2 className="panel-title">Upload &amp; Line List Defaults</h2>
         <ol style={{ marginTop: 0, paddingLeft: 20, fontSize: 'var(--text-ui)' }}>
-          <li>Unduh template CSV, isi satu baris per line. Kolom kosong memakai default di bawah.</li>
-          <li>Unggah kembali file CSV atau XLSX.</li>
-          <li>Tinjau hasil, lalu ekspor ke XLSX atau CSV.</li>
+          <li>Download the CSV template and enter one row per line. Blank cells use the defaults below.</li>
+          <li>Upload the completed CSV or XLSX file.</li>
+          <li>Review the sizing results, then export to XLSX or CSV.</li>
         </ol>
         <p>
           <a href="/api/batch/template.csv" className="btn btn-surface btn-sm">
-            Unduh Template CSV
+            Download CSV Template
           </a>
         </p>
 
-        <FieldSection legend="File &amp; Default Sizing">
+        <FieldSection legend="File &amp; Sizing Defaults">
           <div className="form-grid">
             <div className="field-block">
-              <label className="field-label" htmlFor="bt-file">File Line List (.csv, .xlsx)</label>
+              <label className="field-label" htmlFor="bt-file">Line List File (.csv, .xlsx)</label>
               <input
                 id="bt-file"
                 type="file"
@@ -190,7 +191,7 @@ export function BatchPage() {
               />
             </div>
             <div className="field-block">
-              <label className="field-label" htmlFor="bt-units">Default Sistem Satuan</label>
+              <label className="field-label" htmlFor="bt-units">Default Unit System</label>
               <select
                 id="bt-units"
                 value={state.unitSystem}
@@ -225,7 +226,7 @@ export function BatchPage() {
               </select>
             </div>
             <div className="field-block">
-              <label className="field-label" htmlFor="bt-npsmax">Default NPS Maksimum</label>
+              <label className="field-label" htmlFor="bt-npsmax">Default Maximum NPS</label>
               <select
                 id="bt-npsmax"
                 value={state.npsMax}
@@ -239,7 +240,7 @@ export function BatchPage() {
           </div>
         </FieldSection>
 
-        <FieldSection legend="Default Pressure Design ASME B31.3">
+        <FieldSection legend="ASME B31.3 Pressure Design Defaults">
           <label className="checkbox-row" htmlFor="bt-pdon">
             <input
               id="bt-pdon"
@@ -247,7 +248,7 @@ export function BatchPage() {
               checked={state.pdOn}
               onChange={(e) => patch({ pdOn: e.target.checked })}
             />
-            <span>Periksa B31.3 untuk semua line (baris yang mengisi design_pressure selalu dicek)</span>
+            <span>Check B31.3 for all lines (rows specifying design_pressure are always checked)</span>
           </label>
           {state.pdOn ? (
             <div className="form-grid">
@@ -264,7 +265,7 @@ export function BatchPage() {
                 </select>
               </div>
               <QuantityField
-                label="Tekanan Desain"
+                label="Design Pressure"
                 value={state.pdP}
                 onValueChange={(v) => patch({ pdP: v })}
                 unit={state.pdPUnit}
@@ -272,7 +273,7 @@ export function BatchPage() {
                 units={meta.units.pressure}
               />
               <QuantityField
-                label="Suhu Desain"
+                label="Design Temperature"
                 value={state.pdT}
                 onValueChange={(v) => patch({ pdT: v })}
                 unit={state.pdTUnit}
@@ -293,7 +294,7 @@ export function BatchPage() {
 
         <div className="actions-bar no-print">
           <button type="button" className="btn btn-primary" disabled={loading} onClick={handleRun}>
-            {loading ? 'Memproses...' : 'Jalankan Batch'}
+            {loading ? 'Processing...' : 'Run Batch'}
           </button>
           <button
             type="button"
@@ -301,7 +302,7 @@ export function BatchPage() {
             disabled={!result?.results || exporting}
             onClick={() => handleExport('xlsx')}
           >
-            Ekspor XLSX
+            Export XLSX
           </button>
           <button
             type="button"
@@ -309,7 +310,7 @@ export function BatchPage() {
             disabled={!result?.results || exporting}
             onClick={() => handleExport('csv')}
           >
-            Ekspor CSV
+            Export CSV
           </button>
           <button
             type="button"
@@ -322,16 +323,16 @@ export function BatchPage() {
               setError(null);
             }}
           >
-            Reset Default
+            Reset Defaults
           </button>
         </div>
 
-        {error ? <NoticeBox variant="err" title="Proses gagal">{error}</NoticeBox> : null}
+        {error ? <NoticeBox variant="err" title="Batch failed">{error}</NoticeBox> : null}
 
         {result ? (
           <div style={{ marginTop: 18 }}>
             <NoticeBox variant="info">
-              {result.summary.total} line diproses:{' '}
+              {result.summary.total} lines processed:{' '}
               <VerdictBadge status="PASS" label={`PASS ${result.summary.pass}`} />{' '}
               <VerdictBadge status="WARN" label={`WARN ${result.summary.warn}`} />{' '}
               <VerdictBadge status="FAIL" label={`FAIL ${result.summary.fail}`} />{' '}
@@ -340,7 +341,7 @@ export function BatchPage() {
 
             {pdRows.length > 0 ? (
               <NoticeBox variant={pdFailCount > 0 ? 'warn' : 'info'}>
-                Pressure design B31.3 diperiksa untuk {pdRows.length} line ({pdFailCount} FAIL).
+                B31.3 pressure design checked for {pdRows.length} lines ({pdFailCount} FAIL).
               </NoticeBox>
             ) : null}
 

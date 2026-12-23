@@ -55,7 +55,7 @@ const DEFAULT_LINE_STATE: LineFormState = {
   segments: [
     {
       id: 'lseg-1',
-      name: 'Pompa ke rack',
+      name: 'Pump to rack',
       nps: '6',
       schedule: '40',
       length: '45',
@@ -70,7 +70,7 @@ const DEFAULT_LINE_STATE: LineFormState = {
     },
     {
       id: 'lseg-2',
-      name: 'Sepanjang rack',
+      name: 'Along rack',
       nps: '6',
       schedule: '40',
       length: '180',
@@ -81,7 +81,7 @@ const DEFAULT_LINE_STATE: LineFormState = {
     },
     {
       id: 'lseg-3',
-      name: 'Turun ke vessel',
+      name: 'Drop to vessel',
       nps: '4',
       schedule: '40',
       length: '30',
@@ -124,7 +124,7 @@ function PressureProfileChart({ data }: { data: any }) {
 
   return (
     <div className="chart-box">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Grafik profil tekanan sepanjang line">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Line pressure profile chart">
         {[0, 1, 2, 3, 4].map((i) => {
           const val = y0 + ((y1 - y0) * i) / 4;
           const y = sy(val);
@@ -159,7 +159,7 @@ function PressureProfileChart({ data }: { data: any }) {
           {data.display.units.pressure}
         </text>
         <text x={W - M.r} y={H - 4} textAnchor="end" fontSize="10" fill="#586163">
-          panjang kumulatif ({data.display.units.length})
+          cumulative length ({data.display.units.length})
         </text>
       </svg>
     </div>
@@ -239,7 +239,7 @@ export function LinePage() {
       setResult(res);
     } catch (err: unknown) {
       setResult(null);
-      setError(err instanceof Error ? err.message : 'Perhitungan line gagal.');
+      setError(err instanceof Error ? err.message : 'Line calculation failed.');
     } finally {
       setLoading(false);
     }
@@ -260,7 +260,7 @@ export function LinePage() {
   return (
     <div>
       <PrintHeader
-        moduleTitle="02. Line Multi-Segmen"
+        moduleTitle="02. Multi-Segment Line Hydraulics"
         tag={result?.tag ?? state.tag}
         unitSystem={state.unitSystem}
         standardRef="Darcy-Weisbach, Crane TP-410, Isothermal Marching"
@@ -268,10 +268,10 @@ export function LinePage() {
 
       <div className="page-head no-print">
         <div>
-          <h1>02. Line Multi-Segmen</h1>
+          <h1>02. Multi-Segment Line Hydraulics</h1>
           <p className="page-head-sub">
-            Marching tekanan segmen demi segmen dari titik A ke B (untuk gas, densitas diperbarui
-            secara isotermal sepanjang line).
+            Segment-by-segment pressure marching from point A to B (for gases, fluid density is
+            updated isothermally along the line).
           </p>
         </div>
       </div>
@@ -284,22 +284,22 @@ export function LinePage() {
             handleSubmit();
           }}
         >
-          <h2 className="panel-title">Parameter Line</h2>
+          <h2 className="panel-title">Line Parameters</h2>
 
-          <FieldSection legend="Umum">
+          <FieldSection legend="General">
             <div className="form-grid">
               <div className="field-block">
-                <label className="field-label" htmlFor="ln-tag">Tag / Nomor Line</label>
+                <label className="field-label" htmlFor="ln-tag">Tag / Line Number</label>
                 <input
                   id="ln-tag"
                   type="text"
                   value={state.tag}
-                  placeholder="mis. LINE-A-B"
+                  placeholder="e.g. LINE-A-B"
                   onChange={(e) => patch({ tag: e.target.value })}
                 />
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="ln-units">Sistem Satuan</label>
+                <label className="field-label" htmlFor="ln-units">Unit System</label>
                 <select
                   id="ln-units"
                   value={state.unitSystem}
@@ -310,19 +310,19 @@ export function LinePage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="ln-phase">Fasa</label>
+                <label className="field-label" htmlFor="ln-phase">Phase</label>
                 <select
                   id="ln-phase"
                   value={state.phase}
                   onChange={(e) => patch({ phase: e.target.value as FluidPhase })}
                 >
                   <option value="liquid">Liquid</option>
-                  <option value="gas">Gas / vapour</option>
+                  <option value="gas">Gas / vapor</option>
                   <option value="steam">Steam</option>
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="ln-service">Service (Kriteria)</label>
+                <label className="field-label" htmlFor="ln-service">Service (Criteria)</label>
                 <select
                   id="ln-service"
                   value={state.service}
@@ -338,10 +338,10 @@ export function LinePage() {
             </div>
           </FieldSection>
 
-          <FieldSection legend="Fluida &amp; Laju">
+          <FieldSection legend="Fluid &amp; Flow Rate">
             <div className="form-grid">
               <div className="field-block">
-                <label className="field-label" htmlFor="ln-fluid">Fluida</label>
+                <label className="field-label" htmlFor="ln-fluid">Fluid</label>
                 <select
                   id="ln-fluid"
                   value={state.fluid}
@@ -353,7 +353,7 @@ export function LinePage() {
                 </select>
               </div>
               <QuantityField
-                label="Tekanan Titik Masuk"
+                label="Inlet Pressure"
                 value={state.pVal}
                 onValueChange={(v) => patch({ pVal: v })}
                 unit={state.pUnit}
@@ -361,7 +361,7 @@ export function LinePage() {
                 units={meta.units.pressure}
               />
               <QuantityField
-                label="Suhu"
+                label="Temperature"
                 value={state.tVal}
                 onValueChange={(v) => patch({ tVal: v })}
                 unit={state.tUnit}
@@ -369,18 +369,18 @@ export function LinePage() {
                 units={meta.units.temperature}
               />
               <div className="field-block">
-                <label className="field-label" htmlFor="ln-basis">Basis Laju</label>
+                <label className="field-label" htmlFor="ln-basis">Flow Basis</label>
                 <select
                   id="ln-basis"
                   value={state.basis}
                   onChange={(e) => handleBasisChange(e.target.value as 'volumetric' | 'mass')}
                 >
-                  <option value="volumetric">Volumetrik</option>
-                  <option value="mass">Massa</option>
+                  <option value="volumetric">Volumetric</option>
+                  <option value="mass">Mass</option>
                 </select>
               </div>
               <QuantityField
-                label="Laju"
+                label="Flow"
                 value={state.flowVal}
                 onValueChange={(v) => patch({ flowVal: v })}
                 unit={state.flowUnit}
@@ -390,10 +390,10 @@ export function LinePage() {
             </div>
           </FieldSection>
 
-          <FieldSection legend="Default Ukuran &amp; Satuan Segmen">
+          <FieldSection legend="Segment Defaults &amp; Units">
             <div className="form-grid">
               <div className="field-block">
-                <label className="field-label" htmlFor="ln-sched">Schedule Default</label>
+                <label className="field-label" htmlFor="ln-sched">Default Schedule</label>
                 <select
                   id="ln-sched"
                   value={state.sched}
@@ -405,7 +405,7 @@ export function LinePage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="ln-npsmax">NPS Maksimum</label>
+                <label className="field-label" htmlFor="ln-npsmax">Maximum NPS</label>
                 <select
                   id="ln-npsmax"
                   value={state.npsMax}
@@ -417,7 +417,7 @@ export function LinePage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="ln-lenunit">Satuan Panjang &amp; Elevasi</label>
+                <label className="field-label" htmlFor="ln-lenunit">Length &amp; Elevation Unit</label>
                 <select
                   id="ln-lenunit"
                   value={state.lenUnit}
@@ -429,7 +429,7 @@ export function LinePage() {
                 </select>
               </div>
               <div className="field-block">
-                <label className="field-label" htmlFor="ln-dpunit">Satuan dP Peralatan</label>
+                <label className="field-label" htmlFor="ln-dpunit">Equipment dP Unit</label>
                 <select
                   id="ln-dpunit"
                   value={state.dpUnit}
@@ -443,7 +443,7 @@ export function LinePage() {
             </div>
           </FieldSection>
 
-          <FieldSection legend="Daftar Segmen (Berurutan)">
+          <FieldSection legend="Segment List (In Order)">
             <SegmentListEditor
               meta={meta}
               rows={state.segments}
@@ -453,7 +453,7 @@ export function LinePage() {
 
           <div className="actions-bar">
             <button type="submit" className="btn btn-primary" disabled={loading}>
-              {loading ? 'Menghitung...' : 'Hitung Line'}
+              {loading ? 'Calculating...' : 'Calculate Line'}
             </button>
             <button
               type="button"
@@ -465,29 +465,29 @@ export function LinePage() {
                 setError(null);
               }}
             >
-              Reset Default
+              Reset Defaults
             </button>
             {result ? (
               <button type="button" className="btn btn-surface" onClick={() => window.print()}>
-                Cetak Datasheet
+                Print Datasheet
               </button>
             ) : null}
           </div>
         </form>
 
         <section className="lc-panel" aria-live="polite">
-          <h2 className="panel-title">Hasil Perhitungan</h2>
+          <h2 className="panel-title">Calculation Results</h2>
           {loading ? (
             <div className="empty-state">
-              <h3>Menghitung profil line...</h3>
-              <p>Memproses segmen berurutan dengan CoolProp di backend FastAPI.</p>
+              <h3>Calculating line profile...</h3>
+              <p>Evaluating sequential segments with CoolProp in the FastAPI backend.</p>
             </div>
           ) : error ? (
-            <NoticeBox variant="err" title="Perhitungan gagal">{error}</NoticeBox>
+            <NoticeBox variant="err" title="Calculation failed">{error}</NoticeBox>
           ) : !result ? (
             <div className="empty-state">
-              <h3>Belum ada hasil line</h3>
-              <p>Susun segmen pipa dari titik masuk ke keluar, lalu tekan <strong>Hitung Line</strong>.</p>
+              <h3>No line results yet</h3>
+              <p>Configure pipe segments from inlet to outlet, then click <strong>Calculate Line</strong>.</p>
             </div>
           ) : (
             <>
@@ -497,8 +497,8 @@ export function LinePage() {
                     {fmt(disp.dp_total, 4)} <span className="kpi-unit">{u.dp}</span>
                   </div>
                   <div className="headline-meta">
-                    {result.segments.length} segmen | {fmt(disp.total_length, 1)} {u.length} lurus +{' '}
-                    {fmt(disp.total_equivalent_length, 1)} {u.length} equivalent | elevasi{' '}
+                    {result.segments.length} segments | {fmt(disp.total_length, 1)} {u.length} straight +{' '}
+                    {fmt(disp.total_equivalent_length, 1)} {u.length} equivalent | elevation{' '}
                     {disp.total_elevation >= 0 ? '+' : ''}
                     {fmt(disp.total_elevation, 1)} {u.length}
                     {result.tag ? ` | tag: ${result.tag}` : ''}
@@ -509,31 +509,31 @@ export function LinePage() {
 
               <div className="kpi-grid">
                 <div className="kpi-card">
-                  <div className="kpi-label">P masuk</div>
+                  <div className="kpi-label">Inlet P</div>
                   <div className="kpi-value">{fmt(disp.p_inlet, 3)} <span className="kpi-unit">{u.pressure}</span></div>
                 </div>
                 <div className="kpi-card">
-                  <div className="kpi-label">P keluar</div>
+                  <div className="kpi-label">Outlet P</div>
                   <div className="kpi-value">{fmt(disp.p_outlet, 3)} <span className="kpi-unit">{u.pressure}</span></div>
                 </div>
                 <div className="kpi-card">
-                  <div className="kpi-label">v maksimum</div>
+                  <div className="kpi-label">Max velocity</div>
                   <div className="kpi-value">{fmt(disp.velocity_max, 2)} <span className="kpi-unit">{u.velocity}</span></div>
                 </div>
                 <div className="kpi-card">
-                  <div className="kpi-label">Segmen penentu</div>
+                  <div className="kpi-label">Governing segment</div>
                   <div className="kpi-value" style={{ fontSize: 13 }}>{result.governing_segment}</div>
                 </div>
               </div>
 
-              <h3 className="result-section-title">Per Segmen</h3>
+              <h3 className="result-section-title">Segment Breakdown</h3>
               <div className="lc-table-wrap">
                 <table className="lc-table">
                   <thead>
                     <tr>
                       <th>#</th>
-                      <th>Segmen</th>
-                      <th>Ukuran</th>
+                      <th>Segment</th>
+                      <th>Size</th>
                       <th className="num">L ({u.length})</th>
                       <th className="num">dz</th>
                       <th className="num">Sum K</th>
@@ -569,22 +569,22 @@ export function LinePage() {
                 </table>
               </div>
 
-              <h3 className="result-section-title">Rincian Pressure Drop</h3>
+              <h3 className="result-section-title">Pressure Drop Breakdown</h3>
               <div className="lc-table-wrap">
                 <table className="lc-table">
                   <thead>
                     <tr>
-                      <th>Komponen</th>
+                      <th>Component</th>
                       <th className="num">{u.dp}</th>
                       <th className="num">%</th>
                     </tr>
                   </thead>
                   <tbody>
                     {[
-                      ['Gesekan pipa lurus', disp.dp_friction],
-                      ['Fitting & valve', disp.dp_fittings],
-                      ['Elevasi (statik)', disp.dp_static],
-                      ['Peralatan inline', disp.dp_equipment],
+                      ['Straight pipe friction', disp.dp_friction],
+                      ['Fittings & valves', disp.dp_fittings],
+                      ['Elevation (static)', disp.dp_static],
+                      ['Inline equipment', disp.dp_equipment],
                     ].map(([k, v]: any) => (
                       <tr key={k}>
                         <td>{k}</td>
@@ -601,7 +601,7 @@ export function LinePage() {
                 </table>
               </div>
 
-              <h3 className="result-section-title">Profil Tekanan Sepanjang Line</h3>
+              <h3 className="result-section-title">Pressure Profile Along Line</h3>
               <PressureProfileChart data={result} />
 
               {allWarnings.map((w, idx) => (
@@ -609,7 +609,7 @@ export function LinePage() {
               ))}
 
               <details className="details-box">
-                <summary>Basis perhitungan</summary>
+                <summary>Calculation basis</summary>
                 <div className="preview-strip">{result.basis_note}</div>
               </details>
             </>
