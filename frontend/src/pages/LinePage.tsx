@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { runLine } from '../api/client';
 import { parseNumOrNull, SCHEDULES_ORDER } from '../components/shared/FittingListEditor';
 import {
@@ -135,30 +135,30 @@ function PressureProfileChart({ data }: { data: any }) {
                 y1={y}
                 x2={W - M.r}
                 y2={y}
-                stroke="#9AA2A4"
+                stroke="#767570"
                 strokeDasharray="2 3"
               />
-              <text x={M.l - 6} y={y + 4} textAnchor="end" fontSize="10" fill="#586163">
+              <text x={M.l - 6} y={y + 4} textAnchor="end" fontSize="10" fill="#6E6E6E">
                 {val.toFixed(2)}
               </text>
             </g>
           );
         })}
-        <path d={pathD} fill="none" stroke="#A84A44" strokeWidth="2" />
+        <path d={pathD} fill="none" stroke="#FF4D2D" strokeWidth="2.2" />
         {pts.map((p, i) => (
           <g key={i}>
-            <circle cx={sx(p.x)} cy={sy(p.y)} r="3.5" fill="#111415" />
+            <circle cx={sx(p.x)} cy={sy(p.y)} r="3.5" fill="#121212" />
             {i > 0 ? (
-              <text x={sx(p.x)} y={H - M.b + 14} textAnchor="middle" fontSize="10" fill="#586163">
+              <text x={sx(p.x)} y={H - M.b + 14} textAnchor="middle" fontSize="10" fill="#6E6E6E">
                 {p.x.toFixed(0)}
               </text>
             ) : null}
           </g>
         ))}
-        <text x={M.l - 6} y={M.t + 2} textAnchor="end" fontSize="10" fill="#586163">
+        <text x={M.l - 6} y={M.t + 2} textAnchor="end" fontSize="10" fill="#6E6E6E">
           {data.display.units.pressure}
         </text>
-        <text x={W - M.r} y={H - 4} textAnchor="end" fontSize="10" fill="#586163">
+        <text x={W - M.r} y={H - 4} textAnchor="end" fontSize="10" fill="#6E6E6E">
           cumulative length ({data.display.units.length})
         </text>
       </svg>
@@ -169,12 +169,13 @@ function PressureProfileChart({ data }: { data: any }) {
 export function LinePage() {
   const { meta } = useMeta();
   const [state, setState, resetState] = usePersistentState<LineFormState>(
-    'pipe_toolkit.line.v1',
+    'pipe_toolkit.line.v2',
     DEFAULT_LINE_STATE
   );
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const resultsRef = useRef<HTMLElement | null>(null);
 
   if (!meta) return null;
 
@@ -207,42 +208,55 @@ export function LinePage() {
     });
   };
 
-  const handleSubmit = async () => {
+  const executeLine = async (targetState: LineFormState) => {
     setLoading(true);
     setError(null);
     try {
       const req: LineRequest = {
-        unit_system: state.unitSystem,
-        tag: state.tag.trim() || null,
-        phase: state.phase,
+        unit_system: targetState.unitSystem,
+        tag: targetState.tag.trim() || null,
+        phase: targetState.phase,
         fluid: {
           source: 'coolprop',
-          name: state.fluid,
-          pressure: { value: parseNumOrNull(state.pVal) ?? 0, unit: state.pUnit },
-          temperature: { value: parseNumOrNull(state.tVal) ?? 0, unit: state.tUnit },
+          name: targetState.fluid,
+          pressure: { value: parseNumOrNull(targetState.pVal) ?? 0, unit: targetState.pUnit },
+          temperature: { value: parseNumOrNull(targetState.tVal) ?? 0, unit: targetState.tUnit },
         },
         flow: {
-          basis: state.basis,
-          value: parseNumOrNull(state.flowVal) ?? 0,
-          unit: state.flowUnit,
+          basis: targetState.basis,
+          value: parseNumOrNull(targetState.flowVal) ?? 0,
+          unit: targetState.flowUnit,
         },
-        criteria: { service: state.service },
+        criteria: { service: targetState.service },
         selection: {
-          schedule: state.sched,
-          nps_max: state.npsMax,
+          schedule: targetState.sched,
+          nps_max: targetState.npsMax,
           exclude_uncommon: true,
           neighbours: 0,
         },
-        segments: serializeSegments(state.segments, state.lenUnit, state.dpUnit),
+        segments: serializeSegments(targetState.segments, targetState.lenUnit, targetState.dpUnit),
       };
       const res = await runLine(req);
       setResult(res);
+      if (window.innerWidth <= 1080) {
+        window.requestAnimationFrame(() => {
+          resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
     } catch (err: unknown) {
       setResult(null);
       setError(err instanceof Error ? err.message : 'Line calculation failed.');
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleSubmit = () => executeLine(state);
+
+  const handleRunSample = () => {
+    const sampleState: LineFormState = { ...DEFAULT_LINE_STATE, tag: 'LINE-104-CS' };
+    setState(sampleState);
+    executeLine(sampleState);
   };
 
   const disp = result?.display;
@@ -287,7 +301,7 @@ export function LinePage() {
           <h2 className="panel-title">Line Parameters</h2>
 
           <FieldSection legend="General">
-            <div className="form-grid">
+            <div className="form-grid form-grid-2">
               <div className="field-block">
                 <label className="field-label" htmlFor="ln-tag">Tag / Line Number</label>
                 <input
@@ -391,7 +405,7 @@ export function LinePage() {
           </FieldSection>
 
           <FieldSection legend="Segment Defaults &amp; Units">
-            <div className="form-grid">
+            <div className="form-grid form-grid-2">
               <div className="field-block">
                 <label className="field-label" htmlFor="ln-sched">Default Schedule</label>
                 <select
@@ -447,6 +461,8 @@ export function LinePage() {
             <SegmentListEditor
               meta={meta}
               rows={state.segments}
+              lenUnit={state.lenUnit}
+              dpUnit={state.dpUnit}
               onChange={(segments) => patch({ segments })}
             />
           </FieldSection>
@@ -475,19 +491,30 @@ export function LinePage() {
           </div>
         </form>
 
-        <section className="lc-panel" aria-live="polite">
+        <section ref={resultsRef} className="lc-panel" aria-live="polite">
           <h2 className="panel-title">Calculation Results</h2>
           {loading ? (
             <div className="empty-state">
               <h3>Calculating line profile...</h3>
-              <p>Evaluating sequential segments with CoolProp in the FastAPI backend.</p>
+              <p>Evaluating sequential pipe segments and CoolProp fluid properties.</p>
             </div>
           ) : error ? (
             <NoticeBox variant="err" title="Calculation failed">{error}</NoticeBox>
           ) : !result ? (
             <div className="empty-state">
-              <h3>No line results yet</h3>
-              <p>Configure pipe segments from inlet to outlet, then click <strong>Calculate Line</strong>.</p>
+              <h3>Ready to march line pressure</h3>
+              <p>
+                Configure pipe segments from inlet to outlet on the left panel, run the current
+                line immediately, or evaluate the default multi-segment route.
+              </p>
+              <div className="empty-state-actions">
+                <button type="button" className="btn btn-primary btn-sm" onClick={handleSubmit}>
+                  Calculate Line
+                </button>
+                <button type="button" className="btn btn-sm" onClick={handleRunSample}>
+                  Sample: Pump → Rack → Vessel
+                </button>
+              </div>
             </div>
           ) : (
             <>

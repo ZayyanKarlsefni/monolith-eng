@@ -388,7 +388,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
           <div className={`ed-drawer-top-bar ${isMenuOpen ? 'is-visible' : ''}`}>
             <div className="ed-header-inner">
               <Link to="/" className="ed-logo ed-logo-inverse">
-                MONOLITH ENG
+                THE REYN
               </Link>
 
               <button
@@ -428,7 +428,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
             }`}
             role="dialog"
             aria-modal="true"
-            aria-label="Monolith Eng Navigation"
+            aria-label="The Reyn Navigation"
           >
             <div className="ed-drawer-shell">
               <div className="ed-drawer-grid">
@@ -465,27 +465,29 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
                         <span>9 Modules Index</span>
                       </Link>
 
-                      <a
-                        href="/docs"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="ed-drawer-link ed-stagger"
+                      <Link
+                        to="/app/sizing"
+                        className={`ed-drawer-link ed-stagger ${
+                          location.pathname.startsWith('/app') && location.pathname !== '/app/reference'
+                            ? 'is-current'
+                            : ''
+                        }`}
                         style={{ '--stagger': 3 } as React.CSSProperties}
                       >
                         <span className="ed-drawer-num">03</span>
-                        <span>API Docs</span>
-                      </a>
+                        <span>Engineering Workspace</span>
+                      </Link>
 
-                      <a
-                        href="https://github.com/ZayyanKarlsefni/monolith-eng"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="ed-drawer-link ed-stagger"
+                      <Link
+                        to="/app/reference"
+                        className={`ed-drawer-link ed-stagger ${
+                          location.pathname === '/app/reference' ? 'is-current' : ''
+                        }`}
                         style={{ '--stagger': 4 } as React.CSSProperties}
                       >
                         <span className="ed-drawer-num">04</span>
-                        <span>GitHub</span>
-                      </a>
+                        <span>References &amp; Limits</span>
+                      </Link>
                     </nav>
                   </div>
 
@@ -556,7 +558,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
                 className="ed-drawer-footer ed-stagger"
                 style={{ '--stagger': 6 } as React.CSSProperties}
               >
-                <span>33 CoolProp Fluids · SI &amp; US Customary · FastAPI</span>
+                <span>33 CoolProp Fluids · SI &amp; US Customary · ASME · API · IEC</span>
                 <span>Press Esc to close</span>
               </div>
             </div>

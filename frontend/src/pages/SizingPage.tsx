@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { runSizing } from '../api/client';
 import { SizingForm } from '../components/sizing/SizingForm';
 import { SizingResults } from '../components/sizing/SizingResults';
@@ -23,22 +23,54 @@ export function SizingPage() {
   const [result, setResult] = useState<SizingResponse | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const resultsRef = useRef<HTMLElement | null>(null);
 
   if (!meta) return null;
 
-  const handleCalculate = async () => {
+  const executeSizing = async (targetState: SizingFormState) => {
     setSubmitting(true);
     setError(null);
     try {
-      const payload = buildSizingRequest(formState, meta);
+      const payload = buildSizingRequest(targetState, meta);
       const res = await runSizing(payload);
       setResult(res);
+      if (window.innerWidth <= 1080) {
+        window.requestAnimationFrame(() => {
+          resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
     } catch (err: unknown) {
       setResult(null);
       setError(err instanceof Error ? err.message : 'Calculation failed.');
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleCalculate = () => executeSizing(formState);
+
+  const handleRunSample = (sample: 'water' | 'gas') => {
+    const gasService =
+      meta.services.find((s) => s.phase === 'gas')?.key ?? DEFAULT_SIZING_STATE.service;
+    const nextState: SizingFormState =
+      sample === 'water'
+        ? { ...DEFAULT_SIZING_STATE, tag: 'CW-101-6"-CS' }
+        : {
+            ...DEFAULT_SIZING_STATE,
+            tag: 'FG-204-8"-CS',
+            phase: 'gas',
+            fluidName: 'Methane',
+            pVal: '25',
+            pUnit: 'barg',
+            tVal: '35',
+            tUnit: 'C',
+            flowBasis: 'mass',
+            flowVal: '15',
+            flowUnit: 't/h',
+            service: gasService,
+          };
+    setFormState(nextState);
+    executeSizing(nextState);
   };
 
   const handleReset = () => {
@@ -82,7 +114,14 @@ export function SizingPage() {
           hasResult={result !== null}
         />
 
-        <SizingResults data={result} loading={submitting} error={error} />
+        <SizingResults
+          data={result}
+          loading={submitting}
+          error={error}
+          resultsRef={resultsRef}
+          onRunCurrent={handleCalculate}
+          onRunSample={handleRunSample}
+        />
       </div>
     </div>
   );

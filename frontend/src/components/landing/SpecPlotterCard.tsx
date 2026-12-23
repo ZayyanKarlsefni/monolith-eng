@@ -74,7 +74,7 @@ export function SpecPlotterCard() {
           01 · {preset.eosLabel}
         </span>
         <span className="ed-coolprop-status">
-          {loading ? 'Calculating...' : error ? 'API Offline' : 'FastAPI'}
+          {loading ? 'Calculating...' : error ? 'Solver Offline' : 'EOS Live'}
         </span>
       </div>
 

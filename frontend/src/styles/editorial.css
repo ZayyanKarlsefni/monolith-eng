@@ -726,8 +726,9 @@
 }
 
 .ed-coolprop-cond {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 12px;
+  font-weight: var(--weight-medium);
   color: #cfcfcf;
   font-variant-numeric: tabular-nums;
 }
@@ -771,7 +772,7 @@
 }
 
 .ed-coolprop-val {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: var(--weight-bold);
   color: var(--text-inverse);
@@ -1077,11 +1078,11 @@
 
 .ed-footer-lead {
   margin: 0 0 clamp(32px, 5vw, 52px);
-  font-family: var(--font-signature);
-  font-size: clamp(1.75rem, 2.8vw, 2.45rem);
-  font-weight: var(--weight-regular);
-  line-height: 1.18;
-  letter-spacing: 0.02em;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
 
@@ -1107,10 +1108,10 @@
 
 .ed-footer-col-title {
   margin: 0 0 14px;
-  font-family: var(--font-signature);
-  font-size: 21px;
-  font-weight: var(--weight-regular);
-  letter-spacing: 0.02em;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0;
   color: var(--text-primary);
 }
 
@@ -1168,11 +1169,6 @@
   min-width: 32px;
   min-height: 32px;
   transition: color var(--transition-fast), transform var(--transition-fast);
-}
-
-.ed-footer-icons a:hover {
-  color: var(--accent-pop);
-  transform: translateY(-2px);
 }
 
 .ed-footer-top-btn {

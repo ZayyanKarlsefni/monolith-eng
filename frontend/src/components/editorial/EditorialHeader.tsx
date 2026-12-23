@@ -8,7 +8,7 @@ export function EditorialHeader() {
     <header className="ed-header">
       <div className="ed-header-inner">
         <Link to="/" className="ed-logo">
-          MONOLITH ENG
+          THE REYN
         </Link>
 
         <div className="ed-header-actions">

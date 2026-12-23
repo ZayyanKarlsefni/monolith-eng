@@ -70,6 +70,47 @@ export function LandingPage() {
     };
   }, []);
 
+  useEffect(() => {
+    const audio = new Audio('/audio/landing-theme.mp3');
+    audio.loop = true;
+    audio.volume = 0.55;
+    let started = false;
+    let disposed = false;
+
+    const events = ['pointerdown', 'click', 'touchend', 'keydown'] as const;
+
+    const removeListeners = () => {
+      events.forEach((evt) => window.removeEventListener(evt, tryPlay));
+    };
+
+    function tryPlay() {
+      if (disposed || started) return;
+      audio
+        .play()
+        .then(() => {
+          if (disposed) {
+            audio.pause();
+            return;
+          }
+          started = true;
+          removeListeners();
+        })
+        .catch(() => {
+          // Keep listeners active until a browser-accepted user gesture triggers playback.
+        });
+    }
+
+    tryPlay();
+    events.forEach((evt) => window.addEventListener(evt, tryPlay, { passive: true }));
+
+    return () => {
+      disposed = true;
+      removeListeners();
+      audio.pause();
+      audio.src = '';
+    };
+  }, []);
+
   return (
     <div className="ed-page">
       <EditorialCursor />
@@ -80,7 +121,7 @@ export function LandingPage() {
         <section className="ed-hero" aria-labelledby="hero-title">
           <div className="ed-hero-inner">
             <span className="ed-kicker">
-              00 · Process &amp; Mechanical Piping Workbench
+              00 · Process, Piping &amp; Vessel Workbench
             </span>
 
             <h1 id="hero-title" className="ed-hero-title">
@@ -142,8 +183,8 @@ export function LandingPage() {
                 Real-Time Physics-Based Calculation
               </h2>
               <p className="ed-body-inverse">
-                All calculations execute in the FastAPI backend using pure SI physics kernels, with
-                bidirectional SI and US Customary unit conversion on every input and output field.
+                All calculations execute through deterministic SI physics kernels, with
+                bidirectional SI and US Customary unit conversion across every input and datasheet.
               </p>
 
               <div className="ed-stat-list">
@@ -156,8 +197,8 @@ export function LandingPage() {
                   <span className="ed-stat-label">Process &amp; Mechanical Modules</span>
                 </div>
                 <div className="ed-stat-item">
-                  <span className="ed-stat-num">785</span>
-                  <span className="ed-stat-label">Verified Regression Tests</span>
+                  <span className="ed-stat-num">08</span>
+                  <span className="ed-stat-label">Industry Codes (ASME, API, IEC)</span>
                 </div>
               </div>
             </div>

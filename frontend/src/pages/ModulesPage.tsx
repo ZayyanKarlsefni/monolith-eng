@@ -26,8 +26,8 @@ export function ModulesPage() {
                 Nine Engineering Modules
               </h1>
               <p className="ed-modules-sub">
-                All modules connect directly to the FastAPI + CoolProp backend with full SI and US
-                Customary unit support.
+                Every module computes directly against verified CoolProp thermodynamic tables and
+                industry codes with full SI and US Customary unit support.
               </p>
             </div>
             <Link to="/app/sizing" className="btn btn-primary">

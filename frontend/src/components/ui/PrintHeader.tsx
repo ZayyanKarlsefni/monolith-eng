@@ -21,7 +21,7 @@ export function PrintHeader({
     <div className="print-only print-datasheet-head">
       <div className="print-head-row">
         <div>
-          <div className="print-brand">Monolith Eng - Calculation Datasheet</div>
+          <div className="print-brand">The Reyn - Calculation Datasheet</div>
           <div className="print-module">{moduleTitle}</div>
         </div>
         <div className="print-meta">

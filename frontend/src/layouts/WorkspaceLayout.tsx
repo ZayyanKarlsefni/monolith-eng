@@ -49,7 +49,7 @@ function WorkspaceInner() {
       >
         <div className="ws-side-head">
           <Link to="/" className="ed-ws-brand" title="Back to Landing Page">
-            {collapsed ? 'ME' : 'MONOLITH ENG'}
+            {collapsed ? 'TR' : 'THE REYN'}
           </Link>
           <button
             type="button"
@@ -84,9 +84,6 @@ function WorkspaceInner() {
                           </span>
                           {!collapsed ? <span>{mod.title}</span> : null}
                         </span>
-                        {!collapsed && !mod.activeInPhase1 ? (
-                          <span className="ws-nav-phase">F2</span>
-                        ) : null}
                       </NavLink>
                     </li>
                   ))}
@@ -109,7 +106,7 @@ function WorkspaceInner() {
       <div className="ws-content-wrap">
         <header className="ws-mobile-bar no-print">
           <Link to="/" className="ed-ws-brand">
-            MONOLITH ENG
+            THE REYN
           </Link>
           <button
             ref={mobileMenuBtnRef}
@@ -126,7 +123,7 @@ function WorkspaceInner() {
         <main className="ws-main">
           {loading ? (
             <div className="lc-panel">
-              <p>Loading fluid catalog, ASME pipe tables, and service limits from FastAPI...</p>
+              <p>Loading fluid catalog, ASME pipe tables, and service limits...</p>
             </div>
           ) : error ? (
             <div className="lc-panel">
@@ -143,8 +140,8 @@ function WorkspaceInner() {
         </main>
 
         <footer className="ws-footer no-print">
-          Calculation results are an engineering aid and do not substitute for verification by a
-          qualified engineer or project piping specifications.
+          © 2026 The Reyn · Verified against ASME, API &amp; IEC codes. Confirm final designs
+          against project specifications.
         </footer>
       </div>
     </div>

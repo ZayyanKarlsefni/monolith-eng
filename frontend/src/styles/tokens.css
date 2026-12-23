@@ -34,7 +34,6 @@
   /* Typography */
   --font-display: 'Zilla Slab', Georgia, serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-signature: 'Caveat Brush', cursive;
 
   --weight-regular: 400;
@@ -125,9 +124,9 @@ input:disabled,
   opacity: 0.55;
 }
 
-/* Non-text focus ring: #528B9E (3.55:1 against #F7F8F6, >= 3:1 WCAG 1.4.11) */
+/* Focus ring aligned with Editorial Monochrome accent */
 :focus-visible {
-  outline: 2px solid var(--nm-accent-teal);
+  outline: 2px solid var(--accent-pop);
   outline-offset: 2px;
 }
 
@@ -157,10 +156,20 @@ select,
 textarea {
   width: 100%;
   min-height: 38px;
-  padding: 6px 10px;
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-none);
+  padding: 6px 11px;
+  background-color: #FAF9F6;
+  border: 1px solid #767570;
+  border-radius: 8px;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+input[type="text"]:hover:not(:disabled),
+input[type="number"]:hover:not(:disabled),
+input[type="search"]:hover:not(:disabled),
+input:not([type]):hover:not(:disabled),
+select:hover:not(:disabled),
+textarea:hover:not(:disabled) {
+  border-color: var(--text-primary);
 }
 
 input[type="checkbox"] {
@@ -236,100 +245,100 @@ textarea::placeholder {
   font-size: 0.6875rem;
 }
 
-/* Panels & Fieldsets */
+/* Panels & Borderless Editorial Fieldsets */
 .lc-panel {
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-none);
-  padding: 20px;
+  background-color: var(--bg-surface);
+  border: 1px solid rgba(18, 18, 18, 0.12);
+  border-radius: var(--radius-card);
+  padding: 24px;
 }
 
 .lc-fieldset {
-  margin: 0 0 16px 0;
-  padding: 14px 16px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-none);
-  background-color: var(--bg-canvas);
+  margin: 0 0 18px 0;
+  padding: 14px 0 4px;
+  border: none;
+  border-top: 1px solid rgba(18, 18, 18, 0.12);
+  border-radius: 0;
+  background-color: transparent;
 }
 
 .lc-legend {
-  padding: 0 8px;
-  font-size: var(--text-meta);
-  font-weight: var(--weight-medium);
-  letter-spacing: 0.04em;
+  padding: 0 10px 0 0;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0;
   color: var(--text-primary);
 }
 
-/* Verdict Badges: Nordic Monolith (no green/yellow/red slop) */
+/* Verdict Badges */
 .lc-badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 8px;
+  padding: 3px 9px;
   font-size: var(--text-meta);
-  font-weight: var(--weight-medium);
-  letter-spacing: 0.04em;
-  border-radius: var(--radius-none);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.03em;
+  border-radius: 6px;
   white-space: nowrap;
 }
 
 .lc-badge-selected {
-  background-color: var(--accent-primary);
-  color: var(--text-on-accent);
-  border: 1.5px solid var(--border-strong);
+  background-color: var(--text-primary);
+  color: var(--text-inverse);
+  border: 1px solid var(--text-primary);
 }
 
 .lc-badge-pass {
-  background-color: var(--bg-canvas);
+  background-color: #FAF9F6;
   color: var(--text-primary);
-  border: 1px solid var(--border-strong);
+  border: 1px solid rgba(18, 18, 18, 0.25);
 }
 
 .lc-badge-warn {
-  background-color: var(--nm-surface-light);
+  background-color: var(--bg-surface);
   color: var(--text-primary);
-  border: 3px double var(--border-strong);
+  border: 1.5px solid var(--text-primary);
 }
 
 .lc-badge-fail {
-  background-color: var(--border-strong);
-  color: var(--text-on-accent);
-  border: 1.5px solid var(--border-strong);
+  background-color: var(--accent-pop);
+  color: var(--text-inverse);
+  border: 1px solid var(--accent-pop);
 }
 
-/* Use #111415 on #CFD4D2 (12.34:1) instead of #586163 on #CFD4D2 (4.24:1) for WCAG AA */
 .lc-badge-info {
-  background-color: var(--nm-surface-putty);
-  color: var(--nm-void-ink);
-  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid rgba(18, 18, 18, 0.18);
 }
 
 /* Notice Boxes */
 .lc-notice {
-  padding: 10px 14px;
+  padding: 12px 14px;
   margin: 10px 0;
   font-size: var(--text-ui);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-none);
-  background-color: var(--nm-surface-light);
+  border: 1px solid rgba(18, 18, 18, 0.16);
+  border-radius: 10px;
+  background-color: #FAF9F6;
   color: var(--text-primary);
 }
 
 .lc-notice-warn {
-  background-color: var(--nm-surface-putty);
-  border-left: 4px solid var(--border-strong);
+  background-color: #FAF9F6;
+  border-left: 4px solid var(--text-primary);
 }
 
 .lc-notice-err {
-  background-color: var(--bg-canvas);
-  border: 1.5px solid var(--border-strong);
-  border-left: 5px solid var(--accent-primary);
-  box-shadow: var(--shadow-solid);
+  background-color: #FAF9F6;
+  border: 1px solid rgba(18, 18, 18, 0.22);
+  border-left: 4px solid var(--accent-pop);
 }
 
 .lc-notice-info {
-  background-color: var(--nm-surface-light);
-  border-left: 4px solid var(--nm-river-sage);
+  background-color: #FAF9F6;
+  border-left: 4px solid var(--text-muted);
 }
 
 /* Tables */
@@ -338,21 +347,22 @@ textarea::placeholder {
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border: 1px solid var(--border-strong);
+  border: 1px solid rgba(18, 18, 18, 0.16);
+  border-radius: 10px;
 }
 
 .lc-table {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--text-ui);
-  background-color: var(--bg-canvas);
+  background-color: #FAF9F6;
 }
 
 .lc-table th,
 .lc-table td {
-  padding: 7px 10px;
-  border-bottom: 1px solid var(--border-subtle);
-  border-right: 1px solid var(--border-subtle);
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(18, 18, 18, 0.1);
+  border-right: 1px solid rgba(18, 18, 18, 0.08);
   text-align: left;
   vertical-align: middle;
 }
@@ -366,14 +376,13 @@ textarea::placeholder {
   border-bottom: none;
 }
 
-/* #111415 on #CFD4D2 = 12.34:1 PASS */
 .lc-table th {
-  background-color: var(--nm-surface-putty);
-  border-bottom: 1.5px solid var(--border-strong);
+  background-color: #DEDCD7;
+  border-bottom: 1px solid rgba(18, 18, 18, 0.18);
   font-size: var(--text-meta);
-  font-weight: var(--weight-medium);
-  letter-spacing: 0.04em;
-  color: var(--nm-void-ink);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
 }
 
 .lc-table td.num,
@@ -382,10 +391,10 @@ textarea::placeholder {
 }
 
 .lc-table tr.is-selected td {
-  background-color: var(--nm-surface-light);
-  font-weight: var(--weight-medium);
-  border-top: 1.5px solid var(--accent-primary);
-  border-bottom: 1.5px solid var(--accent-primary);
+  background-color: rgba(230, 229, 225, 0.65);
+  font-weight: var(--weight-semibold);
+  border-top: 1.5px solid var(--text-primary);
+  border-bottom: 1.5px solid var(--text-primary);
 }
 
 .sr-only {

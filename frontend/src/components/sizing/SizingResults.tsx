@@ -6,6 +6,9 @@ interface SizingResultsProps {
   data: SizingResponse | null;
   loading: boolean;
   error: string | null;
+  resultsRef?: React.RefObject<HTMLElement | null>;
+  onRunCurrent?: () => void;
+  onRunSample?: (sample: 'water' | 'gas') => void;
 }
 
 function fmt(v: number | null | undefined, nd = 3): string {
@@ -13,14 +16,21 @@ function fmt(v: number | null | undefined, nd = 3): string {
   return Number(v).toFixed(nd);
 }
 
-export function SizingResults({ data, loading, error }: SizingResultsProps) {
+export function SizingResults({
+  data,
+  loading,
+  error,
+  resultsRef,
+  onRunCurrent,
+  onRunSample,
+}: SizingResultsProps) {
   if (loading) {
     return (
-      <section className="lc-panel" aria-live="polite" aria-busy="true">
+      <section ref={resultsRef} className="lc-panel" aria-live="polite" aria-busy="true">
         <h2 className="panel-title">Calculation Results</h2>
         <div className="empty-state">
           <h3>Calculating pipe size...</h3>
-          <p>Evaluating CoolProp fluid properties and hydraulic criteria in the FastAPI backend.</p>
+          <p>Evaluating CoolProp fluid properties and hydraulic criteria.</p>
         </div>
       </section>
     );
@@ -28,7 +38,7 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
 
   if (error) {
     return (
-      <section className="lc-panel" aria-live="assertive">
+      <section ref={resultsRef} className="lc-panel" aria-live="assertive">
         <h2 className="panel-title">Calculation Results</h2>
         <NoticeBox variant="err" title="Calculation failed">
           {error}
@@ -39,14 +49,39 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
 
   if (!data) {
     return (
-      <section className="lc-panel">
+      <section ref={resultsRef} className="lc-panel">
         <h2 className="panel-title">Calculation Results</h2>
         <div className="empty-state">
-          <h3>No sizing results yet</h3>
+          <h3>Ready to evaluate line hydraulics</h3>
           <p>
-            Configure operating conditions, flow rate, and line geometry on the left panel, then
-            click <strong>Calculate Pipe Size</strong>.
+            Configure operating conditions on the left panel, run the current parameters directly, or
+            load a reference sample case below.
           </p>
+          <div className="empty-state-actions">
+            {onRunCurrent ? (
+              <button type="button" className="btn btn-primary btn-sm" onClick={onRunCurrent}>
+                Calculate Pipe Size
+              </button>
+            ) : null}
+            {onRunSample ? (
+              <>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => onRunSample('water')}
+                >
+                  Sample: Water Header (120 m³/h)
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => onRunSample('gas')}
+                >
+                  Sample: Methane Gas (25 bar)
+                </button>
+              </>
+            ) : null}
+          </div>
         </div>
       </section>
     );
@@ -68,7 +103,7 @@ export function SizingResults({ data, loading, error }: SizingResultsProps) {
   const allWarnings = [...(data.warnings ?? []), ...(h.warnings ?? [])];
 
   return (
-    <section className="lc-panel" aria-live="polite">
+    <section ref={resultsRef} className="lc-panel" aria-live="polite">
       <h2 className="panel-title">Calculation Results</h2>
 
       <div className="result-headline">

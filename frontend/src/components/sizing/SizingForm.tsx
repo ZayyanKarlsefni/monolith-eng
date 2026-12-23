@@ -225,7 +225,7 @@ export function SizingForm({
       <h2 className="panel-title">Input Parameters</h2>
 
       <FieldSection legend="General">
-        <div className="form-grid">
+        <div className="form-grid form-grid-2">
           <div className="field-block">
             <label className="field-label" htmlFor="sz-tag">
               Tag / Line Number
@@ -685,7 +685,7 @@ export function SizingForm({
       ) : null}
 
       <FieldSection legend="Line &amp; Fittings">
-        <div className="form-grid">
+        <div className="form-grid form-grid-2">
           <QuantityField
             label="Straight length"
             value={state.lenVal}
